@@ -317,6 +317,17 @@ const DuckedBgmTrack: React.FC<{
                       oneTakeTransition={(item as any).oneTakeTransition}
                       cameraAngle={(item as any).cameraAngle}
                       parallax={(item as any).parallax}
+                      cameraMotion={(item as any).cameraMotion}
+                      cameraShot={(item as any).cameraShot}
+                      poseSequence={(item as any).poseSequence}
+                      secondaryPoseSequence={(item as any).secondaryPoseSequence}
+                      emotionEffect={(item as any).emotionEffect}
+                      secondaryEmotionEffect={(item as any).secondaryEmotionEffect}
+                      walkIn={(item as any).walkIn}
+                      lightingMood={(item as any).lightingMood}
+                      stickyHook={(item as any).stickyHook}
+                      tornPaperQuote={(item as any).tornPaperQuote}
+                      dialogueStyle={(item as any).dialogueStyle}
                     />
                   </Sequence>
                 );

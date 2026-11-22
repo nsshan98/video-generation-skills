@@ -5,6 +5,9 @@
   "scripts": {
     "preview": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts Main",
+    "render:vertical": "remotion render src/index.ts Vertical ../out/video_9_16.mp4",
+    "render:landscape": "remotion render src/index.ts Landscape ../out/video_16_9.mp4",
+    "render:both": "remotion render src/index.ts Vertical ../out/video_9_16.mp4 && remotion render src/index.ts Landscape ../out/video_16_9.mp4",
     "still": "remotion still src/index.ts Main",
     "tts": "node scripts/tts-engine.mjs"
   },

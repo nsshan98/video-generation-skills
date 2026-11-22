@@ -29,8 +29,8 @@ export interface MotionGraphicsSceneProps {
   words?: Array<{ word: string; start: number; end: number }>;
   highlightWords?: string[];
   // Comparison
-  comparisonLeft?: { title: string; points: string[]; color?: string; badge?: string };
-  comparisonRight?: { title: string; points: string[]; color?: string; badge?: string };
+  comparisonLeft?: { title: string; points: string[]; color?: string; badge?: string; desc?: string };
+  comparisonRight?: { title: string; points: string[]; color?: string; badge?: string; desc?: string };
   // Checklist
   checklistItems?: Array<string | { text: string; icon?: string; active?: boolean }>;
   // Flow
@@ -176,6 +176,9 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
             config: { damping: 14, stiffness: 120 },
           });
 
+          const left = comparisonLeft ?? { title: "", points: [], color: "#ef4444" };
+          const right = comparisonRight ?? { title: "", points: [], color: "#22c55e" };
+
           return (
             <div
               style={{
@@ -192,7 +195,7 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
                 style={{
                   width: "100%",
                   backgroundColor: "rgba(30, 41, 59, 0.94)",
-                  border: `3.5px solid ${comparisonLeft.color || "#ef4444"}`,
+                  border: `3.5px solid ${left.color || "#ef4444"}`,
                   borderRadius: 28,
                   padding: "32px 36px",
                   display: "flex",
@@ -204,11 +207,11 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
                   <h3 style={{ color: "#ffffff", fontSize: 34, fontWeight: 800, margin: 0 }}>
-                    {comparisonLeft.title}
+                    {left.title}
                   </h3>
                   <div
                     style={{
-                      backgroundColor: comparisonLeft.color || "#ef4444",
+                      backgroundColor: left.color || "#ef4444",
                       color: "#ffffff",
                       fontSize: 20,
                       fontWeight: 800,
@@ -216,11 +219,11 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
                       borderRadius: 16,
                     }}
                   >
-                    {comparisonLeft.badge || "ভুল পথ ✖"}
+                    {left.badge || "ভুল পথ ✖"}
                   </div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                  {(comparisonLeft.points || (comparisonLeft.desc ? [comparisonLeft.desc] : [])).map((pt, i) => {
+                  {(left.points || (left.desc ? [left.desc] : [])).map((pt, i) => {
                     // Stagger points: 0.5s, 2.0s, 3.8s, 5.5s
                     const ptStart = Math.round(fps * (0.5 + i * 1.6));
                     const isPtVisible = frame >= ptStart;
@@ -245,7 +248,7 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
                           transition: "opacity 0.2s ease",
                         }}
                       >
-                        <span style={{ color: comparisonLeft.color || "#ef4444", fontSize: 26, fontWeight: 900 }}>✖</span>
+                        <span style={{ color: left.color || "#ef4444", fontSize: 26, fontWeight: 900 }}>✖</span>
                         {pt}
                       </div>
                     );
@@ -259,7 +262,7 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
                   width: "100%",
                   backgroundColor: bottomActive ? "rgba(30, 41, 59, 0.96)" : "rgba(15, 23, 42, 0.6)",
                   border: bottomActive
-                    ? `3.5px solid ${comparisonRight.color || "#22c55e"}`
+                    ? `3.5px solid ${right.color || "#22c55e"}`
                     : "2px dashed rgba(255, 255, 255, 0.2)",
                   borderRadius: 28,
                   padding: "32px 36px",
@@ -276,11 +279,11 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
                   <h3 style={{ color: bottomActive ? "#ffffff" : "#94a3b8", fontSize: 34, fontWeight: 800, margin: 0 }}>
-                    {comparisonRight.title}
+                    {right.title}
                   </h3>
                   <div
                     style={{
-                      backgroundColor: bottomActive ? (comparisonRight.color || "#22c55e") : "rgba(255,255,255,0.15)",
+                      backgroundColor: bottomActive ? (right.color || "#22c55e") : "rgba(255,255,255,0.15)",
                       color: "#ffffff",
                       fontSize: 20,
                       fontWeight: 800,
@@ -288,11 +291,11 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
                       borderRadius: 16,
                     }}
                   >
-                    {comparisonRight.badge || "সঠিক শিক্ষা ✔"}
+                    {right.badge || "সঠিক শিক্ষা ✔"}
                   </div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                  {(comparisonRight.points || (comparisonRight.desc ? [comparisonRight.desc] : [])).map((pt, i) => {
+                  {(right.points || (right.desc ? [right.desc] : [])).map((pt, i) => {
                     // Stagger points: 9.0s, 11.0s, 13.0s, 15.0s
                     const ptStart = bottomCardStartFrame + Math.round(fps * (0.5 + i * 1.8));
                     const isPtVisible = frame >= ptStart;

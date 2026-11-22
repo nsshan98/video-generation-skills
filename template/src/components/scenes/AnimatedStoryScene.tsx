@@ -10,6 +10,8 @@ import {
   ContextIconType,
   MarkerHighlight,
   TornPaperCard,
+  TornPaperQuoteBanner,
+  StickyHookBanner,
 } from "../overlays";
 import {
   AnimatedCursor,
@@ -22,9 +24,14 @@ import { ScenePropRenderer } from "./ScenePropRenderer";
 import {
   AnimatedSceneConfig,
   BackgroundTheme,
+  CameraMotion,
+  CameraShot,
+  EmotionEffect,
   HookCardConfig,
+  LightingMood,
   MetaphorConfig,
   PinNoteConfig,
+  PoseTransition,
   ScenePropConfig,
   StickerConfig,
 } from "./sceneTypes";
@@ -116,11 +123,23 @@ export interface AnimatedStorySceneProps {
   oneTakeTransition?: any;
   cameraAngle?: any;
   parallax?: boolean;
+  cameraMotion?: CameraMotion;
+  cameraShot?: CameraShot;
+  poseSequence?: PoseTransition[];
+  secondaryPoseSequence?: PoseTransition[];
+  emotionEffect?: EmotionEffect;
+  secondaryEmotionEffect?: EmotionEffect;
+  walkIn?: "none" | "left" | "right";
+  lightingMood?: LightingMood;
+  tornPaperQuote?: any;
+  stickyHook?: any;
+  dialogueStyle?: "speech_bubble" | "torn_paper" | "quote_banner";
 }
 
 export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
   // 1. Resolve Active Dialogue Bubble for this exact frame:
   // When multiple dialogue lines or timed bubbles exist, pick the one matching the current frame.
@@ -151,11 +170,17 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
     }
   }
 
-  // 1.1 At-A-Glance Timed Pose Resolution (Micro-Action Beats):
-  // Action props (checking_khata, searching_inventory, holding_shirt) MUST be temporary beats!
-  // They should appear for their specific dialogue/narration window, NEVER frozen for an entire 15s scene!
+  // 1.1 At-A-Glance Timed Pose Resolution (Micro-Action Beats & Dynamic Choreography):
   let activePrimaryPose: CharacterPose = props.characterPose || "standing";
-  if (props.characterPoses && props.characterPoses.length > 0) {
+  if (props.poseSequence && props.poseSequence.length > 0) {
+    for (const step of props.poseSequence) {
+      const stepStartSec = step.atSecond ?? (step.atFrame !== undefined ? step.atFrame / fps : 0);
+      const stepFrame = step.atFrame ?? Math.round(stepStartSec * fps);
+      if (frame >= stepFrame) {
+        activePrimaryPose = step.pose;
+      }
+    }
+  } else if (props.characterPoses && props.characterPoses.length > 0) {
     let matched = false;
     for (const p of props.characterPoses) {
       const pStart = p.startFrame ?? (p.start !== undefined ? Math.round(p.start * fps) : 0);
@@ -181,7 +206,15 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
   }
 
   let activeSecondaryPose: CharacterPose = props.secondaryPose || "standing";
-  if (props.secondaryPoses && props.secondaryPoses.length > 0) {
+  if (props.secondaryPoseSequence && props.secondaryPoseSequence.length > 0) {
+    for (const step of props.secondaryPoseSequence) {
+      const stepStartSec = step.atSecond ?? (step.atFrame !== undefined ? step.atFrame / fps : 0);
+      const stepFrame = step.atFrame ?? Math.round(stepStartSec * fps);
+      if (frame >= stepFrame) {
+        activeSecondaryPose = step.pose;
+      }
+    }
+  } else if (props.secondaryPoses && props.secondaryPoses.length > 0) {
     let matched = false;
     for (const p of props.secondaryPoses) {
       const pStart = p.startFrame ?? (p.start !== undefined ? Math.round(p.start * fps) : 0);
@@ -230,7 +263,60 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
   });
   // Dynamic camera punch on active dialogue
   const punchZoom = activeBubble ? 1.05 : 1.0;
-  let cameraScale = baseCameraZoom * punchZoom;
+
+  // Director Camera Motions (slow_push, slow_pull, dramatic_zoom, pan_left, pan_right)
+  let motionZoom = 1.0;
+  let cinematicPanX = 0;
+  let cinematicPanY = 0;
+
+  if (props.cameraMotion === "slow_push") {
+    motionZoom = interpolate(frame, [0, totalFrames], [1.0, 1.15], {
+      extrapolateRight: "clamp",
+    });
+  } else if (props.cameraMotion === "slow_pull") {
+    motionZoom = interpolate(frame, [0, totalFrames], [1.14, 1.0], {
+      extrapolateRight: "clamp",
+    });
+  } else if (props.cameraMotion === "dramatic_zoom") {
+    motionZoom = interpolate(frame, [0, Math.min(24, totalFrames)], [1.0, 1.28], {
+      extrapolateRight: "clamp",
+    });
+  } else if (props.cameraMotion === "pan_left") {
+    cinematicPanX = interpolate(frame, [0, totalFrames], [45, -45], {
+      extrapolateRight: "clamp",
+    });
+  } else if (props.cameraMotion === "pan_right") {
+    cinematicPanX = interpolate(frame, [0, totalFrames], [-45, 45], {
+      extrapolateRight: "clamp",
+    });
+  }
+
+  // Camera Shot Framing (wide / medium / close_up)
+  let shotScale = 1.0;
+  let shotOffsetY = 0;
+  if (props.cameraShot === "close_up") {
+    // Dramatic chest & facial close-up punch (emotion emphasis like Bulbul Islam)
+    shotScale = 1.38;
+    shotOffsetY = isLandscape ? 120 : 220;
+  } else if (props.cameraShot === "wide") {
+    shotScale = 0.92;
+  }
+
+  let cameraScale = baseCameraZoom * punchZoom * motionZoom * shotScale;
+
+  // Character walk-in entry animation
+  let walkXOffset = 0;
+  if (props.walkIn === "left") {
+    const walkProgress = interpolate(frame, [0, Math.min(36, totalFrames)], [0, 1], {
+      extrapolateRight: "clamp",
+    });
+    walkXOffset = (1 - walkProgress) * -260;
+  } else if (props.walkIn === "right") {
+    const walkProgress = interpolate(frame, [0, Math.min(36, totalFrames)], [0, 1], {
+      extrapolateRight: "clamp",
+    });
+    walkXOffset = (1 - walkProgress) * 260;
+  }
 
   // One-Take Continuous Zoom Transition (feitangyuan/onetake)
   let oneTakeX = 0;
@@ -286,13 +372,36 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
   const shakeY = shakeIntensity > 0 ? Math.cos(frame * 3.6) * 3 * shakeIntensity : 0;
 
   // Selective Caption Rule:
-  // When a callout bubble or primary full-screen center card is active, do NOT show duplicate bottom captions.
-  const hasCallout = Boolean(activeBubble || props.prop?.type === "dialogue");
+  // When a callout bubble, torn paper quote, or primary full-screen center card is active, do NOT show duplicate bottom captions.
+  const isTornPaperDialogue = props.dialogueStyle === "torn_paper";
+  const activeTornQuote =
+    props.tornPaperQuote ||
+    (isTornPaperDialogue && activeBubble
+      ? {
+          quote: activeBubble.text,
+          speakerName: activeBubble.speakerName,
+          speakerAvatar: activeBubble.speakerName,
+          highlightWords: activeBubble.highlightText
+            ? [activeBubble.highlightText]
+            : props.highlightWords,
+        }
+      : null);
+
+  const hasCallout = Boolean(
+    (activeBubble && !isTornPaperDialogue) ||
+      props.prop?.type === "dialogue" ||
+      activeTornQuote
+  );
   const hasActiveCard = Boolean(
     props.prop &&
-      ["comparison_table", "tiered_benefit", "price_board", "book", "chart"].includes(
-        props.prop.type
-      )
+      [
+        "comparison_table",
+        "tiered_benefit",
+        "price_board",
+        "book",
+        "chart",
+        "wisdom_takeaway",
+      ].includes(props.prop.type)
   );
   const captionText = (props.narration || props.subtitle || "").trim();
   const showBottomCaption =
@@ -305,31 +414,40 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
         style={{
           width: "100%",
           height: "100%",
-          transform: `scale(${cameraScale}) rotate(${cameraRotation}deg) translate(${shakeX + oneTakeX + parallaxDrift}px, ${shakeY + oneTakeY + cameraAngleOffsetY}px)`,
+          transform: `scale(${cameraScale}) rotate(${cameraRotation}deg) translate(${shakeX + oneTakeX + parallaxDrift + cinematicPanX}px, ${shakeY + oneTakeY + cameraAngleOffsetY + shotOffsetY + cinematicPanY}px)`,
           transformOrigin: "center center",
           position: "relative",
         }}
       >
         {props.backgroundTheme
-          ? renderDynamicScene(props, frame, fps, activeBubble, activePrimaryPose, activeSecondaryPose, activeTertiaryPose)
+          ? renderDynamicScene(props, frame, fps, activeBubble, activePrimaryPose, activeSecondaryPose, activeTertiaryPose, isLandscape, walkXOffset)
           : renderPresetScene(props, frame, fps)}
       </div>
 
-      {/* 2. Floating Speech Callout Bubble (Zero Duplicate Card Rule) */}
-      {activeBubble && (
-        <SpeechCalloutBubble
-          text={activeBubble.text}
-          speakerPosition={
-            activeBubble.speakerPosition ||
-            props.characterPosition ||
-            (props.secondaryCharacter ? "left" : "center")
-          }
-          type={activeBubble.type}
-          top={activeBubble.top}
-          highlightText={activeBubble.highlightText}
-          speakerName={activeBubble.speakerName}
-          frame={bubbleLocalFrame}
-        />
+      {/* 2. Floating Speech Callout Bubble or Cinematic Torn Paper Quote (Zero Duplicate Card Rule) */}
+      {activeTornQuote ? (
+        <TornPaperQuoteBanner config={activeTornQuote} frame={frame} />
+      ) : (
+        activeBubble && (
+          <SpeechCalloutBubble
+            text={activeBubble.text}
+            speakerPosition={
+              activeBubble.speakerPosition ||
+              props.characterPosition ||
+              (props.secondaryCharacter ? "left" : "center")
+            }
+            type={activeBubble.type}
+            top={activeBubble.top}
+            highlightText={activeBubble.highlightText}
+            speakerName={activeBubble.speakerName}
+            frame={bubbleLocalFrame}
+          />
+        )
+      )}
+
+      {/* 2.5 Persistent Sticky Top Hook Strip (SobEUlto / YouTube Style) */}
+      {props.stickyHook && (
+        <StickyHookBanner config={props.stickyHook} frame={frame} />
       )}
 
       {/* 3. Contextual Animated Icons (Money, clock, food, bulb, alert etc.) */}
@@ -346,11 +464,12 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
       {/* 4. Screen-Space Motion Graphics (Only when no conflicting callout) */}
       {props.hookCard && !activeBubble && (
         <TopHookCard
-          line1={props.hookCard.line1}
-          line2={props.hookCard.line2}
-          text={props.hookCard.text}
-          subtext={props.hookCard.subtext}
+          line1={props.hookCard.line1 || (props.hookCard as any).title}
+          line2={props.hookCard.line2 || (props.hookCard as any).subtitle}
+          text={props.hookCard.text || (props.hookCard as any).title}
+          subtext={props.hookCard.subtext || (props.hookCard as any).subtitle}
           badge={props.hookCard.badge}
+          top={props.hookCard.top ?? (props.stickyHook ? (isLandscape ? 115 : 205) : undefined)}
           delayFrames={props.hookCard.delayFrames ?? (props.hookCard.start !== undefined ? Math.round(props.hookCard.start * 30) : 0)}
           durationFrames={props.hookCard.durationFrames ?? (props.hookCard.duration ? Math.round(props.hookCard.duration * 30) : 135)}
         />
@@ -365,10 +484,10 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
         props.prop?.type !== "smartphone" &&
         props.prop?.type !== "video_call" && (
           <PushpinNote
-            category={props.pinNote.category}
-            headline={props.pinNote.headline}
-            subtext={props.pinNote.subtext}
-            top={140}
+            category={props.pinNote.category ?? (props.pinNote as any).category}
+            headline={props.pinNote.headline || (props.pinNote as any).title || ""}
+            subtext={props.pinNote.subtext || (props.pinNote as any).text}
+            top={props.pinNote.top ?? (props.stickyHook ? (isLandscape ? 110 : 205) : 140)}
             left={props.pinNote.position === "top-right" ? undefined : 60}
             right={props.pinNote.position === "top-right" ? 60 : undefined}
             delayFrames={props.pinNote.delayFrames ?? (props.pinNote.start !== undefined ? Math.round(props.pinNote.start * 30) : 0)}
@@ -559,7 +678,9 @@ function renderDynamicScene(
   activeBubble?: any,
   activePrimaryPose: CharacterPose = "standing",
   activeSecondaryPose: CharacterPose = "standing",
-  activeTertiaryPose: CharacterPose = "standing"
+  activeTertiaryPose: CharacterPose = "standing",
+  isLandscape: boolean = false,
+  walkXOffset: number = 0
 ) {
   const {
     character = "nabil",
@@ -653,11 +774,14 @@ function renderDynamicScene(
       {/* 1. Dynamic Background Theme */}
       <SceneBackground theme={backgroundTheme} />
 
+      {/* 1.5 Atmospheric Lighting Mood (50°C sun, night melancholy, golden hope, tense red) */}
+      {renderLightingMood(props.lightingMood)}
+
       {/* 2. Crowd Background Depth Layer (Depth of field behind characters) */}
       {renderCrowdLayer(crowd)}
 
       {/* 3. Dynamic Scene Props (Books, Charts, Scales, Shields, Dialogue Bubbles, Questions) */}
-      <ScenePropRenderer prop={prop} frame={frame} />
+      <ScenePropRenderer prop={prop} frame={frame} isLandscape={isLandscape} />
 
       {/* 4. Characters Staging: 3 Characters, 2 Characters, or 1 Character */}
       {secondaryCharacter && tertiaryCharacter ? (
@@ -689,6 +813,7 @@ function renderDynamicScene(
                 prop?.type === "courtroom_desk" ||
                 prop?.type === "tea_stall_bench"
               }
+              emotionEffect={props.secondaryEmotionEffect}
             />
           </div>
 
@@ -750,6 +875,7 @@ function renderDynamicScene(
                 prop?.type === "courtroom_desk" ||
                 prop?.type === "tea_stall_bench"
               }
+              emotionEffect={props.emotionEffect}
             />
           </div>
         </>
@@ -801,6 +927,7 @@ function renderDynamicScene(
                   flip={secondaryPosition === "right"}
                   isSpeaking={isSecondarySpeaking}
                   isSeated={isSecSeated}
+                  emotionEffect={props.secondaryEmotionEffect}
                 />
               </div>
 
@@ -812,7 +939,9 @@ function renderDynamicScene(
                   left: characterPosition === "left" ? 80 : undefined,
                   right: characterPosition === "right" ? 80 : undefined,
                   transform:
-                    walkEntranceX !== 0
+                    walkXOffset !== 0
+                      ? `translateX(${walkXOffset}px)`
+                      : walkEntranceX !== 0
                       ? `translateX(${walkEntranceX}px)`
                       : undefined,
                   zIndex: isPrimSeated ? 18 : 25,
@@ -827,6 +956,7 @@ function renderDynamicScene(
                   rackFocus={props.rackFocus}
                   isSpeaking={isPrimarySpeaking}
                   isSeated={isPrimSeated}
+                  emotionEffect={props.emotionEffect}
                 />
               </div>
             </>
@@ -834,88 +964,84 @@ function renderDynamicScene(
         })()
       ) : character && character !== "none" ? (
         /* Single Main Character */
-        <div
-          style={{
-            position: "absolute",
-            bottom:
-              prop?.type === "software_mockup"
-                ? 30
-                : prop?.type === "office_desk_computer" ||
-              prop?.type === "executive_desk" ||
-              prop?.type === "ceo_office_desk" ||
-              prop?.type === "courtroom_desk" ||
-              prop?.type === "cash_counter" ||
-              prop?.type === "dining_table"
-                ? 195
-                : prop?.type === "tea_stall_bench" || activePrimaryPose === "sitting_stool"
-                  ? 140
-                  : prop?.type === "comparison_table" ||
-                    prop?.type === "tiered_benefit" ||
-                    prop?.type === "smartphone" ||
-                    prop?.type === "video_call" ||
-                    prop?.type === "calendar" ||
-                    prop?.type === "bill_receipt" ||
-                    prop?.type === "leaky_bucket" ||
-                    prop?.type === "credit_card_swipe" ||
-                    prop?.type === "empty_pocket"
-                    ? 120
-                    : 160,
-            left:
-              prop?.type === "software_mockup"
-                ? undefined
-                : characterPosition === "left"
-                ? 80
-                : characterPosition === "right"
-                  ? undefined
-                  : "50%",
-            right:
-              prop?.type === "software_mockup"
-                ? 30
-                : characterPosition === "right" ? 80 : undefined,
-            transform:
-              prop?.type === "software_mockup"
-                ? "none"
-                : characterPosition === "center" ? "translateX(-50%)" : undefined,
-            zIndex: prop?.type === "software_mockup" ? 40 : 18,
-          }}
-        >
-          <DynamicCharacter
-            character={character}
-            pose={activePrimaryPose}
-            scale={
-              prop?.type === "software_mockup"
-                ? 1.12
-                : prop?.type === "office_desk_computer" ||
-              prop?.type === "executive_desk" ||
-              prop?.type === "ceo_office_desk" ||
-              prop?.type === "dining_table"
-                ? 1.75
-                : prop?.type === "comparison_table" ||
-                  prop?.type === "tiered_benefit" ||
-                  prop?.type === "smartphone" ||
-                  prop?.type === "video_call" ||
-                  prop?.type === "calendar" ||
-                  prop?.type === "bill_receipt" ||
-                  prop?.type === "leaky_bucket" ||
-                  prop?.type === "credit_card_swipe" ||
-                  prop?.type === "empty_pocket"
-                  ? 1.45
-                  : 1.85
-            }
-            flip={characterPosition === "right"}
-            metaphor={props.metaphor?.type}
-            rackFocus={props.rackFocus}
-            isSpeaking={isPrimarySpeaking}
-            isSeated={
-              prop?.type === "office_desk_computer" ||
-              prop?.type === "executive_desk" ||
-              prop?.type === "ceo_office_desk" ||
-              prop?.type === "courtroom_desk" ||
-              prop?.type === "cash_counter" ||
-              prop?.type === "dining_table"
-            }
-          />
-        </div>
+        (() => {
+          const isSeated =
+            activePrimaryPose === "sitting_desk" ||
+            activePrimaryPose === "using_computer" ||
+            prop?.type === "office_desk_computer" ||
+            prop?.type === "executive_desk" ||
+            prop?.type === "ceo_office_desk" ||
+            prop?.type === "courtroom_desk" ||
+            prop?.type === "cash_counter" ||
+            prop?.type === "dining_table";
+
+          // In landscape (16:9), if a prop is on the left, stage character on the right side
+          const hasLeftProp =
+            isLandscape &&
+            Boolean(
+              prop &&
+              prop.type !== "none" &&
+              prop.type !== "office_desk_computer" &&
+              prop.type !== "executive_desk" &&
+              prop.type !== "ceo_office_desk"
+            );
+
+          const effectivePos = hasLeftProp ? "right" : characterPosition;
+
+          const defaultScale = isLandscape ? 1.25 : 1.85;
+          const deskScale = isLandscape ? 1.22 : 1.75;
+          const propScale = isLandscape ? 1.25 : 1.45;
+
+          const scale =
+            prop?.type === "software_mockup"
+              ? (isLandscape ? 1.05 : 1.12)
+              : isSeated
+              ? deskScale
+              : hasLeftProp
+              ? propScale
+              : defaultScale;
+
+          const bottomPos = isLandscape
+            ? (isSeated ? 70 : 55)
+            : (isSeated ? 195 : (hasLeftProp ? 120 : 160));
+
+          const sideOffset = isLandscape ? 280 : 80;
+
+          return (
+            <div
+              style={{
+                position: "absolute",
+                bottom: bottomPos,
+                left:
+                  effectivePos === "left"
+                    ? sideOffset
+                    : effectivePos === "right"
+                    ? undefined
+                    : "50%",
+                right: effectivePos === "right" ? sideOffset : undefined,
+                transform:
+                  walkXOffset !== 0
+                    ? `${effectivePos === "center" ? "translateX(-50%) " : ""}translateX(${walkXOffset}px)`
+                    : effectivePos === "center"
+                    ? "translateX(-50%)"
+                    : undefined,
+                zIndex: isSeated ? 18 : 25,
+              }}
+            >
+              <DynamicCharacter
+                character={character}
+                pose={activePrimaryPose}
+                scale={scale}
+                flip={effectivePos === "right" && hasLeftProp ? true : effectivePos === "right"}
+                metaphor={props.metaphor?.type}
+                rackFocus={props.rackFocus}
+                isSpeaking={isPrimarySpeaking}
+                isSeated={isSeated}
+                emotionEffect={props.emotionEffect}
+              />
+            </div>
+          );
+        })()
       ) : null}
     </>
   );
@@ -1166,4 +1292,47 @@ function renderPresetScene(
         fps
       );
   }
+}
+
+function renderLightingMood(mood?: LightingMood) {
+  if (!mood || mood === "normal") return null;
+
+  let background = "";
+  switch (mood) {
+    case "harsh_sun":
+      // 50°C Saudi Arabia / Desert heat shimmer
+      background =
+        "radial-gradient(circle at 80% 15%, rgba(251, 191, 36, 0.32) 0%, rgba(245, 158, 11, 0.16) 45%, rgba(217, 119, 6, 0.08) 75%, transparent 100%)";
+      break;
+    case "melancholy_night":
+      // Lonely bedroom in Saudi / Desolation
+      background =
+        "linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(30, 27, 75, 0.35) 60%, rgba(15, 23, 42, 0.5) 100%)";
+      break;
+    case "warm_golden":
+      // Hope, redemption, family reunion
+      background =
+        "radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.28) 0%, rgba(251, 191, 36, 0.12) 50%, transparent 80%)";
+      break;
+    case "tense_red":
+      // Conflict, betrayal, hospital emergency
+      background =
+        "radial-gradient(circle at 50% 50%, rgba(239, 68, 68, 0.22) 0%, rgba(185, 28, 28, 0.1) 60%, transparent 100%)";
+      break;
+    default:
+      return null;
+  }
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        background,
+        pointerEvents: "none",
+        zIndex: 14,
+        mixBlendMode: "screen",
+      }}
+    />
+  );
 }

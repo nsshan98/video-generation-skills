@@ -187,7 +187,7 @@ export const CHARACTER_PRESETS: Record<string, CharacterConfig> = {
     hairStyle: "sidepart",
     hairColor: "#0f172a",
     facialHair: "none",
-    eyewear: "square_black",
+    eyewear: "none",
     outfit: "formal_shirt",
     primaryColor: "#e0f2fe", // Crisp light blue formal shirt
     secondaryColor: "#ffffff",

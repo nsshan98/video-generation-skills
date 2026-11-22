@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 
 export interface TopHookCardProps {
   line1?: string;
@@ -31,9 +31,12 @@ export const TopHookCard: React.FC<TopHookCardProps> = ({
   durationFrames = 135, // 4.5s default duration
 }) => {
   const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
-  const displayLine1 = line1 || (badge ? `★ ${badge} ★` : text) || "";
-  const displayLine2 = line2 || (line1 ? subtext : text) || subtext || "";
+  const hasBadge = Boolean(badge);
+  const displayLine1 = line1 || text || (badge ? `★ ${badge} ★` : "");
+  const displayLine2 = line2 || subtext || "";
 
   // Entrance interpolation (10 frames)
   const enterProgress = interpolate(
@@ -56,12 +59,13 @@ export const TopHookCard: React.FC<TopHookCardProps> = ({
 
   const opacity = enterProgress * (1 - exitProgress);
   const translateY = interpolate(enterProgress, [0, 1], [-12, 0]) - exitProgress * 10;
+  const cardTop = top !== 150 ? top : isLandscape ? 50 : 150;
 
   return (
     <div
       style={{
         position: "absolute",
-        top,
+        top: cardTop,
         left: "50%",
         transform: `translateX(-50%) translateY(${translateY}px)`,
         opacity,
@@ -70,7 +74,7 @@ export const TopHookCard: React.FC<TopHookCardProps> = ({
         justifyContent: "center",
         alignItems: "center",
         width: "90%",
-        maxWidth: 820,
+        maxWidth: isLandscape ? 880 : 820,
         pointerEvents: "none",
       }}
     >
@@ -80,7 +84,7 @@ export const TopHookCard: React.FC<TopHookCardProps> = ({
           backdropFilter: "blur(24px)",
           border: "3px solid #eab308",
           borderRadius: 24,
-          padding: "24px 36px",
+          padding: isLandscape ? "14px 28px" : "24px 36px",
           width: "100%",
           textAlign: "center",
           boxShadow:
@@ -90,6 +94,23 @@ export const TopHookCard: React.FC<TopHookCardProps> = ({
           gap: 10,
         }}
       >
+        {hasBadge && (line1 || text) && (
+          <div
+            style={{
+              alignSelf: "center",
+              backgroundColor: "#eab308",
+              color: "#0f172a",
+              fontSize: 16,
+              fontWeight: 900,
+              padding: "4px 16px",
+              borderRadius: 14,
+              letterSpacing: 1,
+            }}
+          >
+            ★ {badge} ★
+          </div>
+        )}
+
         {/* Line 1: White Hook Setup */}
         <div
           style={{

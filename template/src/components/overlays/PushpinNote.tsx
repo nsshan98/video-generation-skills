@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 
 export interface PushpinNoteProps {
   category?: string;
@@ -30,6 +30,8 @@ export const PushpinNote: React.FC<PushpinNoteProps> = ({
   durationFrames = 135, // 4.5s default duration
 }) => {
   const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
   // Smooth ease-out entrance (fades in and glides down gently by 12px over 10 frames)
   const enterProgress = interpolate(
@@ -52,13 +54,15 @@ export const PushpinNote: React.FC<PushpinNoteProps> = ({
 
   const opacity = enterProgress * (1 - exitProgress);
   const translateY = interpolate(enterProgress, [0, 1], [-12, 0]) - exitProgress * 10;
+  const noteTop = top !== 140 ? top : isLandscape ? 60 : 140;
+  const noteLeft = left ?? (right ? undefined : isLandscape ? 100 : 60);
 
   return (
     <div
       style={{
         position: "absolute",
-        top,
-        left: left ?? (right ? undefined : 60),
+        top: noteTop,
+        left: noteLeft,
         right: right,
         transform: `translateY(${translateY}px)`,
         opacity,

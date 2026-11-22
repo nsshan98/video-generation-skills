@@ -32,11 +32,32 @@ const getFps = (): number =>
 
 export const Root: React.FC = () => (
   <>
+    {/* 1. Default / Config-driven Composition */}
     <Composition
       id="Main"
       component={Video}
       width={getWidth()}
       height={getHeight()}
+      fps={getFps()}
+      durationInFrames={getDuration()}
+    />
+
+    {/* 2. 9:16 Vertical Composition (YouTube Shorts / Instagram Reels / TikTok) */}
+    <Composition
+      id="Vertical"
+      component={Video}
+      width={1080}
+      height={1920}
+      fps={getFps()}
+      durationInFrames={getDuration()}
+    />
+
+    {/* 3. 16:9 Widescreen Composition (YouTube Standard Landscape HD) */}
+    <Composition
+      id="Landscape"
+      component={Video}
+      width={1920}
+      height={1080}
       fps={getFps()}
       durationInFrames={getDuration()}
     />

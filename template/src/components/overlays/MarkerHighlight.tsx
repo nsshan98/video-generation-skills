@@ -8,7 +8,8 @@ interface MarkerHighlightProps {
 
 export const MarkerHighlight: React.FC<MarkerHighlightProps> = ({ config }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
   if (!config || !config.text) return null;
 
@@ -32,18 +33,22 @@ export const MarkerHighlight: React.FC<MarkerHighlightProps> = ({ config }) => {
 
   // Overlap prevention safeguard: Never allow bottom closer than 280px to prevent colliding with SubtitlePill
   const safeBottom = config.position?.bottom !== undefined
-    ? `${Math.max(config.position.bottom, 280)}px`
+    ? `${Math.max(config.position.bottom, isLandscape ? 120 : 280)}px`
     : undefined;
 
   const safeTop = config.position?.top !== undefined
     ? `${config.position.top}px`
-    : (safeBottom ? undefined : "460px");
+    : (safeBottom ? undefined : isLandscape ? "80px" : "460px");
+
+  const highlightLeft = (config.position as any)?.left !== undefined
+    ? `${(config.position as any).left}px`
+    : (isLandscape ? "525px" : "50%");
 
   return (
     <div
       style={{
         position: "absolute",
-        left: "50%",
+        left: highlightLeft,
         top: safeTop,
         bottom: safeBottom,
         transform: `translateX(-50%) scale(${cardPop})`,

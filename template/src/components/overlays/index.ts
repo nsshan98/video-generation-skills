@@ -7,3 +7,5 @@ export * from "./TopHookCard";
 export * from "./MarkerHighlight";
 export * from "./TornPaperCard";
 export * from "./CinematicOverlay";
+export * from "./TornPaperQuoteBanner";
+export * from "./StickyHookBanner";

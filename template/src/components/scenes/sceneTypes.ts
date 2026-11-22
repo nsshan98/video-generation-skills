@@ -1,4 +1,6 @@
 import { CharacterPose } from "../characters/characterPresets";
+import { StickyHookBannerConfig } from "../overlays/StickyHookBanner";
+import { TornPaperQuoteConfig } from "../overlays/TornPaperQuoteBanner";
 
 export type BackgroundTheme =
   | "village_sunset"
@@ -58,6 +60,21 @@ export interface TieredBenefitConfig {
   citation?: string; // e.g. "ভাবার্থ • The 48 Laws of Power • Law 9"
 }
 
+export interface WisdomCardItem {
+  number: string; // e.g. "০১" or "Rule 1"
+  title: string; // e.g. "ধনী হওয়া বনাম ধনী থাকা"
+  description: string; // e.g. "টাকা কামানো ঝুঁকি নেওয়া, ধরে রাখা বিনম্রতা।"
+  icon?: string; // e.g. "💎", "🛡️", "🌱", "🕊️"
+  tag?: string;
+}
+
+export interface WisdomTakeawayConfig {
+  heading: string; // e.g. "৩টি আর্থিক শিক্ষা যা সবাই মিস করে"
+  subheading?: string; // e.g. "The Psychology of Money • তাপসের জীবনের শিক্ষা"
+  sourceBook?: string; // e.g. "The Psychology of Money"
+  cards: WisdomCardItem[];
+}
+
 export interface ScenePropConfig {
   type:
     | "none"
@@ -92,7 +109,13 @@ export interface ScenePropConfig {
     | "bill_receipt"
     | "leaky_bucket"
     | "credit_card_swipe"
-    | "empty_pocket";
+    | "empty_pocket"
+    | "biscuit_tin_notes"
+    | "xerox_machine"
+    | "vintage_ledger"
+    | "certificate_frame"
+    | "money_stack"
+    | "wisdom_takeaway";
   imageSrc?: string;
   width?: number;
   height?: number;
@@ -135,6 +158,7 @@ export interface ScenePropConfig {
   markerCircle?: boolean;
   calendarTitle?: string;
   billTitle?: string;
+  totalAmount?: string;
   billNumber?: string;
   billItems?: Array<{ label: string; amount: string }>;
   stampText?: string;
@@ -145,12 +169,22 @@ export interface ScenePropConfig {
   cardStatus?: "DECLINED" | "APPROVED";
   cardStatusText?: string;
   cardName?: string;
+  // SobEUlto & Emotional Narrative Props
+  biscuitTinText?: string;
+  noteCount?: number | string;
+  featuredNoteText?: string;
+  xeroxText?: string;
+  certificateTitle?: string;
+  certificateName?: string;
+  moneyAmountText?: string;
+  wisdomTakeaway?: WisdomTakeawayConfig;
 }
 
 export interface PinNoteConfig {
   category: string;
   headline: string;
   subtext: string;
+  top?: number;
   position?: "top-left" | "top-right";
   rotation?: number;
   delayFrames?: number;
@@ -175,6 +209,7 @@ export interface HookCardConfig {
   text?: string;
   subtext?: string;
   badge?: string;
+  top?: number;
   start?: number;
   duration?: number;
   delayFrames?: number;
@@ -186,6 +221,24 @@ export interface MetaphorConfig {
   intensity?: number;
 }
 
+export type CameraMotion =
+  | "none"
+  | "slow_push"
+  | "slow_pull"
+  | "pan_left"
+  | "pan_right"
+  | "dramatic_zoom";
+
+export type CameraShot = "wide" | "medium" | "close_up";
+export type EmotionEffect = "none" | "tears" | "sweat" | "sigh" | "shock_lines";
+export type LightingMood = "normal" | "harsh_sun" | "melancholy_night" | "warm_golden" | "tense_red";
+
+export interface PoseTransition {
+  pose: CharacterPose;
+  atSecond?: number;
+  atFrame?: number;
+}
+
 export interface AnimatedSceneConfig {
   sceneIndex: number;
   subtitle: string;
@@ -193,9 +246,11 @@ export interface AnimatedSceneConfig {
   character?: string;
   characterPose?: CharacterPose;
   characterPosition?: "center" | "left" | "right";
+  poseSequence?: PoseTransition[];
   secondaryCharacter?: string;
   secondaryPose?: CharacterPose;
   secondaryPosition?: "center" | "left" | "right";
+  secondaryPoseSequence?: PoseTransition[];
   tertiaryCharacter?: string;
   tertiaryPose?: CharacterPose;
   tertiaryPosition?: "center" | "left" | "right";
@@ -208,4 +263,13 @@ export interface AnimatedSceneConfig {
   hookCard?: HookCardConfig;
   metaphor?: MetaphorConfig;
   rackFocus?: boolean; // Foreground blur depth-of-field
+  cameraMotion?: CameraMotion;
+  cameraShot?: CameraShot;
+  emotionEffect?: EmotionEffect;
+  secondaryEmotionEffect?: EmotionEffect;
+  walkIn?: "none" | "left" | "right";
+  lightingMood?: LightingMood;
+  stickyHook?: StickyHookBannerConfig;
+  tornPaperQuote?: TornPaperQuoteConfig;
+  dialogueStyle?: "speech_bubble" | "torn_paper" | "quote_banner";
 }

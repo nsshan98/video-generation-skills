@@ -5,11 +5,13 @@ import { ScenePropConfig } from "./sceneTypes";
 export interface ScenePropRendererProps {
   prop?: ScenePropConfig;
   frame?: number;
+  isLandscape?: boolean;
 }
 
 export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
   prop,
   frame = 0,
+  isLandscape = false,
 }) => {
   if (!prop || prop.type === "none") return null;
 
@@ -207,39 +209,67 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
       );
 
     case "chart": {
-      const isUp = prop.chartDirection !== "down";
-      const color = isUp ? "#34d399" : "#f87171";
-      const bgColor = isUp ? "#022c22" : "#450a0a";
-      const borderColor = isUp ? "#10b981" : "#ef4444";
+      const isUp = prop.chartDirection !== "down" && (prop as any).trend !== "down";
+      const title = prop.chartTitle || prop.title || (isUp ? "GROWTH ANALYSIS" : "CRITICAL RISK");
+      const isDopamine = title.includes("ডোপামিন") || title.includes("Dopamine") || title.includes("ফাঁদ") || title.includes("অ্যালগরিদম");
+      const metric = prop.chartMetric || (prop as any).subtitle || ((prop as any).percentage ? `${isDopamine ? "DOPAMINE SPIKE " : "+"}${(prop as any).percentage}%` : (isUp ? "HIGH LEVEL" : "CRASH ⚠"));
+      const color = isDopamine ? "#f43f5e" : isUp ? "#34d399" : "#f87171";
+      const bgColor = isDopamine ? "rgba(24, 10, 28, 0.95)" : isUp ? "#022c22" : "#450a0a";
+      const borderColor = isDopamine ? "#fb7185" : isUp ? "#10b981" : "#ef4444";
 
       return (
         <div
           style={{
             position: "absolute",
-            top: 160,
-            left: 80,
-            right: 80,
+            top: isLandscape ? 110 : 160,
+            left: isLandscape ? 120 : 80,
+            width: isLandscape ? 880 : undefined,
+            right: isLandscape ? undefined : 80,
             height: 480,
             backgroundColor: bgColor,
-            border: `6px solid ${borderColor}`,
-            borderRadius: 16,
-            padding: 24,
-            boxShadow: `0 16px 36px ${isUp ? "rgba(16,185,129,0.25)" : "rgba(239,68,68,0.25)"}`,
+            border: `5px solid ${borderColor}`,
+            borderRadius: 24,
+            padding: "24px 28px",
+            boxShadow: `0 20px 50px ${isDopamine ? "rgba(244,63,94,0.35)" : isUp ? "rgba(16,185,129,0.25)" : "rgba(239,68,68,0.25)"}`,
             zIndex: 10,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
           }}
         >
-          <div
-            style={{
-              fontFamily: "sans-serif",
-              fontSize: 28,
-              color,
-              fontWeight: 800,
-            }}
-          >
-            {prop.chartTitle || (isUp ? "BUSINESS GROWTH ★★★" : "MARKET CRASH ⚠")}
+          <div>
+            <div
+              style={{
+                fontFamily: "'Hind Siliguri', 'Noto Sans Bengali', sans-serif",
+                fontSize: 32,
+                color: "#ffffff",
+                fontWeight: 900,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              {title}
+            </div>
+            <div style={{ color, fontSize: 18, fontWeight: 700, marginTop: 4 }}>
+              {isDopamine ? "🧠 সোশ্যাল মিডিয়ার ক্ষণস্থায়ী উত্তেজনা ও ক্লান্তি চক্র" : "রিয়েল-টাইম ট্রেন্ড ও অ্যানালাইসিস"}
+            </div>
           </div>
           <svg viewBox="0 0 800 280" width="100%" height="240">
-            {isUp ? (
+            {isDopamine ? (
+              <>
+                <polyline
+                  points="30,240 140,230 240,40 330,240 430,60 520,240 630,50 760,250"
+                  fill="none"
+                  stroke={color}
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                {/* Spike alert markers */}
+                <circle cx="240" cy="40" r="10" fill="#fb7185" />
+                <circle cx="430" cy="60" r="10" fill="#fb7185" />
+                <circle cx="630" cy="50" r="10" fill="#fb7185" />
+              </>
+            ) : isUp ? (
               <polyline
                 points="40,240 200,190 380,140 560,90 760,20"
                 fill="none"
@@ -255,13 +285,14 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
               />
             )}
             <text
-              x={isUp ? 360 : 320}
-              y={isUp ? 60 : 230}
+              x={350}
+              y={isDopamine ? 45 : (isUp ? 60 : 230)}
               fill={color}
-              fontSize="32"
-              fontWeight="bold"
+              fontSize="28"
+              fontWeight="900"
+              fontFamily="sans-serif"
             >
-              {prop.chartMetric || (isUp ? "REVENUE 10X 🚀" : "DOWN -80% 📉")}
+              {metric}
             </text>
           </svg>
         </div>
@@ -310,9 +341,10 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
         <div
           style={{
             position: "absolute",
-            top: 240,
-            left: 0,
-            right: 0,
+            top: isLandscape ? 150 : 240,
+            left: isLandscape ? 360 : 0,
+            right: isLandscape ? undefined : 0,
+            width: isLandscape ? 420 : undefined,
             textAlign: "center",
             zIndex: 20,
           }}
@@ -320,20 +352,21 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
           <div
             style={{
               fontSize: 140,
-              filter: "drop-shadow(0 0 30px rgba(239, 68, 68, 0.8))",
+              filter: "drop-shadow(0 0 35px rgba(56, 189, 248, 0.8))",
             }}
           >
             🛡️
           </div>
           <div
             style={{
-              color: "#fca5a5",
-              fontSize: 28,
-              fontWeight: 700,
+              color: "#38bdf8",
+              fontSize: 30,
+              fontWeight: 800,
               marginTop: 12,
+              fontFamily: "'Hind Siliguri', sans-serif",
             }}
           >
-            {prop.shieldLabel || "ঈর্ষার হাত থেকে বাঁচতে বিনয়ী হোন"}
+            {prop.shieldLabel || prop.title || "ডিজিটাল ডিস্ট্রাকশন থেকে মুক্ত থাকুন"}
           </div>
         </div>
       );
@@ -1122,24 +1155,32 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
 
     case "smartphone": {
       const floatY = Math.sin(frame * 0.08) * 8;
+      const isSocial =
+        prop.screenContent === "social" ||
+        Boolean(
+          prop.title?.includes("রিলস") ||
+          prop.title?.includes("শর্টস") ||
+          prop.title?.includes("মিম") ||
+          prop.title?.includes("সোশ্যাল")
+        );
+      const isChat = !isSocial && (prop.screenContent === "chat" || Boolean(prop.chatGroupName) || Boolean(prop.chatMessages));
       const caller = prop.callerName || "বাবা";
       const status = prop.callStatus || "৩ দিন ধরে কোনো কল নেই! 📴";
-      const isChat = prop.screenContent === "chat" || Boolean(prop.chatGroupName) || Boolean(prop.chatMessages);
 
       return (
         <div
           style={{
             position: "absolute",
-            top: 200 + floatY,
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: isChat ? 330 : 280,
-            height: isChat ? 530 : 440,
+            top: (isLandscape ? 110 : 200) + floatY,
+            left: isLandscape ? 360 : "50%",
+            transform: isLandscape ? undefined : "translateX(-50%)",
+            width: isChat || isSocial ? 330 : 280,
+            height: isChat || isSocial ? (isLandscape ? 500 : 540) : 440,
             backgroundColor: "#0f172a",
             borderRadius: 36,
             border: "6px solid #334155",
             boxShadow:
-              "0 25px 60px rgba(0,0,0,0.85), 0 0 30px rgba(56, 189, 248, 0.25)",
+              "0 25px 60px rgba(0,0,0,0.85), 0 0 35px rgba(236, 72, 153, 0.35)",
             zIndex: 25,
             padding: "16px 14px",
             display: "flex",
@@ -1160,7 +1201,118 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
           />
 
           {/* Screen Content */}
-          {isChat ? (
+          {isSocial ? (
+            <div
+              style={{
+                width: "100%",
+                flex: 1,
+                borderRadius: 22,
+                overflow: "hidden",
+                position: "relative",
+                background: "linear-gradient(145deg, #1e1b4b 0%, #311042 50%, #1e112a 100%)",
+                border: "1px solid rgba(255,255,255,0.12)",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                padding: "16px 14px",
+              }}
+            >
+              {/* Header */}
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  color: "#ffffff",
+                  fontSize: 14,
+                  fontWeight: 900,
+                }}
+              >
+                <span style={{ color: "#ec4899", display: "flex", alignItems: "center", gap: 6 }}>
+                  <span style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: "#ef4444", animation: "pulse" }} />
+                  REELS / SHORTS
+                </span>
+                <span style={{ backgroundColor: "#ef4444", color: "#ffffff", fontSize: 11, padding: "2px 8px", borderRadius: 10 }}>
+                  99+ NOTIFS
+                </span>
+              </div>
+
+              {/* Center Spinning Meme / Reel Graphic */}
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: 10,
+                }}
+              >
+                <div
+                  style={{
+                    width: 120,
+                    height: 120,
+                    borderRadius: 20,
+                    background: "linear-gradient(135deg, #ec4899, #8b5cf6)",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    fontSize: 54,
+                    boxShadow: "0 10px 30px rgba(236,72,153,0.5)",
+                    transform: `scale(${1 + Math.sin(frame * 0.15) * 0.05})`,
+                  }}
+                >
+                  📱
+                </div>
+                <div style={{ color: "#ffffff", fontSize: 16, fontWeight: 800 }}>
+                  অন্তহীন স্ক্রলিং ফাঁদ!
+                </div>
+              </div>
+
+              {/* Right Side Social Action Buttons */}
+              <div
+                style={{
+                  position: "absolute",
+                  right: 14,
+                  bottom: 70,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 12,
+                  alignItems: "center",
+                  color: "#ffffff",
+                  fontSize: 12,
+                  fontWeight: 700,
+                }}
+              >
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                  <span style={{ fontSize: 22 }}>❤️</span>
+                  <span>142K</span>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                  <span style={{ fontSize: 22 }}>💬</span>
+                  <span>4.8K</span>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                  <span style={{ fontSize: 22 }}>↗️</span>
+                  <span>Share</span>
+                </div>
+              </div>
+
+              {/* Bottom Infinite Scroll Warning Banner */}
+              <div
+                style={{
+                  backgroundColor: "rgba(239, 68, 68, 0.9)",
+                  borderRadius: 12,
+                  padding: "8px 10px",
+                  color: "#ffffff",
+                  fontSize: 13,
+                  fontWeight: 800,
+                  textAlign: "center",
+                  boxShadow: "0 4px 15px rgba(239,68,68,0.4)",
+                }}
+              >
+                ⏳ সময় নষ্ট হচ্ছে: ২ ঘণ্টা পার!
+              </div>
+            </div>
+          ) : isChat ? (
             <div
               style={{
                 width: "100%",
@@ -1680,9 +1832,11 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
           style={{
             position: "absolute",
             bottom: 0,
-            left: 0,
-            right: 0,
-            height: 750,
+            left: isLandscape ? "50%" : 0,
+            right: isLandscape ? undefined : 0,
+            transform: isLandscape ? "translateX(-50%)" : undefined,
+            width: isLandscape ? 1200 : "100%",
+            height: isLandscape ? 520 : 750,
             zIndex: 22,
             pointerEvents: "none",
           }}
@@ -2229,9 +2383,9 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
         <div
           style={{
             position: "absolute",
-            top: prop.top ?? 220,
-            left: "50%",
-            transform: "translateX(-50%)",
+            top: prop.top ?? (isLandscape ? 120 : 220),
+            left: isLandscape ? 360 : "50%",
+            transform: isLandscape ? undefined : "translateX(-50%)",
             width: 480,
             zIndex: 35,
           }}
@@ -2610,9 +2764,9 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
         <div
           style={{
             position: "absolute",
-            top: prop.top ?? 220,
-            left: "50%",
-            transform: "translateX(-50%)",
+            top: prop.top ?? (isLandscape ? 120 : 220),
+            left: isLandscape ? 360 : "50%",
+            transform: isLandscape ? undefined : "translateX(-50%)",
             width: 480,
             zIndex: 35,
           }}
@@ -2775,6 +2929,649 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
             </div>
             <div style={{ color: "#94a3b8", fontSize: 18, fontWeight: 700, marginTop: 10, fontFamily: "'Hind Siliguri', sans-serif" }}>
               অবশিষ্ট ব্যালেন্স: ০ টাকা
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    case "biscuit_tin_notes": {
+      const tinTitle = prop.biscuitTinText || "বিস্কুট";
+      const noteCount = prop.noteCount || "৪৭টা চিরকুট";
+      const featuredNote = prop.featuredNoteText || "পরে দিও — ২০৳";
+      const floatY = Math.sin(frame * 0.05) * 5;
+
+      return (
+        <div
+          style={{
+            position: "absolute",
+            top: (prop.top ?? (isLandscape ? 220 : 380)) + floatY,
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: isLandscape ? 580 : 520,
+            zIndex: 35,
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: "rgba(15, 23, 42, 0.94)",
+              borderRadius: 28,
+              border: "3px solid #f59e0b",
+              padding: "24px 28px",
+              boxShadow:
+                "0 25px 60px rgba(0,0,0,0.8), 0 0 35px rgba(245, 158, 11, 0.25)",
+              textAlign: "center",
+            }}
+          >
+            {/* Tin Box & Notes SVG */}
+            <svg viewBox="0 0 320 220" style={{ width: 280, height: 190, margin: "0 auto" }}>
+              {/* Tin shadow */}
+              <ellipse cx="160" cy="205" rx="110" ry="14" fill="rgba(0,0,0,0.5)" />
+
+              {/* Tin Lower Body (Classic Cylindrical Metal Tin) */}
+              <defs>
+                <linearGradient id="tinGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#92400e" />
+                  <stop offset="35%" stopColor="#d97706" />
+                  <stop offset="60%" stopColor="#f59e0b" />
+                  <stop offset="85%" stopColor="#b45309" />
+                  <stop offset="100%" stopColor="#78350f" />
+                </linearGradient>
+                <linearGradient id="lidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#b45309" />
+                  <stop offset="50%" stopColor="#fbbf24" />
+                  <stop offset="100%" stopColor="#92400e" />
+                </linearGradient>
+              </defs>
+
+              {/* Main Tin Box */}
+              <rect x="60" y="90" width="200" height="110" rx="14" fill="url(#tinGrad)" stroke="#78350f" strokeWidth="3" />
+              {/* Tin Rim Lines */}
+              <line x1="60" y1="105" x2="260" y2="105" stroke="#fde68a" strokeWidth="2" opacity="0.6" />
+              <line x1="60" y1="185" x2="260" y2="185" stroke="#78350f" strokeWidth="2" />
+
+              {/* Vintage Label on Tin */}
+              <rect x="90" y="125" width="140" height="46" rx="8" fill="#fef3c7" stroke="#b45309" strokeWidth="2" />
+              <text x="160" y="156" fill="#92400e" fontSize="22" fontWeight="900" fontFamily="'Hind Siliguri', sans-serif" textAnchor="middle">
+                {tinTitle}
+              </text>
+
+              {/* Overflowing Folded Paper Chits (Scattered) */}
+              {/* Background Chit 1 */}
+              <polygon points="90,75 140,55 155,95 105,105" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
+              {/* Background Chit 2 */}
+              <polygon points="170,60 225,70 215,105 160,95" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="1.5" />
+              {/* Background Chit 3 */}
+              <polygon points="120,50 180,45 185,85 125,90" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="1.5" />
+
+              {/* Tilted Open Tin Lid */}
+              <g transform="rotate(-22 80 80)">
+                <ellipse cx="100" cy="70" rx="75" ry="14" fill="url(#lidGrad)" stroke="#78350f" strokeWidth="2.5" />
+                <rect x="92" y="56" width="16" height="8" rx="3" fill="#78350f" />
+              </g>
+
+              {/* Big Featured "পরে দিও" Chit in Front */}
+              <g transform="rotate(3 160 85)">
+                <rect x="105" y="55" width="115" height="50" rx="4" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.3))" />
+                {/* Lined paper lines */}
+                <line x1="112" y1="70" x2="212" y2="70" stroke="#bae6fd" strokeWidth="1" />
+                <line x1="112" y1="85" x2="212" y2="85" stroke="#bae6fd" strokeWidth="1" />
+                {/* Handwritten Bengali Note */}
+                <text x="162" y="80" fill="#dc2626" fontSize="16" fontWeight="900" fontFamily="'Hind Siliguri', sans-serif" textAnchor="middle">
+                  {featuredNote}
+                </text>
+              </g>
+
+              {/* Little sparkle */}
+              <circle cx="235" cy="50" r="3" fill="#fde047" opacity="0.8" />
+              <polygon points="235,42 237,49 244,50 237,51 235,58 233,51 226,50 233,49" fill="#facc15" />
+            </svg>
+
+            {/* Chits Count Badge */}
+            <div
+              style={{
+                marginTop: 12,
+                backgroundColor: "#b45309",
+                color: "#fef3c7",
+                fontFamily: "'Hind Siliguri', sans-serif",
+                fontSize: 22,
+                fontWeight: 900,
+                padding: "8px 20px",
+                borderRadius: 999,
+                display: "inline-block",
+                border: "2px solid #facc15",
+                boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
+              }}
+            >
+              📦 {noteCount}
+            </div>
+
+            <div
+              style={{
+                color: "#cbd5e1",
+                fontSize: 18,
+                fontWeight: 700,
+                marginTop: 8,
+                fontFamily: "'Hind Siliguri', sans-serif",
+              }}
+            >
+              অদৃশ্য সামাজিক সম্পদ • "পরে দিও"
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    case "xerox_machine": {
+      const shopName = prop.xeroxText || "মা তারা জেরক্স";
+      const scanBeam = (Math.sin(frame * 0.12) + 1) / 2; // 0 to 1
+      const scanX = 75 + scanBeam * 110;
+
+      return (
+        <div
+          style={{
+            position: "absolute",
+            top: prop.top ?? (isLandscape ? 200 : 360),
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: isLandscape ? 560 : 500,
+            zIndex: 35,
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: "rgba(15, 23, 42, 0.94)",
+              borderRadius: 28,
+              border: "3px solid #0284c7",
+              padding: "24px 28px",
+              boxShadow: "0 25px 60px rgba(0,0,0,0.8), 0 0 30px rgba(2, 132, 199, 0.3)",
+              textAlign: "center",
+            }}
+          >
+            {/* Shop Signboard */}
+            <div
+              style={{
+                backgroundColor: "#0369a1",
+                color: "#ffffff",
+                fontFamily: "'Hind Siliguri', sans-serif",
+                fontSize: 24,
+                fontWeight: 900,
+                padding: "8px 24px",
+                borderRadius: 14,
+                display: "inline-block",
+                border: "2px solid #38bdf8",
+                marginBottom: 16,
+                letterSpacing: 1,
+              }}
+            >
+              🖨️ {shopName}
+            </div>
+
+            {/* Heavy Xerox Machine SVG */}
+            <svg viewBox="0 0 280 200" style={{ width: 260, height: 185, margin: "0 auto" }}>
+              {/* Machine Stand / Base */}
+              <rect x="40" y="110" width="200" height="80" rx="8" fill="#334155" stroke="#1e293b" strokeWidth="3" />
+              {/* Lower Paper Drawer Handle */}
+              <rect x="80" y="145" width="120" height="24" rx="4" fill="#475569" />
+              <rect x="120" y="153" width="40" height="6" rx="2" fill="#94a3b8" />
+
+              {/* Upper Scanning Unit */}
+              <rect x="30" y="55" width="220" height="60" rx="8" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="3" />
+              {/* Glass Bed */}
+              <rect x="65" y="65" width="130" height="38" rx="4" fill="#0f172a" stroke="#64748b" strokeWidth="2" />
+
+              {/* Glowing Green Scanning Light Beam */}
+              <line x1={scanX} y1="65" x2={scanX} y2="103" stroke="#22c55e" strokeWidth="4" opacity="0.9" filter="drop-shadow(0 0 8px #22c55e)" />
+              <line x1={scanX - 3} y1="65" x2={scanX - 3} y2="103" stroke="#86efac" strokeWidth="2" opacity="0.7" />
+
+              {/* Control Panel with Display */}
+              <rect x="202" y="62" width="42" height="44" rx="4" fill="#1e293b" />
+              <rect x="206" y="66" width="34" height="14" rx="2" fill="#052e16" />
+              <text x="223" y="77" fill="#4ade80" fontSize="7" fontWeight="bold" textAnchor="middle">
+                READY
+              </text>
+              {/* Keypad Buttons */}
+              <circle cx="212" cy="88" r="2.5" fill="#94a3b8" />
+              <circle cx="223" cy="88" r="2.5" fill="#94a3b8" />
+              <circle cx="234" cy="88" r="2.5" fill="#22c55e" />
+              <circle cx="212" cy="98" r="2.5" fill="#94a3b8" />
+              <circle cx="223" cy="98" r="2.5" fill="#94a3b8" />
+              <circle cx="234" cy="98" r="2.5" fill="#ef4444" />
+
+              {/* Open Top Lid (angled up) */}
+              <polygon points="32,55 210,30 220,38 32,58" fill="#cbd5e1" stroke="#64748b" strokeWidth="2" />
+
+              {/* Side Paper Exit Tray */}
+              <polygon points="248,115 275,110 272,125 248,125" fill="#64748b" />
+              {/* White A4 paper in tray */}
+              <polygon points="246,112 270,108 268,114 246,116" fill="#ffffff" />
+            </svg>
+
+            <div
+              style={{
+                color: "#94a3b8",
+                fontSize: 16,
+                fontWeight: 700,
+                marginTop: 8,
+                fontFamily: "'Hind Siliguri', sans-serif",
+              }}
+            >
+              ফটোকপি ও লেমিনেশন • ১০ পয়সার লড়াই
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    case "vintage_ledger": {
+      const ledgerTitle = prop.title || "হালখাতা / দেনা-পাওনা";
+
+      return (
+        <div
+          style={{
+            position: "absolute",
+            top: prop.top ?? (isLandscape ? 210 : 370),
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: isLandscape ? 560 : 500,
+            zIndex: 35,
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: "rgba(15, 23, 42, 0.94)",
+              borderRadius: 28,
+              border: "3px solid #dc2626",
+              padding: "24px 28px",
+              boxShadow: "0 25px 60px rgba(0,0,0,0.8), 0 0 30px rgba(220, 38, 38, 0.3)",
+              textAlign: "center",
+            }}
+          >
+            {/* Open Bengali Ledger SVG */}
+            <svg viewBox="0 0 300 180" style={{ width: 280, height: 168, margin: "0 auto" }}>
+              {/* Red Hardcover Spine and Edges */}
+              <rect x="20" y="25" width="260" height="135" rx="8" fill="#991b1b" stroke="#7f1d1d" strokeWidth="3" />
+              <rect x="25" y="30" width="250" height="125" rx="6" fill="#b91c1c" />
+
+              {/* Gold Embossed Floral Corners */}
+              <circle cx="36" cy="40" r="4" fill="#facc15" />
+              <circle cx="264" cy="40" r="4" fill="#facc15" />
+              <circle cx="36" cy="145" r="4" fill="#facc15" />
+              <circle cx="264" cy="145" r="4" fill="#facc15" />
+
+              {/* Two Open Pages (Warm Cream Paper) */}
+              {/* Left Page */}
+              <rect x="38" y="38" width="108" height="110" fill="#fef3c7" stroke="#d97706" strokeWidth="1" />
+              {/* Right Page */}
+              <rect x="154" y="38" width="108" height="110" fill="#fef3c7" stroke="#d97706" strokeWidth="1" />
+              {/* Spine Crease */}
+              <line x1="150" y1="36" x2="150" y2="150" stroke="#78350f" strokeWidth="4" />
+
+              {/* Accounting Columns on Pages */}
+              {/* Left Page Columns (জমা / বাকি) */}
+              <text x="92" y="54" fill="#78350f" fontSize="11" fontWeight="bold" fontFamily="'Hind Siliguri', sans-serif" textAnchor="middle">
+                জমা (হিসাব)
+              </text>
+              <line x1="42" y1="60" x2="142" y2="60" stroke="#b45309" strokeWidth="1.5" />
+              <line x1="42" y1="80" x2="142" y2="80" stroke="#cbd5e1" strokeWidth="1" />
+              <line x1="42" y1="100" x2="142" y2="100" stroke="#cbd5e1" strokeWidth="1" />
+              <line x1="42" y1="120" x2="142" y2="120" stroke="#cbd5e1" strokeWidth="1" />
+              <line x1="90" y1="60" x2="90" y2="140" stroke="#b45309" strokeWidth="1" />
+
+              {/* Right Page Columns (খরচ / দেনা) */}
+              <text x="208" y="54" fill="#78350f" fontSize="11" fontWeight="bold" fontFamily="'Hind Siliguri', sans-serif" textAnchor="middle">
+                বাকি / খরচ
+              </text>
+              <line x1="158" y1="60" x2="258" y2="60" stroke="#b45309" strokeWidth="1.5" />
+              <line x1="158" y1="80" x2="258" y2="80" stroke="#cbd5e1" strokeWidth="1" />
+              <line x1="158" y1="100" x2="258" y2="100" stroke="#cbd5e1" strokeWidth="1" />
+              <line x1="158" y1="120" x2="258" y2="120" stroke="#cbd5e1" strokeWidth="1" />
+              <line x1="206" y1="60" x2="206" y2="140" stroke="#b45309" strokeWidth="1" />
+
+              {/* Gold Ribbon Bookmark Hanging Out */}
+              <path d="M 150 148 Q 155 168 165 174 L 172 165 L 168 174 Z" fill="#eab308" />
+            </svg>
+
+            <div
+              style={{
+                marginTop: 12,
+                backgroundColor: "#7f1d1d",
+                color: "#fee2e2",
+                fontFamily: "'Hind Siliguri', sans-serif",
+                fontSize: 22,
+                fontWeight: 900,
+                padding: "8px 22px",
+                borderRadius: 999,
+                display: "inline-block",
+                border: "2px solid #ef4444",
+              }}
+            >
+              📖 {ledgerTitle}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    case "certificate_frame": {
+      const certTitle = prop.certificateTitle || "১ম স্থান • মেধা তালিকা";
+      const studentName = prop.certificateName || "তাপস কুমার দে";
+
+      return (
+        <div
+          style={{
+            position: "absolute",
+            top: prop.top ?? (isLandscape ? 210 : 360),
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: isLandscape ? 560 : 480,
+            zIndex: 35,
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: "rgba(15, 23, 42, 0.94)",
+              borderRadius: 28,
+              border: "3px solid #eab308",
+              padding: "24px 28px",
+              boxShadow: "0 25px 60px rgba(0,0,0,0.8), 0 0 35px rgba(234, 179, 8, 0.3)",
+              textAlign: "center",
+            }}
+          >
+            {/* Hanging Certificate Frame SVG */}
+            <svg viewBox="0 0 280 190" style={{ width: 260, height: 175, margin: "0 auto" }}>
+              {/* Hanging String */}
+              <line x1="140" y1="10" x2="90" y2="35" stroke="#94a3b8" strokeWidth="2" />
+              <line x1="140" y1="10" x2="190" y2="35" stroke="#94a3b8" strokeWidth="2" />
+              <circle cx="140" cy="10" r="4" fill="#64748b" />
+
+              {/* Wooden Golden Frame */}
+              <rect x="40" y="32" width="200" height="150" rx="6" fill="#78350f" stroke="#b45309" strokeWidth="3" />
+              <rect x="48" y="40" width="184" height="134" rx="3" fill="#fef3c7" stroke="#d97706" strokeWidth="2" />
+
+              {/* Inner Certificate Border */}
+              <rect x="54" y="46" width="172" height="122" fill="none" stroke="#b45309" strokeWidth="1.5" strokeDasharray="4,2" />
+
+              {/* Certificate Text */}
+              <text x="140" y="68" fill="#92400e" fontSize="11" fontWeight="bold" letterSpacing="1" textAnchor="middle">
+                CERTIFICATE OF EXCELLENCE
+              </text>
+              <text x="140" y="92" fill="#1e293b" fontSize="18" fontWeight="900" fontFamily="'Hind Siliguri', sans-serif" textAnchor="middle">
+                {studentName}
+              </text>
+              <text x="140" y="112" fill="#78350f" fontSize="13" fontWeight="bold" fontFamily="'Hind Siliguri', sans-serif" textAnchor="middle">
+                {certTitle}
+              </text>
+
+              {/* Gold Ribbon & Wax Seal */}
+              <circle cx="140" cy="142" r="14" fill="#dc2626" stroke="#991b1b" strokeWidth="2" />
+              <circle cx="140" cy="142" r="10" fill="#facc15" />
+              {/* Ribbon Tails */}
+              <polygon points="134,152 130,166 137,162 144,166 140,152" fill="#dc2626" />
+            </svg>
+
+            <div
+              style={{
+                marginTop: 10,
+                backgroundColor: "#eab308",
+                color: "#0f172a",
+                fontFamily: "'Hind Siliguri', sans-serif",
+                fontSize: 20,
+                fontWeight: 900,
+                padding: "6px 20px",
+                borderRadius: 999,
+                display: "inline-block",
+              }}
+            >
+              🎓 স্কুলের গর্ব • অতীত স্মৃতি
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    case "money_stack": {
+      const amount = prop.moneyAmountText || "লাখ টাকার কর্পোরেট স্বপ্ন";
+
+      return (
+        <div
+          style={{
+            position: "absolute",
+            top: prop.top ?? (isLandscape ? 220 : 380),
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: isLandscape ? 540 : 480,
+            zIndex: 35,
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: "rgba(15, 23, 42, 0.94)",
+              borderRadius: 28,
+              border: "3px solid #22c55e",
+              padding: "24px 28px",
+              boxShadow: "0 25px 60px rgba(0,0,0,0.8), 0 0 35px rgba(34, 197, 94, 0.3)",
+              textAlign: "center",
+            }}
+          >
+            {/* Stacks of Currency Notes SVG */}
+            <svg viewBox="0 0 280 160" style={{ width: 260, height: 150, margin: "0 auto" }}>
+              <defs>
+                <linearGradient id="noteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#15803d" />
+                  <stop offset="50%" stopColor="#22c55e" />
+                  <stop offset="100%" stopColor="#166534" />
+                </linearGradient>
+              </defs>
+
+              {/* Lower Note Stack */}
+              <rect x="50" y="80" width="180" height="50" rx="6" fill="#14532d" />
+              <rect x="55" y="75" width="170" height="15" rx="3" fill="#166534" stroke="#4ade80" strokeWidth="0.5" />
+              <rect x="55" y="65" width="170" height="15" rx="3" fill="#15803d" stroke="#4ade80" strokeWidth="0.5" />
+
+              {/* Top Banknote Bundle */}
+              <rect x="50" y="50" width="180" height="40" rx="4" fill="url(#noteGrad)" stroke="#86efac" strokeWidth="2" />
+              {/* Paper Strap */}
+              <rect x="125" y="50" width="30" height="40" fill="#fef08a" stroke="#ca8a04" strokeWidth="1" />
+              <text x="140" y="75" fill="#713f12" fontSize="9" fontWeight="bold" textAnchor="middle">
+                BANK
+              </text>
+
+              {/* 500 Taka / Dollar Marks */}
+              <circle cx="85" cy="70" r="10" fill="none" stroke="#bbf7d0" strokeWidth="1.5" />
+              <text x="85" y="74" fill="#f0fdf4" fontSize="11" fontWeight="bold" textAnchor="middle">
+                ৳
+              </text>
+              <circle cx="195" cy="70" r="10" fill="none" stroke="#bbf7d0" strokeWidth="1.5" />
+              <text x="195" y="74" fill="#f0fdf4" fontSize="11" fontWeight="bold" textAnchor="middle">
+                ৳
+              </text>
+
+              {/* Gold Sparkles */}
+              <circle cx="45" cy="40" r="3" fill="#facc15" />
+              <circle cx="235" cy="35" r="4" fill="#facc15" />
+            </svg>
+
+            <div
+              style={{
+                marginTop: 10,
+                backgroundColor: "#166534",
+                color: "#bbf7d0",
+                fontFamily: "'Hind Siliguri', sans-serif",
+                fontSize: 22,
+                fontWeight: 900,
+                padding: "8px 24px",
+                borderRadius: 999,
+                display: "inline-block",
+                border: "2px solid #4ade80",
+              }}
+            >
+              💵 {amount}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    case "wisdom_takeaway": {
+      const cfg = prop.wisdomTakeaway;
+      if (!cfg || !cfg.cards || cfg.cards.length === 0) return null;
+
+      const heading = cfg.heading;
+      const subheading = cfg.subheading || cfg.sourceBook || "বইয়ের মূল দর্শন";
+
+      return (
+        <div
+          style={{
+            position: "absolute",
+            top: prop.top ?? (isLandscape ? 130 : 250),
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: isLandscape ? 900 : 780,
+            zIndex: 42,
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: "rgba(15, 23, 42, 0.96)",
+              borderRadius: 28,
+              border: "3px solid #38bdf8",
+              padding: isLandscape ? "24px 32px" : "32px 36px",
+              boxShadow:
+                "0 25px 60px rgba(0,0,0,0.85), 0 0 40px rgba(56, 189, 248, 0.25)",
+            }}
+          >
+            {/* Header: Book / Wisdom Tag */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                marginBottom: 16,
+                borderBottom: "1px solid rgba(255,255,255,0.12)",
+                paddingBottom: 14,
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    backgroundColor: "#0284c7",
+                    color: "#ffffff",
+                    fontFamily: "'Hind Siliguri', sans-serif",
+                    fontSize: 15,
+                    fontWeight: 900,
+                    padding: "3px 14px",
+                    borderRadius: 999,
+                    display: "inline-block",
+                    letterSpacing: 0.5,
+                    marginBottom: 6,
+                  }}
+                >
+                  📖 {subheading}
+                </div>
+                <h3
+                  style={{
+                    margin: 0,
+                    fontFamily: "'Hind Siliguri', sans-serif",
+                    fontSize: isLandscape ? 28 : 32,
+                    fontWeight: 900,
+                    color: "#f8fafc",
+                    lineHeight: 1.25,
+                  }}
+                >
+                  {heading}
+                </h3>
+              </div>
+            </div>
+
+            {/* Sequential / Stacked Rule Cards */}
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              {cfg.cards.map((card, idx) => {
+                // Staggered spring entrance per card
+                const delayFrames = idx * 6;
+                const progress = Math.min(1, Math.max(0, (frame - delayFrames) / 10));
+                const translateY = (1 - progress) * 20;
+
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      backgroundColor: "rgba(30, 41, 59, 0.85)",
+                      border: "2px solid rgba(255, 255, 255, 0.12)",
+                      borderRadius: 18,
+                      padding: "16px 20px",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 16,
+                      transform: `translateY(${translateY}px)`,
+                      opacity: progress,
+                      boxShadow: "0 8px 20px rgba(0,0,0,0.3)",
+                    }}
+                  >
+                    {/* Number Badge */}
+                    <div
+                      style={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: "50%",
+                        backgroundColor: idx === 0 ? "#eab308" : idx === 1 ? "#38bdf8" : "#22c55e",
+                        color: "#0f172a",
+                        fontFamily: "'Hind Siliguri', sans-serif",
+                        fontSize: 22,
+                        fontWeight: 900,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
+                        boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
+                      }}
+                    >
+                      {card.number}
+                    </div>
+
+                    {/* Card Content */}
+                    <div style={{ flex: 1 }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 8,
+                          marginBottom: 4,
+                        }}
+                      >
+                        {card.icon && <span style={{ fontSize: 20 }}>{card.icon}</span>}
+                        <span
+                          style={{
+                            fontFamily: "'Hind Siliguri', sans-serif",
+                            fontSize: isLandscape ? 22 : 24,
+                            fontWeight: 800,
+                            color: "#facc15",
+                          }}
+                        >
+                          {card.title}
+                        </span>
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: "'Hind Siliguri', sans-serif",
+                          fontSize: isLandscape ? 17 : 19,
+                          fontWeight: 600,
+                          color: "#cbd5e1",
+                          lineHeight: 1.35,
+                        }}
+                      >
+                        {card.description}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

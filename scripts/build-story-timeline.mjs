@@ -160,6 +160,17 @@ for (let i = 0; i < scenes.length; i++) {
       oneTakeTransition: s.oneTakeTransition,
       cameraAngle: s.cameraAngle || (s.screenShake ? "dutch_left" : undefined),
       parallax: s.parallax !== false,
+      cameraMotion: s.cameraMotion || undefined,
+      cameraShot: s.cameraShot || undefined,
+      poseSequence: s.poseSequence || undefined,
+      secondaryPoseSequence: s.secondaryPoseSequence || undefined,
+      emotionEffect: s.emotionEffect || undefined,
+      secondaryEmotionEffect: s.secondaryEmotionEffect || undefined,
+      walkIn: s.walkIn || undefined,
+      lightingMood: s.lightingMood || undefined,
+      tornPaperQuote: s.tornPaperQuote || undefined,
+      stickyHook: s.stickyHook || undefined,
+      dialogueStyle: s.dialogueStyle || undefined,
     });
   }
 
@@ -198,8 +209,8 @@ for (let i = 0; i < scenes.length; i++) {
       });
     }
 
-    // Ding on info card, paper cutout, pin note, or marker highlight
-    if (s.tornPaperCard || s.pinNote || s.hookCard || s.markerHighlight) {
+    // Ding on info card, paper cutout, pin note, torn paper quote, sticky hook, or marker highlight
+    if (s.tornPaperCard || s.pinNote || s.hookCard || s.markerHighlight || s.tornPaperQuote || s.stickyHook) {
       soundEffects.push({
         src: "media/sfx/ding.wav",
         frame: Math.round(sceneStart * fps) + Math.round(fps * 0.25),

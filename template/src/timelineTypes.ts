@@ -157,9 +157,19 @@ export interface AnimatedSceneItem {
   particleBurst?: ParticleBurstConfig;
   markerHighlight?: MarkerHighlightConfig;
   tornPaperCard?: TornPaperCardConfig;
+  tornPaperQuote?: any;
+  stickyHook?: any;
   oneTakeTransition?: OneTakeTransitionConfig;
   cameraAngle?: CameraAngle;
   parallax?: boolean;
+  cameraMotion?: "none" | "slow_push" | "slow_pull" | "pan_left" | "pan_right" | "dramatic_zoom";
+  cameraShot?: "wide" | "medium" | "close_up";
+  poseSequence?: any[];
+  secondaryPoseSequence?: any[];
+  emotionEffect?: "none" | "tears" | "sweat" | "sigh" | "shock_lines";
+  secondaryEmotionEffect?: "none" | "tears" | "sweat" | "sigh" | "shock_lines";
+  walkIn?: "none" | "left" | "right";
+  lightingMood?: "normal" | "harsh_sun" | "melancholy_night" | "warm_golden" | "tense_red";
 }
 
 export interface MotionGraphicsSceneItem {

@@ -1,0 +1,10 @@
+{
+  "extends": "./template/tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "./template",
+    "typeRoots": ["./template/node_modules/@types"]
+  },
+  "include": [
+    "template/src/**/*"
+  ]
+}

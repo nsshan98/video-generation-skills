@@ -24,6 +24,8 @@ export interface DynamicCharacterProps {
   isSpeaking?: boolean;
   /** Explicitly indicates character is seated behind an office desk */
   isSeated?: boolean;
+  /** Micro-emotion effects: tears, sweat, sigh, shock lines */
+  emotionEffect?: "none" | "tears" | "sweat" | "sigh" | "shock_lines";
 }
 
 export const DynamicCharacter: React.FC<DynamicCharacterProps> = ({
@@ -37,6 +39,7 @@ export const DynamicCharacter: React.FC<DynamicCharacterProps> = ({
   tremble = false,
   isSpeaking,
   isSeated,
+  emotionEffect = "none",
 }) => {
   const frame = useCurrentFrame();
 
@@ -299,6 +302,9 @@ export const DynamicCharacter: React.FC<DynamicCharacterProps> = ({
         {/* 14. Mouth (Animated Talking / Frowning / Closed Listening) */}
         {renderMouth(isSad, isThinking, shouldSpeak, mouthOpen, skin.lip)}
 
+        {/* 14.5 Micro-Emotion Effects (Tears, Sweat, Sigh, Shock Lines) */}
+        {renderEmotionEffects(emotionEffect, frame)}
+
         {/* 15. Action Overlays (Magnifying glass, Empty shelf badge - rendered on top) */}
         {renderActionOverlays(pose, frame)}
       </svg>
@@ -307,6 +313,102 @@ export const DynamicCharacter: React.FC<DynamicCharacterProps> = ({
 };
 
 // --- Sub-renderers ---
+
+function renderEmotionEffects(
+  emotion?: "none" | "tears" | "sweat" | "sigh" | "shock_lines",
+  frame: number = 0
+) {
+  if (!emotion || emotion === "none") return null;
+
+  switch (emotion) {
+    case "tears": {
+      // Flowing animated tears down both cheeks (crying in grief, betrayal or shame)
+      const t1 = (frame % 50) / 50;
+      const t2 = ((frame + 25) % 50) / 50;
+      const y1 = 176 + t1 * 40;
+      const y2 = 176 + t2 * 40;
+      const op1 = Math.sin(t1 * Math.PI) * 0.95;
+      const op2 = Math.sin(t2 * Math.PI) * 0.95;
+
+      return (
+        <g id="tears-layer">
+          {/* Left Tear stream */}
+          <path
+            d={`M 139 ${y1} Q 137 ${y1 + 4} 137 ${y1 + 8} A 3 3 0 0 0 143 ${y1 + 8} Q 143 ${y1 + 4} 141 ${y1} Z`}
+            fill="#38bdf8"
+            opacity={op1}
+          />
+          {/* Right Tear stream */}
+          <path
+            d={`M 181 ${y2} Q 179 ${y2 + 4} 179 ${y2 + 8} A 3 3 0 0 0 185 ${y2 + 8} Q 185 ${y2 + 4} 183 ${y2} Z`}
+            fill="#38bdf8"
+            opacity={op2}
+          />
+          {/* Glistening eye puddle */}
+          <ellipse cx="140" cy="176" rx="4" ry="2" fill="#bae6fd" opacity="0.8" />
+          <ellipse cx="180" cy="176" rx="4" ry="2" fill="#bae6fd" opacity="0.8" />
+        </g>
+      );
+    }
+
+    case "sweat": {
+      // 50°C Saudi Heat or intense anxiety sweat drop at temple
+      const sProgress = (frame % 40) / 40;
+      const sY = 135 + sProgress * 28;
+      const sOpacity = Math.sin(sProgress * Math.PI);
+
+      return (
+        <g id="sweat-layer">
+          <path
+            d={`M 115 ${sY} Q 112 ${sY + 4} 112 ${sY + 8} A 3.5 3.5 0 0 0 119 ${sY + 8} Q 119 ${sY + 4} 116 ${sY} Z`}
+            fill="#67e8f9"
+            stroke="#0891b2"
+            strokeWidth="0.8"
+            opacity={sOpacity}
+          />
+          {/* Heat shine splash */}
+          <circle cx="114" cy={sY + 6} r="1.2" fill="#ffffff" opacity={sOpacity * 0.9} />
+        </g>
+      );
+    }
+
+    case "sigh": {
+      // Exhausted / hopeless sigh cloud drifting from mouth
+      const sighProg = (frame % 70) / 70;
+      const sighX = 166 + sighProg * 35;
+      const sighY = 196 - sighProg * 22;
+      const sighScale = 0.6 + sighProg * 0.9;
+      const sighOpacity = Math.max(0, (1 - sighProg) * 0.75);
+
+      return (
+        <g
+          id="sigh-layer"
+          transform={`translate(${sighX}, ${sighY}) scale(${sighScale})`}
+          opacity={sighOpacity}
+        >
+          <ellipse cx="0" cy="0" rx="10" ry="6.5" fill="rgba(255, 255, 255, 0.85)" />
+          <ellipse cx="7" cy="-3" rx="7" ry="5" fill="rgba(255, 255, 255, 0.75)" />
+          <ellipse cx="-6" cy="2" rx="6" ry="4" fill="rgba(255, 255, 255, 0.65)" />
+        </g>
+      );
+    }
+
+    case "shock_lines": {
+      // Shock / Betrayal radiating lines above head
+      const shockPop = Math.abs(Math.sin(frame * 0.25));
+      return (
+        <g id="shock-lines" opacity={0.85 + shockPop * 0.15}>
+          <line x1="130" y1="95" x2="115" y2="75" stroke="#facc15" strokeWidth="3" strokeLinecap="round" />
+          <line x1="160" y1="88" x2="160" y2="65" stroke="#facc15" strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="190" y1="95" x2="205" y2="75" stroke="#facc15" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      );
+    }
+
+    default:
+      return null;
+  }
+}
 
 function renderLowerBody(
   outfit: string,

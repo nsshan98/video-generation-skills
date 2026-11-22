@@ -82,7 +82,8 @@ export const SubtitlePill: React.FC<SubtitlePillProps> = ({
   words: customWords,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
   // Current audio playback time in seconds
   const currentTime = frame / fps;
@@ -160,7 +161,7 @@ export const SubtitlePill: React.FC<SubtitlePillProps> = ({
     <div
       style={{
         position: "absolute",
-        bottom,
+        bottom: isLandscape ? 36 : bottom,
         left: 40,
         right: 40,
         display: "flex",
@@ -178,8 +179,8 @@ export const SubtitlePill: React.FC<SubtitlePillProps> = ({
           backdropFilter: "blur(20px)",
           border: "1.5px solid rgba(255, 255, 255, 0.18)",
           borderRadius: 9999, // Pill capsule
-          padding: "16px 32px",
-          maxWidth: "92%",
+          padding: isLandscape ? "12px 28px" : "16px 32px",
+          maxWidth: isLandscape ? "80%" : "92%",
           boxShadow:
             "0 18px 45px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22)",
           textAlign: "center",
