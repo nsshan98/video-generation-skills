@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   PushpinNote,
   AngledSticker,
@@ -18,7 +18,7 @@ import {
   CountUpNumber,
   ParticleBurst,
 } from "../interactive";
-import { DynamicCharacter } from "../characters/DynamicCharacter";
+import { DynamicCharacter, MascotRobot } from "../characters";
 import { SceneBackground } from "./SceneBackground";
 import { ScenePropRenderer } from "./ScenePropRenderer";
 import {
@@ -125,6 +125,7 @@ export interface AnimatedStorySceneProps {
   parallax?: boolean;
   cameraMotion?: CameraMotion;
   cameraShot?: CameraShot;
+  jumpCutZoom?: "normal" | "alt_107" | "punch_115";
   poseSequence?: PoseTransition[];
   secondaryPoseSequence?: PoseTransition[];
   emotionEffect?: EmotionEffect;
@@ -134,6 +135,24 @@ export interface AnimatedStorySceneProps {
   tornPaperQuote?: any;
   stickyHook?: any;
   dialogueStyle?: "speech_bubble" | "torn_paper" | "quote_banner";
+  brandingBadge?: {
+    logo?: string;
+    brandName?: string;
+    subtext?: string;
+    accentColor?: string;
+    start?: number;
+    duration?: number;
+  };
+  mascot?: boolean;
+  characterBadge?: string;
+  secondaryBadge?: string;
+  topPillBadge?: {
+    icon?: string;
+    text: string;
+    color?: string;
+    start?: number;
+    duration?: number;
+  };
 }
 
 export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => {
@@ -302,7 +321,15 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
     shotScale = 0.92;
   }
 
-  let cameraScale = baseCameraZoom * punchZoom * motionZoom * shotScale;
+  // Jump-Cut Camera Framing (vlog-pacing alternation & punchline framing)
+  let jumpCutScale = 1.0;
+  if (props.jumpCutZoom === "alt_107") {
+    jumpCutScale = 1.075;
+  } else if (props.jumpCutZoom === "punch_115") {
+    jumpCutScale = 1.15;
+  }
+
+  let cameraScale = baseCameraZoom * punchZoom * motionZoom * shotScale * jumpCutScale;
 
   // Character walk-in entry animation
   let walkXOffset = 0;
@@ -443,6 +470,132 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
             frame={bubbleLocalFrame}
           />
         )
+      )}
+
+      {/* 2.2 Universal Branding / Headquarters / Location Badge */}
+      {props.brandingBadge && (() => {
+        const startF = props.brandingBadge.start !== undefined ? Math.round(props.brandingBadge.start * 30) : 0;
+        const durF = props.brandingBadge.duration !== undefined ? Math.round(props.brandingBadge.duration * 30) : (props.durationInFrames || 300);
+        if (frame < startF || frame > startF + durF) return null;
+        const badgeProgress = Math.min(1, Math.max(0, (frame - startF) / 12));
+        const badgeScale = interpolate(badgeProgress, [0, 1], [0.85, 1]);
+        const badgeOpacity = interpolate(badgeProgress, [0, 1], [0, 1]);
+
+        return (
+          <div
+            style={{
+              position: "absolute",
+              top: isLandscape ? 20 : 38,
+              left: "50%",
+              transform: `translateX(-50%) scale(${badgeScale})`,
+              opacity: badgeOpacity,
+              zIndex: 45,
+              pointerEvents: "none",
+              display: "flex",
+              alignItems: "center",
+              gap: 16,
+              backgroundColor: "rgba(15, 23, 42, 0.95)",
+              border: `3px solid ${props.brandingBadge.accentColor || "#f9a01b"}`,
+              borderRadius: 24,
+              padding: "10px 28px",
+              boxShadow: `0 14px 40px rgba(0,0,0,0.85), 0 0 35px ${props.brandingBadge.accentColor || "rgba(249, 160, 27, 0.45)"}`,
+            }}
+          >
+            {props.brandingBadge.logo && (
+              <Img
+                src={staticFile(props.brandingBadge.logo)}
+                style={{
+                  width: 52,
+                  height: 48,
+                  objectFit: "contain",
+                  filter: "drop-shadow(0 0 10px rgba(249, 160, 27, 0.7))",
+                }}
+              />
+            )}
+            <div style={{ textAlign: "left" }}>
+              <div
+                style={{
+                  color: "#ffffff",
+                  fontSize: 22,
+                  fontWeight: 900,
+                  fontFamily: "system-ui, sans-serif",
+                  letterSpacing: "0.14em",
+                }}
+              >
+                {props.brandingBadge.brandName}
+              </div>
+              {props.brandingBadge.subtext && (
+                <div
+                  style={{
+                    color: props.brandingBadge.accentColor || "#f9a01b",
+                    fontSize: 12,
+                    fontWeight: 900,
+                    fontFamily: "system-ui, sans-serif",
+                    letterSpacing: "0.25em",
+                  }}
+                >
+                  {props.brandingBadge.subtext}
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* 2.3 Top-Left Contextual Pill Badge (ML Bhaiya Style: e.g. ⏱ ৩ মাস খেটে...) */}
+      {props.topPillBadge && (() => {
+        const startF = props.topPillBadge.start !== undefined ? Math.round(props.topPillBadge.start * 30) : 0;
+        const durF = props.topPillBadge.duration !== undefined ? Math.round(props.topPillBadge.duration * 30) : (props.durationInFrames || 300);
+        if (frame < startF || frame > startF + durF) return null;
+        const p = Math.min(1, Math.max(0, (frame - startF) / 10));
+        return (
+          <div
+            style={{
+              position: "absolute",
+              top: isLandscape ? 32 : 140,
+              left: isLandscape ? 40 : 35,
+              transform: `translateY(${(1 - p) * -16}px)`,
+              opacity: p,
+              backgroundColor: "rgba(15, 23, 42, 0.94)",
+              border: `2px solid ${props.topPillBadge.color || "#f59e0b"}`,
+              borderRadius: 20,
+              padding: "8px 22px",
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              zIndex: 44,
+              boxShadow: "0 8px 25px rgba(0, 0, 0, 0.8)",
+              pointerEvents: "none",
+            }}
+          >
+            {props.topPillBadge.icon && <span style={{ fontSize: 18 }}>{props.topPillBadge.icon}</span>}
+            <span
+              style={{
+                color: props.topPillBadge.color || "#f59e0b",
+                fontWeight: 900,
+                fontSize: isLandscape ? 17 : 19,
+                fontFamily: "'Hind Siliguri', sans-serif",
+              }}
+            >
+              {props.topPillBadge.text}
+            </span>
+          </div>
+        );
+      })()}
+
+      {/* 2.4 Corner Tech Mascot Robot */}
+      {props.mascot !== false && (
+        <div
+          style={{
+            position: "absolute",
+            right: isLandscape ? 36 : 24,
+            bottom: isLandscape ? 24 : 160,
+            zIndex: 49,
+            pointerEvents: "none",
+          }}
+        >
+          <MascotRobot scale={isLandscape ? 0.95 : 0.85} />
+        </div>
       )}
 
       {/* 2.5 Persistent Sticky Top Hook Strip (SobEUlto / YouTube Style) */}
@@ -785,18 +938,19 @@ function renderDynamicScene(
 
       {/* 4. Characters Staging: 3 Characters, 2 Characters, or 1 Character */}
       {secondaryCharacter && tertiaryCharacter ? (
-        /* 3-Character Staging (Scale 1.55 to fit 9:16 vertical canvas) */
+        /* 3-Character Staging */
         <>
           {/* Secondary Character (Left) */}
           <div
             style={{
               position: "absolute",
-              bottom:
-                prop?.type === "dining_table" ||
-                prop?.type === "courtroom_desk" ||
-                prop?.type === "tea_stall_bench"
-                  ? 195
-                  : 160,
+              bottom: isLandscape
+                ? 50
+                : (prop?.type === "dining_table" ||
+                   prop?.type === "courtroom_desk" ||
+                   prop?.type === "tea_stall_bench"
+                     ? 195
+                     : 160),
               left: secondaryPosition === "left" ? 20 : undefined,
               right: secondaryPosition === "right" ? 20 : undefined,
               zIndex: 18,
@@ -805,7 +959,7 @@ function renderDynamicScene(
             <DynamicCharacter
               character={secondaryCharacter}
               pose={activeSecondaryPose}
-              scale={1.55}
+              scale={isLandscape ? 1.05 : 1.55}
               flip={secondaryPosition === "right"}
               isSpeaking={isSecondarySpeaking}
               isSeated={
@@ -821,12 +975,13 @@ function renderDynamicScene(
           <div
             style={{
               position: "absolute",
-              bottom:
-                prop?.type === "dining_table" ||
-                prop?.type === "courtroom_desk" ||
-                prop?.type === "tea_stall_bench"
-                  ? 195
-                  : 160,
+              bottom: isLandscape
+                ? 50
+                : (prop?.type === "dining_table" ||
+                   prop?.type === "courtroom_desk" ||
+                   prop?.type === "tea_stall_bench"
+                     ? 195
+                     : 160),
               left: tertiaryPosition === "left" ? 20 : tertiaryPosition === "right" ? undefined : "50%",
               right: tertiaryPosition === "right" ? 20 : undefined,
               transform: tertiaryPosition === "center" ? "translateX(-50%)" : undefined,
@@ -836,7 +991,7 @@ function renderDynamicScene(
             <DynamicCharacter
               character={tertiaryCharacter}
               pose={activeTertiaryPose}
-              scale={1.55}
+              scale={isLandscape ? 1.05 : 1.55}
               flip={tertiaryPosition === "right"}
               isSpeaking={isTertiarySpeaking}
               isSeated={
@@ -851,12 +1006,13 @@ function renderDynamicScene(
           <div
             style={{
               position: "absolute",
-              bottom:
-                prop?.type === "dining_table" ||
-                prop?.type === "courtroom_desk" ||
-                prop?.type === "tea_stall_bench"
-                  ? 195
-                  : 160,
+              bottom: isLandscape
+                ? 50
+                : (prop?.type === "dining_table" ||
+                   prop?.type === "courtroom_desk" ||
+                   prop?.type === "tea_stall_bench"
+                     ? 195
+                     : 160),
               left: characterPosition === "left" ? 20 : undefined,
               right: characterPosition === "right" ? 20 : undefined,
               zIndex: 18,
@@ -865,7 +1021,7 @@ function renderDynamicScene(
             <DynamicCharacter
               character={character}
               pose={activePrimaryPose}
-              scale={1.55}
+              scale={isLandscape ? 1.05 : 1.55}
               flip={characterPosition === "right"}
               metaphor={props.metaphor?.type}
               rackFocus={props.rackFocus}
@@ -880,7 +1036,7 @@ function renderDynamicScene(
           </div>
         </>
       ) : secondaryCharacter ? (
-        /* 2-Character Staging (Scale 1.75) */
+        /* 2-Character Staging */
         (() => {
           const isSecSeated =
             activeSecondaryPose === "sitting_desk" ||
@@ -908,36 +1064,59 @@ function renderDynamicScene(
               )
             : 0;
 
+          const charScale = isLandscape ? 1.15 : 1.75;
+          const charBottom = isLandscape ? 50 : (isSecSeated ? 195 : 160);
+          const charBottomPrim = isLandscape ? 50 : (isPrimSeated ? 195 : 160);
+
           return (
             <>
               {/* Secondary Character (e.g. Rafiq Saheb / Senior Mentor) */}
               <div
                 style={{
                   position: "absolute",
-                  bottom: isSecSeated ? 195 : 160,
-                  left: secondaryPosition === "left" ? 80 : undefined,
-                  right: secondaryPosition === "right" ? 80 : undefined,
+                  bottom: charBottom,
+                  left: secondaryPosition === "left" ? (isLandscape ? 60 : 80) : undefined,
+                  right: secondaryPosition === "right" ? (isLandscape ? 60 : 80) : undefined,
                   zIndex: 18,
                 }}
               >
                 <DynamicCharacter
                   character={secondaryCharacter}
                   pose={activeSecondaryPose}
-                  scale={1.75}
+                  scale={charScale}
                   flip={secondaryPosition === "right"}
                   isSpeaking={isSecondarySpeaking}
                   isSeated={isSecSeated}
                   emotionEffect={props.secondaryEmotionEffect}
                 />
+                {props.secondaryBadge && (
+                  <div
+                    style={{
+                      backgroundColor: "rgba(15, 23, 42, 0.92)",
+                      border: "1.5px solid #475569",
+                      borderRadius: 16,
+                      padding: "4px 18px",
+                      color: "#f8fafc",
+                      fontSize: isLandscape ? 15 : 17,
+                      fontWeight: 800,
+                      textAlign: "center",
+                      marginTop: 8,
+                      boxShadow: "0 6px 15px rgba(0,0,0,0.6)",
+                      fontFamily: "'Hind Siliguri', sans-serif",
+                    }}
+                  >
+                    {props.secondaryBadge}
+                  </div>
+                )}
               </div>
 
               {/* Main Protagonist Character (e.g. Asif) */}
               <div
                 style={{
                   position: "absolute",
-                  bottom: isPrimSeated ? 195 : 160,
-                  left: characterPosition === "left" ? 80 : undefined,
-                  right: characterPosition === "right" ? 80 : undefined,
+                  bottom: charBottomPrim,
+                  left: characterPosition === "left" ? (isLandscape ? 60 : 80) : undefined,
+                  right: characterPosition === "right" ? (isLandscape ? 60 : 80) : undefined,
                   transform:
                     walkXOffset !== 0
                       ? `translateX(${walkXOffset}px)`
@@ -950,7 +1129,7 @@ function renderDynamicScene(
                 <DynamicCharacter
                   character={character}
                   pose={activePrimaryPose}
-                  scale={1.75}
+                  scale={charScale}
                   flip={characterPosition === "right"}
                   metaphor={props.metaphor?.type}
                   rackFocus={props.rackFocus}
@@ -958,6 +1137,25 @@ function renderDynamicScene(
                   isSeated={isPrimSeated}
                   emotionEffect={props.emotionEffect}
                 />
+                {props.characterBadge && (
+                  <div
+                    style={{
+                      backgroundColor: "rgba(15, 23, 42, 0.92)",
+                      border: "1.5px solid #475569",
+                      borderRadius: 16,
+                      padding: "4px 18px",
+                      color: "#f8fafc",
+                      fontSize: isLandscape ? 15 : 17,
+                      fontWeight: 800,
+                      textAlign: "center",
+                      marginTop: 8,
+                      boxShadow: "0 6px 15px rgba(0,0,0,0.6)",
+                      fontFamily: "'Hind Siliguri', sans-serif",
+                    }}
+                  >
+                    {props.characterBadge}
+                  </div>
+                )}
               </div>
             </>
           );
@@ -1039,6 +1237,25 @@ function renderDynamicScene(
                 isSeated={isSeated}
                 emotionEffect={props.emotionEffect}
               />
+              {props.characterBadge && (
+                <div
+                  style={{
+                    backgroundColor: "rgba(15, 23, 42, 0.92)",
+                    border: "1.5px solid #475569",
+                    borderRadius: 16,
+                    padding: "4px 18px",
+                    color: "#f8fafc",
+                    fontSize: isLandscape ? 15 : 17,
+                    fontWeight: 800,
+                    textAlign: "center",
+                    marginTop: 8,
+                    boxShadow: "0 6px 15px rgba(0,0,0,0.6)",
+                    fontFamily: "'Hind Siliguri', sans-serif",
+                  }}
+                >
+                  {props.characterBadge}
+                </div>
+              )}
             </div>
           );
         })()

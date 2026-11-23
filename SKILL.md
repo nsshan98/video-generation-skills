@@ -1,11 +1,11 @@
 ---
 name: video-generation-skills
-description: "Master Universal Video Director & Generator for Remotion. Houses two visual production engines: 1) Character Storytelling & Drama Engine (procedural 2D flat cartoon characters, speech bubbles, room backgrounds, lip sync, psychological/educational narratives), and 2) Kinetic Motion Graphics & Promo Engine (commercial ads, SaaS/e-commerce explainers, dot grid, phone mockups, card mechanics, dark caption pill with neon green highlights). Features Dynamic Script-Driven Asset Synthesis (never reuses unrelated icons; automatically designs custom SVG vector components for each unique topic), audio/SRT sync or Cartesia Sonic TTS, self-check visual inspection, and strict two-point approval workflow."
+description: "Master Universal Video Director & Generator for Remotion. Houses three visual production engines: 1) Character Storytelling & Drama Engine (procedural 2D flat cartoon characters, speech bubbles, room backgrounds, lip sync, psychological/educational narratives), 2) Micro-Beat Educational & Tech Explainer Engine v5.0 (2.5s-5.0s sentence-level visual segmentation, animated floating mascot robot, interactive browser/dev-tools, parabolic file flight, restaurant API analogy, mobile JSON response editor, FastAPI swagger docs, 16:9 landscape & 9:16 vertical cadence matching top viral tech explainers), and 3) Kinetic Motion Graphics & Promo Engine (commercial ads, SaaS/e-commerce explainers, dot grid, phone mockups, card mechanics, dark caption pill with neon green highlights). Features Dynamic Script-Driven Asset Synthesis, audio/SRT sync or Cartesia Sonic TTS, self-check visual inspection, and strict two-point approval workflow."
 metadata:
-  version: 4.0.0
+  version: 5.0.0
 ---
 
-# Universal Dual-Engine Video Director & Generator (v4.0)
+# Universal Multi-Engine Video Director & Generator (v5.0)
 
 Production-grade automated video generation skill in Remotion for 9:16 vertical short-form videos (YouTube Shorts, TikTok, Instagram Reels, Facebook Ads). Encapsulates **two distinct visual engines** under a single unified project:
 
@@ -370,6 +370,84 @@ Production-grade automated video generation skill in Remotion for 9:16 vertical 
      - `certificate_frame`: দেওয়ালে বা ডেস্কে ঝোলানো কাঠের সোনালী ফ্রেমে স্কুলের ১ম স্থান সার্টিফিকেট।
      - `money_stack`: ৫০০০/১০০০ টাকার ব্যান্ড লাগানো নোটের বান্ডিল ও সোনালী স্পার্কল।
 
+
+---
+
+## ৫.৬ মাইক্রো-বিট ইঞ্জিন v5.0 (Micro-Beat Explainer & Rapid-Cadence Story Engine)
+
+ইউটিউব, ফেসবুক ও রিলসের শীর্ষ টেক টিউটোরিয়াল এবং অ্যানিমেটেড ব্যাখ্যামূলক ভিডিওর (যেমন ML ভাইয়া, Veritasium, Fireship) মূল জাদু হলো: **কোনো ফ্রেমই ৩–৫ সেকেন্ডের বেশি স্থির থাকে না; স্ক্রিপ্টে যা উচ্চারিত হয়, ঠিক সেই মুহূর্তে পর্দায় সেই অ্যানিমেশন বা অবজেক্ট সক্রিয় হয়।** v5.0 মাইক্রো-বিট ইঞ্জিনের মূল বৈশিষ্ট্য:
+
+1. **বাক্য ও ক্লজ স্তরে মাইক্রো-বিট বিভাজন (Strict 2.5s - 5.0s Pacing Rule)**:
+   - দীর্ঘ প্যারাগ্রাফকে কখনোই একটি একক ১৫–২০ সেকেন্ডের দৃশ্যে রাখা যাবে না।
+   - স্ক্রিপ্টকে ক্লজ ও ছোট ছোট বাক্যে ভেঙে প্রতিটি বিটের দৈর্ঘ্য **২.৫ থেকে ৫.০ সেকেন্ড (গড়ে ৩.৫ সেকেন্ড)** রাখা হয়।
+   - অটোমেটেড এআই ডিরেক্টর স্ক্রিপ্ট চালানো:
+     ```bash
+     python3 scripts/analyze-script-director.py --script=scripts/<name>.txt --out=scripts/<name>-input.json
+     ```
+
+2. **ডায়নামিক ওয়ার্ড-সিঙ্কড মেটাফর ও অ্যাকশন প্রপ্স (Literal Narrative Action Props)**:
+   - `card_progress_fit`: ৩ মাস ধরে কষ্ট করে মডেল বানানোর গ্রোথ কার্ড, ব্যাজ ও গ্রেডিয়েন্ট প্রগ্রেস বার।
+   - `file_transfer_flight`: বন্ধুর কাছে ফাইল পাঠানোর প্যারাবোলিক ট্রাভেল আর্ক, জুপিটার নোটবুক আইকন ও টাইমার ব্যাজ।
+   - `daraz_browser_network`: ব্রাউজারে রিয়েল-টাইম টাইপিং সিমুলেশন ও ক্রোম DevTools Network ট্যাবে লাইভ রিকোয়েস্ট লিস্টিং।
+   - `restaurant_api_analogy`: টেবিল (ইউজার), ওয়েটার (API) এবং কিচেন (ব্যাকএন্ড মডেল) উপমা ডায়গ্রাম।
+   - `smartphone_api_json`: মোবাইল জব পোর্টাল ফর্ম, API গেটওয়ে ও কালার-কোডেড সিনট্যাক্স হাইলাইটেড JSON রেসপন্স এডিটর।
+   - `fastapi_pillars_swagger`: FastAPI-র ৪টি কোর পিলার (Fast, Async, Validation, Docs) ও ইন্টারেক্টিভ Swagger ডক্স।
+   - `punchline_freeze`: ডায়লগ বা হুক লাইনের সময় সিনেমাটিক ড্রপ-শ্যাডো ও কার্টুন ফ্রিজ-ফ্রেম।
+
+3. **প্রসিডিউরাল রোবট ম্যাসকট (`MascotRobot`)**:
+   - ইনপুট JSON-এ `"mascot": true` দিলে ভিডিওর ডানদিকের নিচের কোণে ফ্লোটিং কিউট রোবট ম্যাসকট উপস্থিত হয়।
+   - এটি স্মুথলি বাতাসে ভাসে (Sine wave hover), চোখের পলক ফেলে, হাত নেড়ে দর্শককে স্বাগত জানায় এবং চেস্টে থাকা নিউরাল নেট পালস করে।
+
+4. **১৬:৯ ল্যান্ডস্কেপ ও ৯:১৬ ভার্টিক্যাল ডুয়াল রেজোলিউশন অ্যাডাপ্টেশন**:
+   - ল্যান্ডস্কেপ (`1280x720` বা `1920x1080`): চরিত্র, ক্যানভাস ও টেক অ্যানিমেশন অনুভূমিকভাবে সুন্দর ব্যালেন্সে থাকে (`charScale: 1.15-1.25`, `bottom: 50`)।
+   - ভার্টিক্যাল (`1080x1920`): মোবাইল শর্টসে ক্যারেক্টার ও কার্ড উল্লম্বভাবে সাজানো হয় (`charScale: 1.75`)।
+
+5. **ক্যারেক্টার ও কন্টেক্সট পিল ব্যাজ**:
+   - ক্যারেক্টারের পরিচয় স্পষ্ট করতে তাদের নিচে ভাসমান ডার্ক ব্যাজ (`characterBadge: "রাফি"`, `secondaryBadge: "সাকিব"`).
+   - স্ক্রিনের উপরে বামে সিনের বিষয়বস্তু ও সময় নির্দেশ করতে স্ট্যাটাস পিল (`topPillBadge: { "icon": "⏱", "text": "৩ মাস", "color": "#f59e0b" }`).
+---
+
+
+---
+
+## ৫.৭ আন্তর্জাতিক ভ্লগ ও এডিটর স্কিলস ইন্টিগ্রেশন (Vlog-Pacing, Audio Ducking, Safe Zones & Caption Standards)
+
+ভিডিও এডিটিংয়ের বিশ্বমানের স্ট্যান্ডার্ড (appariciojunior/video-editor-skills অনুসরণে) আমাদের ইঞ্জিনে অন্তর্ভুক্ত করা হয়েছে:
+
+1. **জাম্প-কাট অল্টারনেটিং ক্যামেরা জুমিং (Jump-Cut Zoom Alternation: $100\% \to 107.5\%$):**
+   - একই দৃশ্যপটে পরপর ক্লজ বা বাক্যের কাটে ক্যামেরা পর্যায়ক্রমে $100\%$ এবং $107.5\%$ স্কেলে অল্টারনেট করে (`jumpCutZoom: "alt_107"`), যা ভিডিওকে জাম্পি না বানিয়ে প্রফেশনাল মাল্টি-ক্যামেরা স্টুডিও লুক দেয়।
+   - যেকোনো নতুন ব্যাকগ্রাউন্ড বা স্থান পরিবর্তন হলে ক্যামেরা সবসময় $100\%$-এ রিসেট হয়।
+2. **পাঞ্চলাইন ড্রামাটিক জুম (115% Punch-In):**
+   - স্ক্রিপ্টের গুরুত্বপূর্ণ হুক, চমকপ্রদ তথ্য বা মোরাল পাঞ্চলাইনের সময় ক্যামেরা তাৎক্ষণিকভাবে $115\%$-এ জুম-ইন করে (`jumpCutZoom: "punch_115"`), এবং বাক্য শেষ হওয়ামাত্রই পূর্বের ফ্রেমে ফিরে আসে।
+3. **স্মুথ বিজিএম ডাকিং এনভেলপ (Smooth BGM Ducking Envelope: -14 dB & 1.2s Rise):**
+   - স্পিচ চলাকালীন ব্যাকগ্রাউন্ড মিউজিক সুনির্দিষ্টভাবে **-14 dB** নিচে নেমে যায় (`duckedVolume ≈ 0.08`), যাতে কণ্ঠস্বর শতভাগ স্পষ্ট থাকে।
+   - সিনের শেষ বা ট্রানজিশনের **০.৯ সেকেন্ড আগে** মিউজিক মসৃণভাবে ১.২ সেকেন্ড ধরে পূর্ণ ভলিউমে (`baseVolume ≈ 0.32`) ওঠে এবং পরবর্তী বাক্য শুরুর সাথে সাথে ১.০ সেকেন্ডে নিচে নেমে আসে।
+4. **ক্যাপশন ও টেক্সট সেফ-জোন প্রোটোকল (Caption-Safe & Face-Safe Zones):**
+   - স্ক্রিনের নিচের ২৫০px এলাকা (`bottom: 0` থেকে `260px`) শুধুমাত্র কারাওকে ক্যাপসুল সাবটাইটেলের জন্য সংরক্ষিত।
+   - বিরামচিহ্ন যাতে একা ভেঙে নিচের লাইনে না যায় তার জন্য প্রতিটি শব্দে `whiteSpace: "nowrap"` এবং ক্যাপশন ব্যান্ডের জন্য `textWrap: "pretty"` প্রযোজ্য।
+   - একটি ক্যাপশন লাইনে সর্বোচ্চ **৪২টি অক্ষর (Max 42 Chars)** এবং স্ক্রিনে ন্যূনতম **০.৯ সেকেন্ড** দৃশ্যমান থাকে।
+5. **ব্রডকাস্ট অডিও লাউডনেস নর্মালাইজেশন (-16 LUFS / -2.0 dBTP):**
+   - প্রতিটি ভয়েস ট্র্যাক স্বয়ংক্রিয়ভাবে ITU-R BS.1770-4 স্ট্যান্ডার্ড অনুযায়ী `-16 LUFS` লাউডনেস এবং `-2.0 dBTP` পিক লেভেলে নর্মালাইজ করা হয়।
+
+---
+
+## ৫.৮ iArt Motion Skills: প্রগ্রেসিভ ডায়াগ্রাম রিভিল, লাইভ চার্ট ও মেসেঞ্জার স্টোরি (iArt Motion Integration)
+
+মোশন গ্রাফিক্সের আন্তর্জাতিক মানদণ্ড (iart-ai/motion-skills অনুসরণে) আমাদের ইঞ্জিনে যুক্ত করা হয়েছে:
+
+1. **প্রগ্রেসিভ ফ্লো ডায়াগ্রাম (`progressive_flow_diagram`):**
+   - **৩-ধাপের ডিসক্লোজার অনুক্রম:** প্রথমে নোডগুলো এন্টার করে ($0.15s$ স্টেপ) $\to$ কানেক্টর ড্র হয় $\to$ লেবেল ও সাবলেবেল পপ-ইন করে।
+   - **ফোকাস + কনটেক্সট ডিমিং:** যে নোড নিয়ে কথা বলা হচ্ছে (`highlight: true`), সেটি সাইবার নিয়ন গ্লো (`#38bdf8`) ছড়ায় এবং বাকি নোডগুলোর অপাসিটি $0.38$-এ ডিম হয়ে যায়।
+   - **মার্চিং ড্যাশ ও ট্রাভেলিং ডেটা প্যাকেট:** নোডের মাঝের লাইনগুলোতে অবিরাম এনার্জি ডেটা প্যাকেট চলাচল করে, যা রিয়েল-টাইম সিস্টেমের অনুভূতি দেয়।
+2. **লাইভ অ্যানিমেটেড ডেটা চার্ট (`animated_data_chart`):**
+   - **বেসলাইন ড্রপ গ্রোথ:** প্রতিটি বার নিচ থেকে ওপরের দিকে `cubic-bezier(0.22, 1, 0.36, 1)` কার্ভে মসৃণভাবে বাড়ে।
+   - **ট্যাবুলার নিউমেরিক ভ্যালু ট্র্যাকার:** বাড়ে মান বাড়ার সাথে সাথে সংখ্যার ফ্রেম কাঁপন (jitter) রোধ করতে `fontVariantNumeric: "tabular-nums"` বাধ্যতামূলক।
+   - **উইনার বার হাইলাইট:** সবচেয়ে দ্রুত বা বিজয়ী বারটি বিশেষ নিয়ন পালস এবং ব্যাজ (`#06b6d4` / `WINNER`) সহ সবার নজর কাড়ে।
+3. **এন্ড-টু-এন্ড সিকোয়েনশিয়াল মেসেঞ্জার (`chat_story_messenger`):**
+   - **পপ-ইন বাবুল ফ্লো:** বাম ও ডান প্রান্ত থেকে ব্যবহারকারী ও অপর পক্ষের চ্যাট বাবুলগুলো স্ট্যাগার্ড স্কেল-আপ ট্রানজিশনে স্ক্রিনে আসে।
+   - **লাইভ ৩-ডট টাইপিং ইন্ডিকেটর:** নতুন মেসেজ প্রবেশের ঠিক পূর্বে ওয়েভ সাইনোসয়েডাল ৩-ডট বাউন্সিং বাবল দেখায়।
+   - **মেসেজ ডেলিভারি ব্লু টিক্স:** মেসেজ ডেলিভারির সাথে সাথে স্মুথ ডাবল ব্লু টিক আইকন রিভিল হয়।
+
 ---
 
 Progress Checklist:
@@ -411,6 +489,18 @@ Progress Checklist:
 - **Gotcha 14 (Seated Floating & Bouncy Bobbing)**: বসা অবস্থায় (`isSeated`, `sitting_desk`, `sitting_stool`, `dining_table`, `using_computer`) ক্যারেক্টার কখনোই স্ক্রিনে উপর-নিচ (`translateY`) লাফালাফি করবে না। চেয়ার বা টুলে বসার সময় বডি ১০০% স্থির ও নোঙ্গর করা থাকবে (`breathY = 0`)। দাঁড়িয়ে থাকার সাধারণ সময়েও অতিরিক্ত বাউন্স নিষিদ্ধ; ব্রিদিং হবে অতি সূক্ষ্ম ($\le 0.8\text{px}$)।
 - **Gotcha 15 (Rigid Cutout Illusion & Locomotion)**: ক্যারেক্টারকে যেন কোনো স্থির স্টিল কাট-আউট মনে না হয়। হাঁটা-চলা বা অ্যাক্টিভিটির সময় হিপ জয়েন্ট থেকে পায়ের রোটেটিং সুইং (`±20°`), বিপরীত হাতের সুইং এবং প্রতিটি ধাপের রিদম অনুযায়ী ন্যাচারাল স্টেপ বাউন্স (`walkBob`) প্রয়োগ করুন। দৃশ্যে প্রবেশ বা স্থানান্তরের জন্য Remotion-এর `interpolate` ব্যবহার করে অনুভূমিক ট্রাভেল পাথ তৈরি করুন।
 - **Gotcha 16 (Subtitle Zone & Overlay Collisions)**: স্ক্রিনের নিচের ২৫০px এলাকা (`bottom: 0` থেকে `260px`) কঠোরভাবে কারাওকে `SubtitlePill`-এর জন্য সংরক্ষিত। কোনো `markerHighlight`, ইনফো কার্ড বা কাউন্টার কখনোই `bottom < 280px` প্লেস করবেন না। মার্কার হাইলাইট ও কার্ড সবসময় হেডারের নিচে বা মকআপের উপরে (`position: { "top": 440-480 }`) প্লেস করবেন, যাতে সাবটাইটেলের সাথে কোনো অবস্থাতেই ওভারল্যাপ না ঘটে।
+
+---
+
+- **Gotcha 17 (The 15-20s Static Frame Trap)**: কোনো দৃশ্য বা অ্যানিমেশন ফ্রেম কখনোই ১৫–২০ সেকেন্ড একটানা স্ট্যাটিক ধরে রাখবেন না। দর্শকরা ১-২টি ভিডিওর পর আগ্রহ হারিয়ে ফেলবে। সবসময় স্ক্রিপ্টকে ২.৫–৫.০ সেকেন্ডের মাইক্রো-বিটে ভাগ করে প্রতিটি বাক্যের সাথে সাথে নতুন ভিজ্যুয়াল প্রপ্স, বাবল বা ডায়গ্রাম পরিবর্তন করুন।
+
+---
+
+- **Gotcha 18 (Sudden Volume Jumps)**: BGM কখনো ইনস্ট্যান্ট সুইচ করবেন না; মসৃণ লিনিয়ার বা কার্ভ এনভেলপ প্রয়োগ করুন।
+- **Gotcha 19 (Over-Zooming on Scene Cuts)**: নতুন সিন বা ব্যাকগ্রাউন্ড ওপেন হলে সবসময় 100%-এ রিসেট করুন; সিন পরিবর্তনের সাথে সাথে অল্টারনেটিং জুমিং চালানো বিভ্রান্তিকর।
+- **Gotcha 20 (Caption Widows & Wrap Collisions)**: বিরামচিহ্ন কখনোই একা পরের লাইনে যাবে না (whiteSpace: nowrap); এবং স্ক্রিনের নিচের ২৫০px এলাকা ক্যাপশন ব্যান্ডের জন্য সংরক্ষিত রাখতে হবে।
+- **Gotcha 21 (Zero Wall-Clock Animations)**: ডায়াগ্রাম, চার্ট ও মেসেঞ্জার অ্যানিমেশনে কখনো `Date.now()`, `setTimeout` বা থার্ড-পার্টি চার্ট ট্রানজিশন ক্লক ব্যবহার করবেন না। প্রতি পিক্সেল, বার গ্রোথ ও টাইপিং ইন্ডিকেটর সবসময় Remotion-এর `useCurrentFrame()` দিয়ে ১০০% ডিটারমিনিস্টিক হতে হবে।
+- **Gotcha 22 (Tabular Numbers for Data Metrics)**: চার্ট ও কাউন্টারে সবসময় `fontVariantNumeric: "tabular-nums"` ব্যবহার করুন, নতুবা সংখ্যা পরিবর্তনের সময় ডিজিটের প্রস্থ বদলানোর কারণে ফ্রেমের টেক্সট অনুভূমিকভাবে কাঁপবে (layout shift/jitter)।
 
 ---
 

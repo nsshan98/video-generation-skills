@@ -171,6 +171,12 @@ for (let i = 0; i < scenes.length; i++) {
       tornPaperQuote: s.tornPaperQuote || undefined,
       stickyHook: s.stickyHook || undefined,
       dialogueStyle: s.dialogueStyle || undefined,
+      brandingBadge: s.brandingBadge || undefined,
+      mascot: s.mascot !== undefined ? s.mascot : undefined,
+      characterBadge: s.characterBadge || undefined,
+      secondaryBadge: s.secondaryBadge || undefined,
+      topPillBadge: s.topPillBadge || undefined,
+      jumpCutZoom: s.jumpCutZoom || undefined,
     });
   }
 

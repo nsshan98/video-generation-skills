@@ -229,7 +229,25 @@ async function ttsFree(text, outputPath, lang) {
   await fs.writeFile(outputPath, Buffer.concat(buffers));
 }
 
-// ─── Duration Probe ────────────────────────────────────────────────────────
+// ─── Duration Probe & Audio Normalization (Broadcast Standard) ────────────────
+function normalizeAudioLoudness(filePath) {
+  const gnuFfmpeg = path.join(TEMPLATE_DIR, "node_modules/@remotion/compositor-linux-x64-gnu/ffmpeg");
+  const bin = existsSync(gnuFfmpeg) ? gnuFfmpeg : "ffmpeg";
+  const tmpOut = filePath + ".norm.mp3";
+  try {
+    // Target: ITU-R BS.1770-4 -16 LUFS, -2.0 dBTP (voice-and-audio standard)
+    execSync(
+      `"${bin}" -y -i "${filePath}" -af "loudnorm=I=-16:TP=-2.0:LRA=11" -c:a libmp3lame -q:a 2 "${tmpOut}"`,
+      { cwd: TEMPLATE_DIR, stdio: "ignore" }
+    );
+    if (existsSync(tmpOut)) {
+      execSync(`mv "${tmpOut}" "${filePath}"`);
+    }
+  } catch {
+    // Graceful fallback if ffmpeg fails
+  }
+}
+
 function probeDuration(filePath) {
   const gnuProbe = path.join(TEMPLATE_DIR, "node_modules/@remotion/compositor-linux-x64-gnu/ffprobe");
   const bin = existsSync(gnuProbe) ? gnuProbe : "npx remotion ffprobe";
@@ -319,6 +337,8 @@ async function main() {
         } else {
           await ttsFree(narration, fullOut, args.lang || scene.lang);
         }
+        // Normalize loudness to broadcast standard (-16 LUFS, -2.0 dBTP)
+        normalizeAudioLoudness(fullOut);
       } catch (err) {
         console.error(`  ❌ Scene ${i + 1} failed: ${err.message}`);
         process.exit(1);

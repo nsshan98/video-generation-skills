@@ -9,6 +9,31 @@ export const SceneBackground: React.FC<SceneBackgroundProps> = ({
   theme = "corporate_office",
 }) => {
   switch (theme) {
+    case "tech_dot_grid":
+      return (
+        <div style={{ position: "absolute", inset: 0, backgroundColor: "#0b0f19", overflow: "hidden" }}>
+          {/* Subtle Tech Dot Grid */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backgroundImage: "radial-gradient(#1e293b 1.5px, transparent 1.5px)",
+              backgroundSize: "28px 28px",
+              opacity: 0.65,
+            }}
+          />
+          {/* Center Radial Soft Spotlight */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background: "radial-gradient(circle at 50% 45%, rgba(14, 165, 233, 0.08) 0%, transparent 70%)",
+              pointerEvents: "none",
+            }}
+          />
+        </div>
+      );
+
     case "bus_interior":
       return (
         <>

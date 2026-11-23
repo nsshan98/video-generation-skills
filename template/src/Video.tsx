@@ -221,7 +221,7 @@ const CaptionOverlay: React.FC<{
   );
 };
 
-// Smart BGM Auto-Ducking Component (HRuiCcc/RuiC-motion-reel)
+// Smart BGM Auto-Ducking Component (video-editor-skills music-and-sound standard)
 const DuckedBgmTrack: React.FC<{
   src: string;
   baseVolume?: number;
@@ -241,16 +241,29 @@ const DuckedBgmTrack: React.FC<{
     return <Audio src={staticFile(src)} volume={baseVolume} loop />;
   }
 
-  // Check if current frame falls inside any voice interval (with 6 frames anticipation and 10 frames decay)
-  let isVoiceActive = false;
+  // Smooth BGM Ducking Envelope (music-and-sound: -14 dB under speech, 1.2s rise starting 0.9s before cut)
+  let duckRatio = 1.0; // 0 = fully ducked, 1 = full ambient volume
+
   for (const interval of voiceIntervals) {
-    if (frame >= interval.startFrame - 6 && frame <= interval.endFrame + 10) {
-      isVoiceActive = true;
-      break;
+    const riseStart = interval.endFrame - 27; // ~0.9s before speech ends
+    const riseEnd = riseStart + 36;           // ~1.2s rise duration
+    const fallStart = interval.startFrame - 30; // ~1.0s fall before speech begins
+
+    if (frame >= fallStart && frame <= interval.startFrame) {
+      // Smooth fall into speech
+      const progress = (frame - fallStart) / 30;
+      duckRatio = Math.min(duckRatio, 1 - progress);
+    } else if (frame > interval.startFrame && frame < riseStart) {
+      // Core active speech (-14 dB attenuation)
+      duckRatio = 0.0;
+    } else if (frame >= riseStart && frame <= riseEnd) {
+      // Smooth swell/rise into B-roll or pause
+      const progress = (frame - riseStart) / 36;
+      duckRatio = Math.min(duckRatio, progress);
     }
   }
 
-  const currentVol = isVoiceActive ? duckedVolume : baseVolume;
+  const currentVol = duckedVolume + (baseVolume - duckedVolume) * Math.max(0, Math.min(1, duckRatio));
   return <Audio src={staticFile(src)} volume={currentVol} loop />;
 };
 
@@ -328,6 +341,12 @@ const DuckedBgmTrack: React.FC<{
                       stickyHook={(item as any).stickyHook}
                       tornPaperQuote={(item as any).tornPaperQuote}
                       dialogueStyle={(item as any).dialogueStyle}
+                      brandingBadge={(item as any).brandingBadge}
+                      mascot={(item as any).mascot}
+                      characterBadge={(item as any).characterBadge}
+                      secondaryBadge={(item as any).secondaryBadge}
+                      topPillBadge={(item as any).topPillBadge}
+                      jumpCutZoom={(item as any).jumpCutZoom}
                     />
                   </Sequence>
                 );

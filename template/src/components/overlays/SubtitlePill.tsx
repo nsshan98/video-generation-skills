@@ -41,7 +41,8 @@ function groupWordsIntoPhrases(words: WordTimestamp[]): PhraseGroup[] {
     const isLast = i === words.length - 1;
     const hasPunctuationEnd = /[।?!]['"]?$/.test(w.word);
     const hasCommaBreak = current.length >= 3 && /[,;:—]['"]?$/.test(w.word);
-    const reachedMaxWords = current.length >= 5;
+    const currentChars = current.map((x) => x.word).join(" ").length;
+    const reachedMaxWords = current.length >= 5 || currentChars >= 38; // Max 42 characters rule (captions standard)
 
     // Check remaining words in current sentence to avoid creating 1-word orphan lines
     const nextIsSentenceEnd = i + 1 < words.length && /[।?!]['"]?$/.test(words[i + 1].word);
@@ -54,7 +55,7 @@ function groupWordsIntoPhrases(words: WordTimestamp[]): PhraseGroup[] {
           words: [...current],
           start: current[0].start,
           // Seamless hold until next phrase begins (prevents blank-frame flashing)
-          end: nextWord.start,
+          end: Math.max(current[0].start + 0.9, nextWord.start),
         });
         current = [];
       }
@@ -62,11 +63,13 @@ function groupWordsIntoPhrases(words: WordTimestamp[]): PhraseGroup[] {
   }
 
   if (current.length > 0) {
+    const rawEnd = current[current.length - 1].end;
     phrases.push({
       text: current.map((x) => x.word).join(" "),
       words: current,
       start: current[0].start,
-      end: current[current.length - 1].end + 0.45,
+      // captions standard: minimum 0.9s duration or +0.25s hold
+      end: Math.max(current[0].start + 0.9, rawEnd + 0.25),
     });
   }
 
@@ -202,10 +205,11 @@ export const SubtitlePill: React.FC<SubtitlePillProps> = ({
             return cleanHw && cleanWord && (cleanWord.includes(cleanHw) || cleanHw.includes(cleanWord));
           });
 
-          // Common fixed geometry to prevent layout shifts
+          // Common fixed geometry to prevent layout shifts (motion-overlays widow & wrap prevention)
           const baseWordStyle: React.CSSProperties = {
             display: "inline-flex",
             alignItems: "center",
+            whiteSpace: "nowrap",
             fontFamily: "'Hind Siliguri', sans-serif",
             fontSize: 44,
             fontWeight: 700,

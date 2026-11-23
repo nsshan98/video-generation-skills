@@ -2,8 +2,8 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "durationInFrames": 900,
-  "title": "Sample Universal Story Template",
+  "durationInFrames": 3976,
+  "title": "GTA 6 Mega Leak: The Fire Stick Hacker Story",
   "progressBar": true,
   "autoSfx": true,
   "items": [
@@ -11,1341 +11,1718 @@
       "type": "animated-scene",
       "sceneIndex": 1,
       "start": 0,
-      "duration": 5,
-      "subtitle": "প্রতিদিন ৫০ হাজার টাকা বিক্রি, কিন্তু মাস শেষে পকেটে টাকা নেই!",
-      "narration": "প্রতিদিন ৫০ হাজার টাকা বিক্রি করেও মাস শেষে দোকানদারের পকেটে টাকা থাকত না! ঘটনাটা একজন ইলেকট্রনিক্স দোকানের মালিককে নিয়ে। তার নাম জামাল সাহেব।",
+      "duration": 20.8,
+      "subtitle": "১৮ই সেপ্টেম্বর ২০২২: ইন্টারনেটে GTA 6-এর ৯০টি ভিডিও লিক!",
+      "narration": "আঠারোই সেপ্টেম্বর, দুই হাজার বাইশ। সকালবেলা ঘুম থেকে উঠেই পুরো বিশ্ব এক অবিশ্বাস্য ঘটনার সাক্ষী হলো। ইতিহাসের সবচেয়ে গোপনীয় এবং মোস্ট অ্যাওয়েটেড গেম জিটিএ সিক্স-এর নব্বইটি আনরিলিজড ভিডিও ইন্টারনেটে প্রকাশ্যে ঘুরছে! শতাব্দীর সবচেয়ে বড় গেমিং লিক!",
       "words": [
         {
-          "word": "প্রতিদিন",
+          "word": "আঠারোই",
           "start": 0,
-          "end": 0.3
+          "end": 0.56
         },
         {
-          "word": "৫০",
-          "start": 0.3,
-          "end": 0.39
+          "word": "সেপ্টেম্বর,",
+          "start": 0.56,
+          "end": 1.64
+        },
+        {
+          "word": "দুই",
+          "start": 1.64,
+          "end": 1.96
         },
         {
           "word": "হাজার",
-          "start": 0.39,
-          "end": 0.59
+          "start": 1.96,
+          "end": 2.44
         },
         {
-          "word": "টাকা",
-          "start": 0.59,
-          "end": 0.76
+          "word": "বাইশ।",
+          "start": 2.44,
+          "end": 3.16
         },
         {
-          "word": "বিক্রি",
-          "start": 0.76,
-          "end": 0.99
+          "word": "সকালবেলা",
+          "start": 3.16,
+          "end": 3.88
         },
         {
-          "word": "করেও",
-          "start": 0.99,
-          "end": 1.15
+          "word": "ঘুম",
+          "start": 3.88,
+          "end": 4.2
         },
         {
-          "word": "মাস",
-          "start": 1.15,
-          "end": 1.28
+          "word": "থেকে",
+          "start": 4.2,
+          "end": 4.6
         },
         {
-          "word": "শেষে",
-          "start": 1.28,
-          "end": 1.45
-        },
-        {
-          "word": "দোকানদারের",
-          "start": 1.45,
-          "end": 1.81
-        },
-        {
-          "word": "পকেটে",
-          "start": 1.81,
-          "end": 2.01
-        },
-        {
-          "word": "টাকা",
-          "start": 2.01,
-          "end": 2.17
-        },
-        {
-          "word": "থাকত",
-          "start": 2.17,
-          "end": 2.34
-        },
-        {
-          "word": "না!",
-          "start": 2.34,
-          "end": 2.57
-        },
-        {
-          "word": "ঘটনাটা",
-          "start": 2.57,
-          "end": 2.8
-        },
-        {
-          "word": "একজন",
-          "start": 2.8,
-          "end": 2.96
-        },
-        {
-          "word": "ইলেকট্রনিক্স",
-          "start": 2.96,
-          "end": 3.39
-        },
-        {
-          "word": "দোকানের",
-          "start": 3.39,
-          "end": 3.65
-        },
-        {
-          "word": "মালিককে",
-          "start": 3.65,
-          "end": 3.91
-        },
-        {
-          "word": "নিয়ে।",
-          "start": 3.91,
-          "end": 4.21
-        },
-        {
-          "word": "তার",
-          "start": 4.21,
-          "end": 4.34
-        },
-        {
-          "word": "নাম",
-          "start": 4.34,
-          "end": 4.47
-        },
-        {
-          "word": "জামাল",
-          "start": 4.47,
-          "end": 4.67
-        },
-        {
-          "word": "সাহেব।",
-          "start": 4.67,
+          "word": "উঠেই",
+          "start": 4.6,
           "end": 5
+        },
+        {
+          "word": "পুরো",
+          "start": 5,
+          "end": 5.4
+        },
+        {
+          "word": "বিশ্ব",
+          "start": 5.4,
+          "end": 5.88
+        },
+        {
+          "word": "এক",
+          "start": 5.88,
+          "end": 6.12
+        },
+        {
+          "word": "অবিশ্বাস্য",
+          "start": 6.12,
+          "end": 7
+        },
+        {
+          "word": "ঘটনার",
+          "start": 7,
+          "end": 7.48
+        },
+        {
+          "word": "সাক্ষী",
+          "start": 7.48,
+          "end": 8.04
+        },
+        {
+          "word": "হলো।",
+          "start": 8.04,
+          "end": 8.68
+        },
+        {
+          "word": "ইতিহাসের",
+          "start": 8.68,
+          "end": 9.4
+        },
+        {
+          "word": "সবচেয়ে",
+          "start": 9.4,
+          "end": 9.96
+        },
+        {
+          "word": "গোপনীয়",
+          "start": 9.96,
+          "end": 10.52
+        },
+        {
+          "word": "এবং",
+          "start": 10.52,
+          "end": 10.84
+        },
+        {
+          "word": "মোস্ট",
+          "start": 10.84,
+          "end": 11.32
+        },
+        {
+          "word": "অ্যাওয়েটেড",
+          "start": 11.32,
+          "end": 12.2
+        },
+        {
+          "word": "গেম",
+          "start": 12.2,
+          "end": 12.52
+        },
+        {
+          "word": "জিটিএ",
+          "start": 12.52,
+          "end": 13
+        },
+        {
+          "word": "সিক্স-এর",
+          "start": 13,
+          "end": 13.84
+        },
+        {
+          "word": "নব্বইটি",
+          "start": 13.84,
+          "end": 14.48
+        },
+        {
+          "word": "আনরিলিজড",
+          "start": 14.48,
+          "end": 15.2
+        },
+        {
+          "word": "ভিডিও",
+          "start": 15.2,
+          "end": 15.68
+        },
+        {
+          "word": "ইন্টারনেটে",
+          "start": 15.68,
+          "end": 16.56
+        },
+        {
+          "word": "প্রকাশ্যে",
+          "start": 16.56,
+          "end": 17.36
+        },
+        {
+          "word": "ঘুরছে!",
+          "start": 17.36,
+          "end": 18.16
+        },
+        {
+          "word": "শতাব্দীর",
+          "start": 18.16,
+          "end": 18.88
+        },
+        {
+          "word": "সবচেয়ে",
+          "start": 18.88,
+          "end": 19.44
+        },
+        {
+          "word": "বড়",
+          "start": 19.44,
+          "end": 19.68
+        },
+        {
+          "word": "গেমিং",
+          "start": 19.68,
+          "end": 20.16
+        },
+        {
+          "word": "লিক!",
+          "start": 20.16,
+          "end": 20.8
         }
       ],
       "highlightWords": [
-        "৫০ হাজার",
-        "পকেটে টাকা নেই"
+        "জিটিএ সিক্স",
+        "নব্বইটি",
+        "গেমিং লিক"
       ],
-      "character": "jamal",
-      "characterPose": "thinking",
+      "character": "none",
+      "characterPose": "standing",
       "characterPosition": "center",
-      "backgroundTheme": "electronics_store",
-      "hookCard": {
-        "text": "দৈনিক বিক্রি ৫০,০০০৳ ➔ কিন্তু পকেট খালি?!",
-        "badge": "বাস্তব ব্যবসার গল্প",
-        "subtext": "ইলেকট্রনিক্স দোকান মালিক জামাল সাহেব",
-        "start": 0.8,
-        "duration": 3.2
+      "backgroundTheme": "dark_conflict",
+      "prop": {
+        "type": "leaked_media_grid"
       },
-      "screenShake": false,
-      "parallax": true
+      "screenShake": true,
+      "cameraAngle": "dutch_left",
+      "parallax": true,
+      "cameraMotion": "slow_push",
+      "lightingMood": "tense_red",
+      "brandingBadge": {
+        "logo": "",
+        "brandName": "GRAND THEFT AUTO VI",
+        "subtext": "HISTORIC 90 CLIPS & SOURCE CODE LEAK",
+        "accentColor": "#f43f5e",
+        "start": 0,
+        "duration": 20.8
+      },
+      "topPillBadge": {
+        "icon": "🔥",
+        "text": "HISTORIC GTA 6 LEAK",
+        "color": "#f43f5e"
+      },
+      "jumpCutZoom": "normal"
     },
     {
       "type": "animated-scene",
       "sceneIndex": 2,
-      "start": 5,
-      "duration": 5,
-      "subtitle": "কখনো ৩০ হাজার, কখনো ৭০ হাজার—ব্যবসা করতে পারলে টাকার অভাব থাকে না!",
-      "narration": "দোকানে প্রতিদিন ভালো বিক্রি হয়। কখনো ৩০ হাজার, কখনো ৫০ হাজার, আবার কোনোদিন ৭০ হাজার টাকাও বিক্রি হয়। তিনি প্রায়ই বন্ধুদের বলতেন, ব্যবসা করতে পারলে টাকার কোনো অভাব থাকে না!",
+      "start": 20.8,
+      "duration": 15.2,
+      "subtitle": "১০ বছরের গোপনীয়তা শেষ—সোর্স কোড হ্যাকারের কব্জায়!",
+      "narration": "বিলিয়ন ডলারের কোম্পানি রকস্টার গেমসের হেডকোয়ার্টারে তখন চরম হাহাকার। দীর্ঘ এক দশকের কঠোর গোপনীয়তা মাত্র কয়েক ঘণ্টার মধ্যে ধূলিসাৎ! শুধু ভিডিওই নয়, গেমটির আসল সোর্স কোডও তখন হ্যাকারের কব্জায়!",
       "words": [
         {
-          "word": "দোকানে",
+          "word": "বিলিয়ন",
           "start": 0,
-          "end": 0.19
+          "end": 0.53
         },
         {
-          "word": "প্রতিদিন",
-          "start": 0.19,
-          "end": 0.43
+          "word": "ডলারের",
+          "start": 0.53,
+          "end": 1.06
         },
         {
-          "word": "ভালো",
-          "start": 0.43,
-          "end": 0.57
+          "word": "কোম্পানি",
+          "start": 1.06,
+          "end": 1.73
         },
         {
-          "word": "বিক্রি",
-          "start": 0.57,
-          "end": 0.75
+          "word": "রকস্টার",
+          "start": 1.73,
+          "end": 2.34
         },
         {
-          "word": "হয়।",
-          "start": 0.75,
-          "end": 0.94
+          "word": "গেমসের",
+          "start": 2.34,
+          "end": 2.87
         },
         {
-          "word": "কখনো",
-          "start": 0.94,
-          "end": 1.08
+          "word": "হেডকোয়ার্টারে",
+          "start": 2.87,
+          "end": 3.92
         },
         {
-          "word": "৩০",
-          "start": 1.08,
-          "end": 1.16
+          "word": "তখন",
+          "start": 3.92,
+          "end": 4.22
         },
         {
-          "word": "হাজার,",
-          "start": 1.16,
-          "end": 1.39
+          "word": "চরম",
+          "start": 4.22,
+          "end": 4.53
         },
         {
-          "word": "কখনো",
-          "start": 1.39,
-          "end": 1.52
+          "word": "হাহাকার।",
+          "start": 4.53,
+          "end": 5.43
         },
         {
-          "word": "৫০",
-          "start": 1.52,
-          "end": 1.6
+          "word": "দীর্ঘ",
+          "start": 5.43,
+          "end": 5.88
         },
         {
-          "word": "হাজার,",
-          "start": 1.6,
-          "end": 1.83
+          "word": "এক",
+          "start": 5.88,
+          "end": 6.11
         },
         {
-          "word": "আবার",
-          "start": 1.83,
-          "end": 1.97
+          "word": "দশকের",
+          "start": 6.11,
+          "end": 6.56
         },
         {
-          "word": "কোনোদিন",
-          "start": 1.97,
-          "end": 2.18
+          "word": "কঠোর",
+          "start": 6.56,
+          "end": 6.94
         },
         {
-          "word": "৭০",
-          "start": 2.18,
-          "end": 2.26
+          "word": "গোপনীয়তা",
+          "start": 6.94,
+          "end": 7.62
         },
         {
-          "word": "হাজার",
-          "start": 2.26,
-          "end": 2.43
+          "word": "মাত্র",
+          "start": 7.62,
+          "end": 8.07
         },
         {
-          "word": "টাকাও",
-          "start": 2.43,
-          "end": 2.59
+          "word": "কয়েক",
+          "start": 8.07,
+          "end": 8.45
         },
         {
-          "word": "বিক্রি",
-          "start": 2.59,
-          "end": 2.78
+          "word": "ঘণ্টার",
+          "start": 8.45,
+          "end": 8.98
         },
         {
-          "word": "হয়।",
-          "start": 2.78,
-          "end": 2.96
+          "word": "মধ্যে",
+          "start": 8.98,
+          "end": 9.43
         },
         {
-          "word": "তিনি",
-          "start": 2.96,
-          "end": 3.1
+          "word": "ধূলিসাৎ!",
+          "start": 9.43,
+          "end": 10.33
         },
         {
-          "word": "প্রায়ই",
-          "start": 3.1,
-          "end": 3.29
+          "word": "শুধু",
+          "start": 10.33,
+          "end": 10.71
         },
         {
-          "word": "বন্ধুদের",
-          "start": 3.29,
-          "end": 3.53
+          "word": "ভিডিওই",
+          "start": 10.71,
+          "end": 11.24
         },
         {
-          "word": "বলতেন,",
-          "start": 3.53,
-          "end": 3.76
+          "word": "নয়,",
+          "start": 11.24,
+          "end": 11.65
         },
         {
-          "word": "ব্যবসা",
-          "start": 3.76,
-          "end": 3.95
+          "word": "গেমটির",
+          "start": 11.65,
+          "end": 12.18
         },
         {
-          "word": "করতে",
-          "start": 3.95,
-          "end": 4.08
+          "word": "আসল",
+          "start": 12.18,
+          "end": 12.48
         },
         {
-          "word": "পারলে",
-          "start": 4.08,
-          "end": 4.25
+          "word": "সোর্স",
+          "start": 12.48,
+          "end": 12.94
         },
         {
-          "word": "টাকার",
-          "start": 4.25,
-          "end": 4.41
+          "word": "কোডও",
+          "start": 12.94,
+          "end": 13.31
         },
         {
-          "word": "কোনো",
-          "start": 4.41,
-          "end": 4.54
+          "word": "তখন",
+          "start": 13.31,
+          "end": 13.62
         },
         {
-          "word": "অভাব",
-          "start": 4.54,
-          "end": 4.68
+          "word": "হ্যাকারের",
+          "start": 13.62,
+          "end": 14.37
         },
         {
-          "word": "থাকে",
-          "start": 4.68,
-          "end": 4.81
-        },
-        {
-          "word": "না!",
-          "start": 4.81,
-          "end": 5
+          "word": "কব্জায়!",
+          "start": 14.37,
+          "end": 15.2
         }
       ],
       "highlightWords": [
-        "৩০ হাজার",
-        "৭০ হাজার",
-        "টাকার অভাব"
+        "রকস্টার গেমস",
+        "চরম হাহাকার",
+        "সোর্স কোড"
       ],
-      "character": "jamal",
-      "characterPose": "presenting",
+      "character": "rafi",
+      "characterPose": "head_in_hands",
       "characterPosition": "center",
-      "backgroundTheme": "electronics_store",
-      "speechBubbles": [
-        {
-          "text": "ব্যবসা করতে পারলে টাকার কোনো অভাব থাকে না!",
-          "speakerPosition": "center",
-          "speakerName": "জামাল সাহেব",
-          "type": "shout",
-          "start": 7.5,
-          "duration": 4.5,
-          "top": 600
-        }
-      ],
+      "backgroundTheme": "corporate_office",
       "pinNote": {
-        "text": "দৈনিক ক্যাশ বিক্রি: ৳৫০,০০০ - ৳৭০,০০০",
-        "theme": "success",
-        "start": 1.2,
-        "duration": 3
+        "text": "CRITICAL ALERT: Internal Slack & Source Code Breached",
+        "theme": "danger",
+        "start": 1.5,
+        "duration": 5.5
       },
-      "screenShake": false,
-      "parallax": true
+      "prop": {
+        "type": "office_desk_computer"
+      },
+      "screenShake": true,
+      "cameraAngle": "dutch_left",
+      "parallax": true,
+      "cameraMotion": "dramatic_zoom",
+      "lightingMood": "tense_red",
+      "brandingBadge": {
+        "logo": "",
+        "brandName": "ROCKSTAR GAMES",
+        "subtext": "GLOBAL HEADQUARTERS • NEW YORK",
+        "accentColor": "#f9a01b",
+        "start": 0,
+        "duration": 15
+      },
+      "topPillBadge": {
+        "icon": "🚨",
+        "text": "CRITICAL EMERGENCY",
+        "color": "#f97316"
+      },
+      "jumpCutZoom": "alt_107"
     },
     {
       "type": "animated-scene",
       "sceneIndex": 3,
-      "start": 10,
-      "duration": 5,
-      "subtitle": "কী ব্যাপার জামাল ভাই? আপনি কি জানেন আপনার আসল লাভ কত?",
-      "narration": "একদিন তার বন্ধু এসে বলল, কী ব্যাপার জামাল ভাই? শুনলাম এই মাসে অনেক বিক্রি হয়েছে! জামাল সাহেব দীর্ঘশ্বাস ফেলে বললেন, ভাই, বিক্রি তো হচ্ছে, কিন্তু টাকা কোথায় যাচ্ছে বুঝতে পারছি না! বন্ধু বলল, আপনি কি জানেন, এই মাসে আপনার আসল লাভ কত?",
+      "start": 36,
+      "duration": 20,
+      "subtitle": "কোনো আন্তর্জাতিক মাফিয়া নয়—মাত্র ১৮ বছরের তরুণ আরিয়ান!",
+      "narration": "কিন্তু প্রশ্ন হলো, বিশ্বের অন্যতম সুরক্ষিত কোম্পানির ডিফেন্স ভেঙে এত বড় সাইবার ডাকাতি কে করল? কোনো আন্তর্জাতিক সাইবার মাফিয়া? নাকি বিদেশি কোনো ইন্টেলিজেন্স এজেন্সি? না! এই পুরো কাণ্ডটি ঘটিয়েছিল আরিয়ান কুর্তাজ নামের মাত্র আঠারো বছর বয়সী এক অটিস্টিক তরুণ!",
       "words": [
         {
-          "word": "একদিন",
-          "start": 0,
-          "end": 0.12
-        },
-        {
-          "word": "তার",
-          "start": 0.12,
-          "end": 0.2
-        },
-        {
-          "word": "বন্ধু",
-          "start": 0.2,
-          "end": 0.32
-        },
-        {
-          "word": "এসে",
-          "start": 0.32,
-          "end": 0.4
-        },
-        {
-          "word": "বলল,",
-          "start": 0.4,
-          "end": 0.53
-        },
-        {
-          "word": "কী",
-          "start": 0.53,
-          "end": 0.59
-        },
-        {
-          "word": "ব্যাপার",
-          "start": 0.59,
-          "end": 0.74
-        },
-        {
-          "word": "জামাল",
-          "start": 0.74,
-          "end": 0.86
-        },
-        {
-          "word": "ভাই?",
-          "start": 0.86,
-          "end": 1.02
-        },
-        {
-          "word": "শুনলাম",
-          "start": 1.02,
-          "end": 1.16
-        },
-        {
-          "word": "এই",
-          "start": 1.16,
-          "end": 1.22
-        },
-        {
-          "word": "মাসে",
-          "start": 1.22,
-          "end": 1.32
-        },
-        {
-          "word": "অনেক",
-          "start": 1.32,
-          "end": 1.42
-        },
-        {
-          "word": "বিক্রি",
-          "start": 1.42,
-          "end": 1.56
-        },
-        {
-          "word": "হয়েছে!",
-          "start": 1.56,
-          "end": 1.76
-        },
-        {
-          "word": "জামাল",
-          "start": 1.76,
-          "end": 1.88
-        },
-        {
-          "word": "সাহেব",
-          "start": 1.88,
-          "end": 1.99
-        },
-        {
-          "word": "দীর্ঘশ্বাস",
-          "start": 1.99,
-          "end": 2.21
-        },
-        {
-          "word": "ফেলে",
-          "start": 2.21,
-          "end": 2.31
-        },
-        {
-          "word": "বললেন,",
-          "start": 2.31,
-          "end": 2.48
-        },
-        {
-          "word": "ভাই,",
-          "start": 2.48,
-          "end": 2.61
-        },
-        {
-          "word": "বিক্রি",
-          "start": 2.61,
-          "end": 2.75
-        },
-        {
-          "word": "তো",
-          "start": 2.75,
-          "end": 2.81
-        },
-        {
-          "word": "হচ্ছে,",
-          "start": 2.81,
-          "end": 2.98
-        },
-        {
           "word": "কিন্তু",
-          "start": 2.98,
-          "end": 3.12
+          "start": 0,
+          "end": 0.52
         },
         {
-          "word": "টাকা",
-          "start": 3.12,
-          "end": 3.21
+          "word": "প্রশ্ন",
+          "start": 0.52,
+          "end": 1.04
         },
         {
-          "word": "কোথায়",
-          "start": 3.21,
-          "end": 3.33
+          "word": "হলো,",
+          "start": 1.04,
+          "end": 1.52
         },
         {
-          "word": "যাচ্ছে",
-          "start": 3.33,
-          "end": 3.47
+          "word": "বিশ্বের",
+          "start": 1.52,
+          "end": 2.11
         },
         {
-          "word": "বুঝতে",
-          "start": 3.47,
-          "end": 3.59
+          "word": "অন্যতম",
+          "start": 2.11,
+          "end": 2.62
         },
         {
-          "word": "পারছি",
-          "start": 3.59,
-          "end": 3.71
+          "word": "সুরক্ষিত",
+          "start": 2.62,
+          "end": 3.29
+        },
+        {
+          "word": "কোম্পানির",
+          "start": 3.29,
+          "end": 4.03
+        },
+        {
+          "word": "ডিফেন্স",
+          "start": 4.03,
+          "end": 4.62
+        },
+        {
+          "word": "ভেঙে",
+          "start": 4.62,
+          "end": 4.99
+        },
+        {
+          "word": "এত",
+          "start": 4.99,
+          "end": 5.21
+        },
+        {
+          "word": "বড়",
+          "start": 5.21,
+          "end": 5.43
+        },
+        {
+          "word": "সাইবার",
+          "start": 5.43,
+          "end": 5.95
+        },
+        {
+          "word": "ডাকাতি",
+          "start": 5.95,
+          "end": 6.47
+        },
+        {
+          "word": "কে",
+          "start": 6.47,
+          "end": 6.69
+        },
+        {
+          "word": "করল?",
+          "start": 6.69,
+          "end": 7.28
+        },
+        {
+          "word": "কোনো",
+          "start": 7.28,
+          "end": 7.65
+        },
+        {
+          "word": "আন্তর্জাতিক",
+          "start": 7.65,
+          "end": 8.54
+        },
+        {
+          "word": "সাইবার",
+          "start": 8.54,
+          "end": 9.06
+        },
+        {
+          "word": "মাফিয়া?",
+          "start": 9.06,
+          "end": 9.87
+        },
+        {
+          "word": "নাকি",
+          "start": 9.87,
+          "end": 10.24
+        },
+        {
+          "word": "বিদেশি",
+          "start": 10.24,
+          "end": 10.76
+        },
+        {
+          "word": "কোনো",
+          "start": 10.76,
+          "end": 11.13
+        },
+        {
+          "word": "ইন্টেলিজেন্স",
+          "start": 11.13,
+          "end": 12.09
+        },
+        {
+          "word": "এজেন্সি?",
+          "start": 12.09,
+          "end": 12.98
         },
         {
           "word": "না!",
-          "start": 3.71,
-          "end": 3.85
-        },
-        {
-          "word": "বন্ধু",
-          "start": 3.85,
-          "end": 3.97
-        },
-        {
-          "word": "বলল,",
-          "start": 3.97,
-          "end": 4.1
-        },
-        {
-          "word": "আপনি",
-          "start": 4.1,
-          "end": 4.2
-        },
-        {
-          "word": "কি",
-          "start": 4.2,
-          "end": 4.26
-        },
-        {
-          "word": "জানেন,",
-          "start": 4.26,
-          "end": 4.42
+          "start": 12.98,
+          "end": 13.49
         },
         {
           "word": "এই",
-          "start": 4.42,
-          "end": 4.48
+          "start": 13.49,
+          "end": 13.72
         },
         {
-          "word": "মাসে",
-          "start": 4.48,
-          "end": 4.58
+          "word": "পুরো",
+          "start": 13.72,
+          "end": 14.09
         },
         {
-          "word": "আপনার",
-          "start": 4.58,
-          "end": 4.7
+          "word": "কাণ্ডটি",
+          "start": 14.09,
+          "end": 14.68
         },
         {
-          "word": "আসল",
-          "start": 4.7,
-          "end": 4.78
+          "word": "ঘটিয়েছিল",
+          "start": 14.68,
+          "end": 15.34
         },
         {
-          "word": "লাভ",
-          "start": 4.78,
-          "end": 4.86
+          "word": "আরিয়ান",
+          "start": 15.34,
+          "end": 15.86
         },
         {
-          "word": "কত?",
-          "start": 4.86,
-          "end": 5
+          "word": "কুর্তাজ",
+          "start": 15.86,
+          "end": 16.45
+        },
+        {
+          "word": "নামের",
+          "start": 16.45,
+          "end": 16.89
+        },
+        {
+          "word": "মাত্র",
+          "start": 16.89,
+          "end": 17.34
+        },
+        {
+          "word": "আঠারো",
+          "start": 17.34,
+          "end": 17.78
+        },
+        {
+          "word": "বছর",
+          "start": 17.78,
+          "end": 18.08
+        },
+        {
+          "word": "বয়সী",
+          "start": 18.08,
+          "end": 18.45
+        },
+        {
+          "word": "এক",
+          "start": 18.45,
+          "end": 18.67
+        },
+        {
+          "word": "অটিস্টিক",
+          "start": 18.67,
+          "end": 19.33
+        },
+        {
+          "word": "তরুণ!",
+          "start": 19.33,
+          "end": 20
         }
       ],
       "highlightWords": [
-        "জামাল ভাই",
-        "আসল লাভ"
+        "সাইবার ডাকাতি",
+        "আরিয়ান কুর্তাজ",
+        "অটিস্টিক তরুণ"
       ],
-      "character": "jamal",
-      "characterPose": "sad",
-      "characterPosition": "right",
-      "secondaryCharacter": "friend",
-      "secondaryPose": "standing",
-      "secondaryPosition": "left",
-      "crowd": "shoppers",
-      "backgroundTheme": "electronics_store",
-      "speechBubbles": [
-        {
-          "text": "কী ব্যাপার জামাল ভাই? শুনলাম এই মাসে অনেক বিক্রি হয়েছে!",
-          "speakerPosition": "left",
-          "speakerName": "বন্ধু",
-          "type": "speech",
-          "start": 2.2,
-          "duration": 4,
-          "top": 640
-        },
-        {
-          "text": "ভাই, বিক্রি তো হচ্ছে, কিন্তু টাকা কোথায় যাচ্ছে বুঝতে পারছি না!",
-          "speakerPosition": "right",
-          "speakerName": "জামাল সাহেব",
-          "type": "speech",
-          "start": 6.8,
-          "duration": 4.8,
-          "top": 640
-        },
-        {
-          "text": "আপনি কি জানেন, এই মাসে আপনার আসল লাভ কত?",
-          "speakerPosition": "left",
-          "speakerName": "বন্ধু",
-          "type": "thought",
-          "start": 12,
-          "duration": 3.8,
-          "top": 640
-        }
-      ],
+      "character": "none",
+      "characterPose": "standing",
+      "characterPosition": "center",
+      "backgroundTheme": "blue_melancholy",
+      "prop": {
+        "type": "hacker_terminal_live",
+        "terminalTitle": "investigation: suspect_profile_01.sh",
+        "terminalLines": [
+          "scanning cyber-gang: LAPSUS$ CELL",
+          "suspect identified: Arion Kurtaj (age: 18)",
+          "status: High-functioning autism spectrum",
+          "previous targets: Uber, Nvidia, Microsoft",
+          "breach method: Social engineering + Slack token",
+          "rockstar games GTA 6 breach: CONFIRMED"
+        ]
+      },
       "screenShake": false,
-      "parallax": true
+      "parallax": true,
+      "cameraMotion": "slow_push",
+      "topPillBadge": {
+        "icon": "🕵️",
+        "text": "LAPSUS$ MASTERMIND",
+        "color": "#38bdf8"
+      },
+      "jumpCutZoom": "normal"
     },
     {
       "type": "animated-scene",
       "sceneIndex": 4,
-      "start": 15,
-      "duration": 5,
-      "subtitle": "খাতা খুলে দেখা গেল বাকি বিক্রি ও ক্রয়ের হিসাব নেই—বিক্রিকেই লাভ মনে করছিলেন!",
-      "narration": "জামাল সাহেব এবার খাতাটা নিয়ে বসলেন। দেখা গেল, অনেক পণ্য বাকিতে বিক্রি হয়েছে। কিছু পণ্যের কেনার দাম ঠিকমতো লেখা নেই। আবার কোথাও বিক্রির হিসাব আছে, কিন্তু কেনার হিসাব নেই। সব মিলিয়ে তিনি এতদিন বিক্রির পরিমাণকেই লাভ মনে করছিলেন!",
+      "start": 56,
+      "duration": 18.5,
+      "subtitle": "হোটেলে পুলিশি নজরদারিতে বন্দী, সমস্ত কম্পিউটার সিজ!",
+      "narration": "সবচেয়ে পাগলাটে বিষয় কী জানেন? আরিয়ান তখন কোনো হাই-টেক সিক্রেট ল্যাবে ছিল না। আগের একটি সাইবার অপরাধের কারণে সে পুলিশের নজরদারিতে একটি সস্তা ট্রাভলজ হোটেলে গৃহবন্দী ছিল। পুলিশ তার সমস্ত কম্পিউটার, ল্যাপটপ এবং ফোন সিজ করে নিয়েছিল!",
       "words": [
         {
-          "word": "জামাল",
+          "word": "সবচেয়ে",
           "start": 0,
-          "end": 0.12
+          "end": 0.6
         },
         {
-          "word": "সাহেব",
-          "start": 0.12,
-          "end": 0.25
+          "word": "পাগলাটে",
+          "start": 0.6,
+          "end": 1.21
         },
         {
-          "word": "এবার",
-          "start": 0.25,
-          "end": 0.35
+          "word": "বিষয়",
+          "start": 1.21,
+          "end": 1.59
         },
         {
-          "word": "খাতাটা",
-          "start": 0.35,
-          "end": 0.49
+          "word": "কী",
+          "start": 1.59,
+          "end": 1.81
         },
         {
-          "word": "নিয়ে",
-          "start": 0.49,
-          "end": 0.59
+          "word": "জানেন?",
+          "start": 1.81,
+          "end": 2.57
         },
         {
-          "word": "বসলেন।",
-          "start": 0.59,
-          "end": 0.8
-        },
-        {
-          "word": "দেখা",
-          "start": 0.8,
-          "end": 0.9
-        },
-        {
-          "word": "গেল,",
-          "start": 0.9,
-          "end": 1.03
-        },
-        {
-          "word": "অনেক",
-          "start": 1.03,
-          "end": 1.14
-        },
-        {
-          "word": "পণ্য",
-          "start": 1.14,
-          "end": 1.24
-        },
-        {
-          "word": "বাকিতে",
-          "start": 1.24,
-          "end": 1.38
-        },
-        {
-          "word": "বিক্রি",
-          "start": 1.38,
-          "end": 1.53
-        },
-        {
-          "word": "হয়েছে।",
-          "start": 1.53,
-          "end": 1.73
-        },
-        {
-          "word": "কিছু",
-          "start": 1.73,
-          "end": 1.83
-        },
-        {
-          "word": "পণ্যের",
-          "start": 1.83,
-          "end": 1.98
-        },
-        {
-          "word": "কেনার",
-          "start": 1.98,
-          "end": 2.1
-        },
-        {
-          "word": "দাম",
-          "start": 2.1,
-          "end": 2.18
-        },
-        {
-          "word": "ঠিকমতো",
-          "start": 2.18,
-          "end": 2.33
-        },
-        {
-          "word": "লেখা",
-          "start": 2.33,
-          "end": 2.43
-        },
-        {
-          "word": "নেই।",
-          "start": 2.43,
-          "end": 2.59
-        },
-        {
-          "word": "আবার",
-          "start": 2.59,
-          "end": 2.69
-        },
-        {
-          "word": "কোথাও",
-          "start": 2.69,
-          "end": 2.82
-        },
-        {
-          "word": "বিক্রির",
-          "start": 2.82,
-          "end": 2.98
-        },
-        {
-          "word": "হিসাব",
-          "start": 2.98,
+          "word": "আরিয়ান",
+          "start": 2.57,
           "end": 3.1
         },
         {
-          "word": "আছে,",
+          "word": "তখন",
           "start": 3.1,
-          "end": 3.24
+          "end": 3.4
         },
         {
-          "word": "কিন্তু",
-          "start": 3.24,
-          "end": 3.38
+          "word": "কোনো",
+          "start": 3.4,
+          "end": 3.78
         },
         {
-          "word": "কেনার",
-          "start": 3.38,
-          "end": 3.5
-        },
-        {
-          "word": "হিসাব",
-          "start": 3.5,
-          "end": 3.63
-        },
-        {
-          "word": "নেই।",
-          "start": 3.63,
-          "end": 3.79
-        },
-        {
-          "word": "সব",
-          "start": 3.79,
-          "end": 3.85
-        },
-        {
-          "word": "মিলিয়ে",
-          "start": 3.85,
-          "end": 4
-        },
-        {
-          "word": "তিনি",
-          "start": 4,
-          "end": 4.1
-        },
-        {
-          "word": "এতদিন",
-          "start": 4.1,
-          "end": 4.22
-        },
-        {
-          "word": "বিক্রির",
-          "start": 4.22,
-          "end": 4.39
-        },
-        {
-          "word": "পরিমাণকেই",
-          "start": 4.39,
-          "end": 4.59
-        },
-        {
-          "word": "লাভ",
-          "start": 4.59,
-          "end": 4.67
-        },
-        {
-          "word": "মনে",
-          "start": 4.67,
-          "end": 4.75
-        },
-        {
-          "word": "করছিলেন!",
-          "start": 4.75,
-          "end": 5
-        }
-      ],
-      "highlightWords": [
-        "খাতা খুলে",
-        "বাকি বিক্রি",
-        "হিসাব নেই"
-      ],
-      "character": "jamal",
-      "characterPose": "checking_khata",
-      "characterPosition": "center",
-      "backgroundTheme": "electronics_store",
-      "sticker": {
-        "text": "খাতায় বাকি অপরিশোধিত! কেনার রসিদ উধাও!",
-        "style": "warning",
-        "start": 2,
-        "duration": 3.5
-      },
-      "screenShake": false,
-      "parallax": true
-    },
-    {
-      "type": "motion-graphics-scene",
-      "start": 20,
-      "duration": 5,
-      "mgType": "comparison",
-      "title": "বিক্রির পরিমাণ বনাম আসল লাভ",
-      "subtitle": "বিক্রি বেশি হওয়া মানেই লাভ বেশি হওয়া নয়!",
-      "badge": "ব্যবসায়ের মূল শিক্ষা",
-      "narration": "সেদিন তিনি বুঝলেন, শুধু টাকা আসলেই ব্যবসায় লাভ হয় না। সেই টাকার পেছনে কত খরচ হয়েছে, কত টাকা বাকি আছে, আর কত টাকা হাতে আছে—সবকিছুর হিসাব জানা জরুরি। ব্যবসায় মনে রাখবেন, বিক্রি বেশি হওয়া মানেই কিন্তু লাভ বেশি হওয়া নয়।",
-      "words": [
-        {
-          "word": "সেদিন",
-          "start": 0,
-          "end": 0.13
-        },
-        {
-          "word": "তিনি",
-          "start": 0.13,
-          "end": 0.24
-        },
-        {
-          "word": "বুঝলেন,",
-          "start": 0.24,
-          "end": 0.44
-        },
-        {
-          "word": "শুধু",
-          "start": 0.44,
-          "end": 0.55
-        },
-        {
-          "word": "টাকা",
-          "start": 0.55,
-          "end": 0.66
-        },
-        {
-          "word": "আসলেই",
-          "start": 0.66,
-          "end": 0.78
-        },
-        {
-          "word": "ব্যবসায়",
-          "start": 0.78,
-          "end": 0.96
-        },
-        {
-          "word": "লাভ",
-          "start": 0.96,
-          "end": 1.04
-        },
-        {
-          "word": "হয়",
-          "start": 1.04,
-          "end": 1.11
-        },
-        {
-          "word": "না।",
-          "start": 1.11,
-          "end": 1.26
-        },
-        {
-          "word": "সেই",
-          "start": 1.26,
-          "end": 1.34
-        },
-        {
-          "word": "টাকার",
-          "start": 1.34,
-          "end": 1.47
-        },
-        {
-          "word": "পেছনে",
-          "start": 1.47,
-          "end": 1.6
-        },
-        {
-          "word": "কত",
-          "start": 1.6,
-          "end": 1.67
-        },
-        {
-          "word": "খরচ",
-          "start": 1.67,
-          "end": 1.75
-        },
-        {
-          "word": "হয়েছে,",
-          "start": 1.75,
-          "end": 1.94
-        },
-        {
-          "word": "কত",
-          "start": 1.94,
-          "end": 2
-        },
-        {
-          "word": "টাকা",
-          "start": 2,
-          "end": 2.11
-        },
-        {
-          "word": "বাকি",
-          "start": 2.11,
-          "end": 2.22
-        },
-        {
-          "word": "আছে,",
-          "start": 2.22,
-          "end": 2.35
-        },
-        {
-          "word": "আর",
-          "start": 2.35,
-          "end": 2.42
-        },
-        {
-          "word": "কত",
-          "start": 2.42,
-          "end": 2.48
-        },
-        {
-          "word": "টাকা",
-          "start": 2.48,
-          "end": 2.59
-        },
-        {
-          "word": "হাতে",
-          "start": 2.59,
-          "end": 2.7
-        },
-        {
-          "word": "আছে—সবকিছুর",
-          "start": 2.7,
-          "end": 2.99
-        },
-        {
-          "word": "হিসাব",
-          "start": 2.99,
-          "end": 3.12
-        },
-        {
-          "word": "জানা",
-          "start": 3.12,
-          "end": 3.23
-        },
-        {
-          "word": "জরুরি।",
-          "start": 3.23,
-          "end": 3.44
-        },
-        {
-          "word": "ব্যবসায়",
-          "start": 3.44,
-          "end": 3.61
-        },
-        {
-          "word": "মনে",
-          "start": 3.61,
-          "end": 3.7
-        },
-        {
-          "word": "রাখবেন,",
-          "start": 3.7,
-          "end": 3.9
-        },
-        {
-          "word": "বিক্রি",
-          "start": 3.9,
-          "end": 4.05
-        },
-        {
-          "word": "বেশি",
-          "start": 4.05,
-          "end": 4.16
-        },
-        {
-          "word": "হওয়া",
-          "start": 4.16,
-          "end": 4.27
-        },
-        {
-          "word": "মানেই",
-          "start": 4.27,
-          "end": 4.4
-        },
-        {
-          "word": "কিন্তু",
-          "start": 4.4,
-          "end": 4.55
-        },
-        {
-          "word": "লাভ",
-          "start": 4.55,
-          "end": 4.63
-        },
-        {
-          "word": "বেশি",
-          "start": 4.63,
-          "end": 4.74
-        },
-        {
-          "word": "হওয়া",
-          "start": 4.74,
-          "end": 4.85
-        },
-        {
-          "word": "নয়।",
-          "start": 4.85,
-          "end": 5
-        }
-      ],
-      "highlightWords": [],
-      "comparisonLeft": {
-        "title": "বিক্রির পরিমাণ (Revenue)",
-        "badge": "ভুল ধারণা ✕",
-        "color": "#ef4444",
-        "points": [
-          "মাসে ১৫ লাখ টাকার পণ্য বিক্রি",
-          "ক্যাশ কাউন্টারে সাময়িক বড় অংক",
-          "বাকি ও খরচের হিসাব বাদ পড়ে থাকে",
-          "মাস শেষে পকেট শূন্য হয়ে যায়"
-        ]
-      },
-      "comparisonRight": {
-        "title": "প্রকৃত লাভ (Net Profit)",
-        "badge": "আসল স্বাস্থ্য ✓",
-        "color": "#10b981",
-        "points": [
-          "বিক্রয় - (ক্রয়মূল্য + দোকান খরচ)",
-          "বাকি টাকা সময়মতো আদায় নিশ্চিত",
-          "প্রত্যেক পণ্যে নির্দিষ্ট মার্জিন লাভ",
-          "মাস শেষে ব্যবসায় নগদ মুনাফা থাকে"
-        ]
-      }
-    },
-    {
-      "type": "motion-graphics-scene",
-      "start": 25,
-      "duration": 5,
-      "mgType": "flow",
-      "title": "ব্যবসায়ের পূর্ণ নিয়ন্ত্রণ রাখুন",
-      "subtitle": "বিক্রির পাশাপাশি আসল লাভের নির্ভুল হিসাব রাখুন",
-      "badge": "স্মার্ট সমাধান",
-      "narration": "হিসাব ঠিকমতো না রাখলে ব্যবসা ভালো চলছে নাকি ক্ষতি হচ্ছে, সেটাই বুঝতে পারবেন না। এই হিসাবগুলো সহজে পরিচালনা করতে POS ও ইনভেন্টরি সফটওয়্যার ব্যবহার করতে পারেন। আপনার ব্যবসায়ও কি বিক্রি অনেক কিন্তু মাস শেষে টাকা থাকে না? কমেন্টে জানান!",
-      "words": [
-        {
-          "word": "হিসাব",
-          "start": 0,
-          "end": 0.12
-        },
-        {
-          "word": "ঠিকমতো",
-          "start": 0.12,
-          "end": 0.26
-        },
-        {
-          "word": "না",
-          "start": 0.26,
-          "end": 0.32
-        },
-        {
-          "word": "রাখলে",
-          "start": 0.32,
-          "end": 0.44
-        },
-        {
-          "word": "ব্যবসা",
-          "start": 0.44,
-          "end": 0.59
-        },
-        {
-          "word": "ভালো",
-          "start": 0.59,
-          "end": 0.69
-        },
-        {
-          "word": "চলছে",
-          "start": 0.69,
-          "end": 0.79
-        },
-        {
-          "word": "নাকি",
-          "start": 0.79,
-          "end": 0.89
-        },
-        {
-          "word": "ক্ষতি",
-          "start": 0.89,
-          "end": 1.01
-        },
-        {
-          "word": "হচ্ছে,",
-          "start": 1.01,
-          "end": 1.18
-        },
-        {
-          "word": "সেটাই",
-          "start": 1.18,
-          "end": 1.3
-        },
-        {
-          "word": "বুঝতে",
-          "start": 1.3,
-          "end": 1.42
-        },
-        {
-          "word": "পারবেন",
-          "start": 1.42,
-          "end": 1.57
-        },
-        {
-          "word": "না।",
-          "start": 1.57,
-          "end": 1.71
-        },
-        {
-          "word": "এই",
-          "start": 1.71,
-          "end": 1.77
-        },
-        {
-          "word": "হিসাবগুলো",
-          "start": 1.77,
-          "end": 1.97
-        },
-        {
-          "word": "সহজে",
-          "start": 1.97,
-          "end": 2.07
-        },
-        {
-          "word": "পরিচালনা",
-          "start": 2.07,
-          "end": 2.25
-        },
-        {
-          "word": "করতে",
-          "start": 2.25,
-          "end": 2.35
-        },
-        {
-          "word": "POS",
-          "start": 2.35,
-          "end": 2.43
-        },
-        {
-          "word": "ও",
-          "start": 2.43,
-          "end": 2.47
-        },
-        {
-          "word": "ইনভেন্টরি",
-          "start": 2.47,
-          "end": 2.68
-        },
-        {
-          "word": "সফটওয়্যার",
-          "start": 2.68,
-          "end": 2.9
-        },
-        {
-          "word": "ব্যবহার",
-          "start": 2.9,
-          "end": 3.06
-        },
-        {
-          "word": "করতে",
-          "start": 3.06,
-          "end": 3.16
-        },
-        {
-          "word": "পারেন।",
-          "start": 3.16,
-          "end": 3.36
-        },
-        {
-          "word": "আপনার",
-          "start": 3.36,
-          "end": 3.48
-        },
-        {
-          "word": "ব্যবসায়ও",
-          "start": 3.48,
-          "end": 3.67
-        },
-        {
-          "word": "কি",
-          "start": 3.67,
-          "end": 3.73
-        },
-        {
-          "word": "বিক্রি",
-          "start": 3.73,
-          "end": 3.87
-        },
-        {
-          "word": "অনেক",
-          "start": 3.87,
-          "end": 3.97
-        },
-        {
-          "word": "কিন্তু",
-          "start": 3.97,
-          "end": 4.11
-        },
-        {
-          "word": "মাস",
-          "start": 4.11,
-          "end": 4.19
-        },
-        {
-          "word": "শেষে",
-          "start": 4.19,
-          "end": 4.29
-        },
-        {
-          "word": "টাকা",
-          "start": 4.29,
-          "end": 4.39
-        },
-        {
-          "word": "থাকে",
-          "start": 4.39,
+          "word": "হাই-টেক",
+          "start": 3.78,
           "end": 4.49
         },
         {
-          "word": "না?",
+          "word": "সিক্রেট",
           "start": 4.49,
-          "end": 4.64
+          "end": 5.1
         },
         {
-          "word": "কমেন্টে",
-          "start": 4.64,
-          "end": 4.8
+          "word": "ল্যাবে",
+          "start": 5.1,
+          "end": 5.63
         },
         {
-          "word": "জানান!",
-          "start": 4.8,
-          "end": 5
+          "word": "ছিল",
+          "start": 5.63,
+          "end": 5.93
+        },
+        {
+          "word": "না।",
+          "start": 5.93,
+          "end": 6.46
+        },
+        {
+          "word": "আগের",
+          "start": 6.46,
+          "end": 6.83
+        },
+        {
+          "word": "একটি",
+          "start": 6.83,
+          "end": 7.21
+        },
+        {
+          "word": "সাইবার",
+          "start": 7.21,
+          "end": 7.74
+        },
+        {
+          "word": "অপরাধের",
+          "start": 7.74,
+          "end": 8.34
+        },
+        {
+          "word": "কারণে",
+          "start": 8.34,
+          "end": 8.8
+        },
+        {
+          "word": "সে",
+          "start": 8.8,
+          "end": 9.02
+        },
+        {
+          "word": "পুলিশের",
+          "start": 9.02,
+          "end": 9.63
+        },
+        {
+          "word": "নজরদারিতে",
+          "start": 9.63,
+          "end": 10.38
+        },
+        {
+          "word": "একটি",
+          "start": 10.38,
+          "end": 10.76
+        },
+        {
+          "word": "সস্তা",
+          "start": 10.76,
+          "end": 11.21
+        },
+        {
+          "word": "ট্রাভলজ",
+          "start": 11.21,
+          "end": 11.82
+        },
+        {
+          "word": "হোটেলে",
+          "start": 11.82,
+          "end": 12.35
+        },
+        {
+          "word": "গৃহবন্দী",
+          "start": 12.35,
+          "end": 13.03
+        },
+        {
+          "word": "ছিল।",
+          "start": 13.03,
+          "end": 13.63
+        },
+        {
+          "word": "পুলিশ",
+          "start": 13.63,
+          "end": 14.08
+        },
+        {
+          "word": "তার",
+          "start": 14.08,
+          "end": 14.38
+        },
+        {
+          "word": "সমস্ত",
+          "start": 14.38,
+          "end": 14.84
+        },
+        {
+          "word": "কম্পিউটার,",
+          "start": 14.84,
+          "end": 15.78
+        },
+        {
+          "word": "ল্যাপটপ",
+          "start": 15.78,
+          "end": 16.39
+        },
+        {
+          "word": "এবং",
+          "start": 16.39,
+          "end": 16.69
+        },
+        {
+          "word": "ফোন",
+          "start": 16.69,
+          "end": 16.99
+        },
+        {
+          "word": "সিজ",
+          "start": 16.99,
+          "end": 17.29
+        },
+        {
+          "word": "করে",
+          "start": 17.29,
+          "end": 17.59
+        },
+        {
+          "word": "নিয়েছিল!",
+          "start": 17.59,
+          "end": 18.5
         }
       ],
-      "highlightWords": [],
-      "flowSteps": [
+      "highlightWords": [
+        "ট্রাভলজ হোটেল",
+        "গৃহবন্দী",
+        "ল্যাপটপ সিজ"
+      ],
+      "character": "customer",
+      "characterPose": "arms_crossed",
+      "characterPosition": "right",
+      "backgroundTheme": "living_room",
+      "prop": {
+        "type": "police_raid_hotel"
+      },
+      "screenShake": false,
+      "parallax": true,
+      "cameraMotion": "slow_pull",
+      "lightingMood": "melancholy_night",
+      "topPillBadge": {
+        "icon": "🏨",
+        "text": "TRAVELODGE ISOLATION",
+        "color": "#a855f7"
+      },
+      "jumpCutZoom": "alt_107"
+    },
+    {
+      "type": "animated-scene",
+      "sceneIndex": 5,
+      "start": 74.5,
+      "duration": 21,
+      "subtitle": "একটি ফায়ার টিভি স্টিক আর স্মার্টফোন দিয়ে সিস্টেম ব্রেক!",
+      "narration": "কোনো কম্পিউটার ছাড়া একজন মানুষ কীভাবে রকস্টারকে হ্যাক করবে? আরিয়ান হোটেলের টিভির পেছনে গুঁজে দেয় মাত্র কয়েক ডলার দামের একটি অ্যামাজন ফায়ার টিভি স্টিক! সাথে যুক্ত করে একটি পুরোনো স্মার্টফোন আর কিবোর্ড। ব্যস, এই সামান্য সেটআপ দিয়েই সে ক্লাউড কম্পিউটিংয়ের মাধ্যমে সিস্টেম ব্রেক করে ফেলে!",
+      "words": [
         {
-          "step": 1,
-          "title": "স্বয়ংক্রিয় স্টক ও ইনভেন্টরি ট্র্যাকিং",
-          "desc": "কোন পণ্য কতটুকু আছে আর কখন শেষ হচ্ছে তা সাথে সাথে জানুন"
+          "word": "কোনো",
+          "start": 0,
+          "end": 0.35
         },
         {
-          "step": 2,
-          "title": "বাকি ও দেনা-পাওনার নিখুঁত হিসাব",
-          "desc": "কার কাছে কত বাকি আছে তার স্বয়ংক্রিয় রিমাইন্ডার"
+          "word": "কম্পিউটার",
+          "start": 0.35,
+          "end": 1.06
         },
         {
-          "step": 3,
-          "title": "বাস্তব নিট লাভ ও আর্থিক রিপোর্ট",
-          "desc": "দিন শেষে আপনার পকেটে আসল কত লাভ হলো তা এক ক্লিকে দেখুন"
+          "word": "ছাড়া",
+          "start": 1.06,
+          "end": 1.41
+        },
+        {
+          "word": "একজন",
+          "start": 1.41,
+          "end": 1.76
+        },
+        {
+          "word": "মানুষ",
+          "start": 1.76,
+          "end": 2.18
+        },
+        {
+          "word": "কীভাবে",
+          "start": 2.18,
+          "end": 2.67
+        },
+        {
+          "word": "রকস্টারকে",
+          "start": 2.67,
+          "end": 3.38
+        },
+        {
+          "word": "হ্যাক",
+          "start": 3.38,
+          "end": 3.8
+        },
+        {
+          "word": "করবে?",
+          "start": 3.8,
+          "end": 4.43
+        },
+        {
+          "word": "আরিয়ান",
+          "start": 4.43,
+          "end": 4.92
+        },
+        {
+          "word": "হোটেলের",
+          "start": 4.92,
+          "end": 5.49
+        },
+        {
+          "word": "টিভির",
+          "start": 5.49,
+          "end": 5.91
+        },
+        {
+          "word": "পেছনে",
+          "start": 5.91,
+          "end": 6.33
+        },
+        {
+          "word": "গুঁজে",
+          "start": 6.33,
+          "end": 6.75
+        },
+        {
+          "word": "দেয়",
+          "start": 6.75,
+          "end": 7.04
+        },
+        {
+          "word": "মাত্র",
+          "start": 7.04,
+          "end": 7.46
+        },
+        {
+          "word": "কয়েক",
+          "start": 7.46,
+          "end": 7.81
+        },
+        {
+          "word": "ডলার",
+          "start": 7.81,
+          "end": 8.16
+        },
+        {
+          "word": "দামের",
+          "start": 8.16,
+          "end": 8.58
+        },
+        {
+          "word": "একটি",
+          "start": 8.58,
+          "end": 8.93
+        },
+        {
+          "word": "অ্যামাজন",
+          "start": 8.93,
+          "end": 9.57
+        },
+        {
+          "word": "ফায়ার",
+          "start": 9.57,
+          "end": 9.99
+        },
+        {
+          "word": "টিভি",
+          "start": 9.99,
+          "end": 10.34
+        },
+        {
+          "word": "স্টিক!",
+          "start": 10.34,
+          "end": 11.05
+        },
+        {
+          "word": "সাথে",
+          "start": 11.05,
+          "end": 11.4
+        },
+        {
+          "word": "যুক্ত",
+          "start": 11.4,
+          "end": 11.82
+        },
+        {
+          "word": "করে",
+          "start": 11.82,
+          "end": 12.1
+        },
+        {
+          "word": "একটি",
+          "start": 12.1,
+          "end": 12.45
+        },
+        {
+          "word": "পুরোনো",
+          "start": 12.45,
+          "end": 12.94
+        },
+        {
+          "word": "স্মার্টফোন",
+          "start": 12.94,
+          "end": 13.72
+        },
+        {
+          "word": "আর",
+          "start": 13.72,
+          "end": 13.93
+        },
+        {
+          "word": "কিবোর্ড।",
+          "start": 13.93,
+          "end": 14.77
+        },
+        {
+          "word": "ব্যস,",
+          "start": 14.77,
+          "end": 15.3
+        },
+        {
+          "word": "এই",
+          "start": 15.3,
+          "end": 15.51
+        },
+        {
+          "word": "সামান্য",
+          "start": 15.51,
+          "end": 16.08
+        },
+        {
+          "word": "সেটআপ",
+          "start": 16.08,
+          "end": 16.5
+        },
+        {
+          "word": "দিয়েই",
+          "start": 16.5,
+          "end": 16.92
+        },
+        {
+          "word": "সে",
+          "start": 16.92,
+          "end": 17.13
+        },
+        {
+          "word": "ক্লাউড",
+          "start": 17.13,
+          "end": 17.62
+        },
+        {
+          "word": "কম্পিউটিংয়ের",
+          "start": 17.62,
+          "end": 18.54
+        },
+        {
+          "word": "মাধ্যমে",
+          "start": 18.54,
+          "end": 19.1
+        },
+        {
+          "word": "সিস্টেম",
+          "start": 19.1,
+          "end": 19.66
+        },
+        {
+          "word": "ব্রেক",
+          "start": 19.66,
+          "end": 20.09
+        },
+        {
+          "word": "করে",
+          "start": 20.09,
+          "end": 20.37
+        },
+        {
+          "word": "ফেলে!",
+          "start": 20.37,
+          "end": 21
         }
       ],
-      "optionsCTA": [
-        "আপনার দোকানেও কি বিক্রি অনেক, কিন্তু মাস শেষে টাকা থাকে না?",
-        "কমেন্টে আপনার মতামত জানান! 👇"
-      ]
+      "highlightWords": [
+        "অ্যামাজন ফায়ার টিভি স্টিক",
+        "স্মার্টফোন",
+        "ক্লাউড কম্পিউটিং"
+      ],
+      "character": "none",
+      "characterPose": "standing",
+      "characterPosition": "center",
+      "backgroundTheme": "home_study",
+      "prop": {
+        "type": "tv_firestick_setup"
+      },
+      "screenShake": false,
+      "parallax": true,
+      "cameraMotion": "slow_push",
+      "lightingMood": "warm_golden",
+      "topPillBadge": {
+        "icon": "⚡",
+        "text": "FIRE STICK HARDWARE HACK",
+        "color": "#f59e0b"
+      },
+      "jumpCutZoom": "normal"
+    },
+    {
+      "type": "animated-scene",
+      "sceneIndex": 6,
+      "start": 95.5,
+      "duration": 17,
+      "subtitle": "স্ল্যাক চ্যানেলে ঢুকে সোর্স কোড নিয়ে রকস্টারকে হুমকি!",
+      "narration": "রকস্টারের ইন্টারনাল স্ল্যাক চ্যানেলে কর্মচারীর ছদ্মবেশে ঢুকে সে ডাউনলোড করে নেয় জিটিএ সিক্স-এর সম্পূর্ণ ডেটা। এরপর পাবলিক ফোরামে ভিডিও পোস্ট করে সরাসরি হুমকি দেয়— আমার সাথে চব্বিশ ঘণ্টার মধ্যে যোগাযোগ করো, নয়তো পুরো সোর্স কোড রিলিজ করে দেব!",
+      "words": [
+        {
+          "word": "রকস্টারের",
+          "start": 0,
+          "end": 0.68
+        },
+        {
+          "word": "ইন্টারনাল",
+          "start": 0.68,
+          "end": 1.35
+        },
+        {
+          "word": "স্ল্যাক",
+          "start": 1.35,
+          "end": 1.89
+        },
+        {
+          "word": "চ্যানেলে",
+          "start": 1.89,
+          "end": 2.5
+        },
+        {
+          "word": "কর্মচারীর",
+          "start": 2.5,
+          "end": 3.18
+        },
+        {
+          "word": "ছদ্মবেশে",
+          "start": 3.18,
+          "end": 3.79
+        },
+        {
+          "word": "ঢুকে",
+          "start": 3.79,
+          "end": 4.12
+        },
+        {
+          "word": "সে",
+          "start": 4.12,
+          "end": 4.33
+        },
+        {
+          "word": "ডাউনলোড",
+          "start": 4.33,
+          "end": 4.87
+        },
+        {
+          "word": "করে",
+          "start": 4.87,
+          "end": 5.14
+        },
+        {
+          "word": "নেয়",
+          "start": 5.14,
+          "end": 5.41
+        },
+        {
+          "word": "জিটিএ",
+          "start": 5.41,
+          "end": 5.81
+        },
+        {
+          "word": "সিক্স-এর",
+          "start": 5.81,
+          "end": 6.52
+        },
+        {
+          "word": "সম্পূর্ণ",
+          "start": 6.52,
+          "end": 7.13
+        },
+        {
+          "word": "ডেটা।",
+          "start": 7.13,
+          "end": 7.74
+        },
+        {
+          "word": "এরপর",
+          "start": 7.74,
+          "end": 8.08
+        },
+        {
+          "word": "পাবলিক",
+          "start": 8.08,
+          "end": 8.55
+        },
+        {
+          "word": "ফোরামে",
+          "start": 8.55,
+          "end": 9.02
+        },
+        {
+          "word": "ভিডিও",
+          "start": 9.02,
+          "end": 9.43
+        },
+        {
+          "word": "পোস্ট",
+          "start": 9.43,
+          "end": 9.83
+        },
+        {
+          "word": "করে",
+          "start": 9.83,
+          "end": 10.11
+        },
+        {
+          "word": "সরাসরি",
+          "start": 10.11,
+          "end": 10.58
+        },
+        {
+          "word": "হুমকি",
+          "start": 10.58,
+          "end": 10.98
+        },
+        {
+          "word": "দেয়—",
+          "start": 10.98,
+          "end": 11.42
+        },
+        {
+          "word": "আমার",
+          "start": 11.42,
+          "end": 11.76
+        },
+        {
+          "word": "সাথে",
+          "start": 11.76,
+          "end": 12.1
+        },
+        {
+          "word": "চব্বিশ",
+          "start": 12.1,
+          "end": 12.57
+        },
+        {
+          "word": "ঘণ্টার",
+          "start": 12.57,
+          "end": 13.05
+        },
+        {
+          "word": "মধ্যে",
+          "start": 13.05,
+          "end": 13.45
+        },
+        {
+          "word": "যোগাযোগ",
+          "start": 13.45,
+          "end": 13.99
+        },
+        {
+          "word": "করো,",
+          "start": 13.99,
+          "end": 14.43
+        },
+        {
+          "word": "নয়তো",
+          "start": 14.43,
+          "end": 14.77
+        },
+        {
+          "word": "পুরো",
+          "start": 14.77,
+          "end": 15.11
+        },
+        {
+          "word": "সোর্স",
+          "start": 15.11,
+          "end": 15.51
+        },
+        {
+          "word": "কোড",
+          "start": 15.51,
+          "end": 15.78
+        },
+        {
+          "word": "রিলিজ",
+          "start": 15.78,
+          "end": 16.19
+        },
+        {
+          "word": "করে",
+          "start": 16.19,
+          "end": 16.46
+        },
+        {
+          "word": "দেব!",
+          "start": 16.46,
+          "end": 17
+        }
+      ],
+      "highlightWords": [
+        "স্ল্যাক চ্যানেল",
+        "চব্বিশ ঘণ্টা",
+        "সোর্স কোড"
+      ],
+      "character": "none",
+      "characterPose": "standing",
+      "characterPosition": "center",
+      "backgroundTheme": "dark_conflict",
+      "prop": {
+        "type": "chat_app_threat",
+        "slackChannel": "#rockstar-games-announcements 🔒",
+        "slackUser": "TeaPotUberHacker",
+        "slackMessage": "I have downloaded 90 clips and GTA 6 source code. Contact me on Telegram within 24 hours, or the full source code drops publicly!"
+      },
+      "screenShake": false,
+      "parallax": true,
+      "cameraMotion": "slow_push",
+      "lightingMood": "tense_red",
+      "topPillBadge": {
+        "icon": "💬",
+        "text": "24H EXTORTION ULTIMATUM",
+        "color": "#06b6d4"
+      },
+      "jumpCutZoom": "alt_107"
+    },
+    {
+      "type": "animated-scene",
+      "sceneIndex": 7,
+      "start": 112.5,
+      "duration": 9.9,
+      "subtitle": "আদালতের রায়: অনির্দিষ্টকালের সাইকিয়াট্রিক বন্দিদশা।",
+      "narration": "অবশ্য এই ঘটনার মাত্র কয়েক দিনের মধ্যেই পুলিশ তাকে আবারও গ্রেপ্তার করে। আর আদালতের বিচারে তাকে অনির্দিষ্টকালের জন্য সাইকিয়াট্রিক হাসপাতালে বন্দি রাখার নির্দেশ দেওয়া হয়।",
+      "words": [
+        {
+          "word": "অবশ্য",
+          "start": 0,
+          "end": 0.34
+        },
+        {
+          "word": "এই",
+          "start": 0.34,
+          "end": 0.51
+        },
+        {
+          "word": "ঘটনার",
+          "start": 0.51,
+          "end": 0.85
+        },
+        {
+          "word": "মাত্র",
+          "start": 0.85,
+          "end": 1.19
+        },
+        {
+          "word": "কয়েক",
+          "start": 1.19,
+          "end": 1.48
+        },
+        {
+          "word": "দিনের",
+          "start": 1.48,
+          "end": 1.82
+        },
+        {
+          "word": "মধ্যেই",
+          "start": 1.82,
+          "end": 2.22
+        },
+        {
+          "word": "পুলিশ",
+          "start": 2.22,
+          "end": 2.56
+        },
+        {
+          "word": "তাকে",
+          "start": 2.56,
+          "end": 2.84
+        },
+        {
+          "word": "আবারও",
+          "start": 2.84,
+          "end": 3.19
+        },
+        {
+          "word": "গ্রেপ্তার",
+          "start": 3.19,
+          "end": 3.76
+        },
+        {
+          "word": "করে।",
+          "start": 3.76,
+          "end": 4.21
+        },
+        {
+          "word": "আর",
+          "start": 4.21,
+          "end": 4.38
+        },
+        {
+          "word": "আদালতের",
+          "start": 4.38,
+          "end": 4.84
+        },
+        {
+          "word": "বিচারে",
+          "start": 4.84,
+          "end": 5.23
+        },
+        {
+          "word": "তাকে",
+          "start": 5.23,
+          "end": 5.52
+        },
+        {
+          "word": "অনির্দিষ্টকালের",
+          "start": 5.52,
+          "end": 6.43
+        },
+        {
+          "word": "জন্য",
+          "start": 6.43,
+          "end": 6.71
+        },
+        {
+          "word": "সাইকিয়াট্রিক",
+          "start": 6.71,
+          "end": 7.45
+        },
+        {
+          "word": "হাসপাতালে",
+          "start": 7.45,
+          "end": 8.02
+        },
+        {
+          "word": "বন্দি",
+          "start": 8.02,
+          "end": 8.36
+        },
+        {
+          "word": "রাখার",
+          "start": 8.36,
+          "end": 8.71
+        },
+        {
+          "word": "নির্দেশ",
+          "start": 8.71,
+          "end": 9.16
+        },
+        {
+          "word": "দেওয়া",
+          "start": 9.16,
+          "end": 9.5
+        },
+        {
+          "word": "হয়।",
+          "start": 9.5,
+          "end": 9.9
+        }
+      ],
+      "highlightWords": [
+        "আবারও গ্রেপ্তার",
+        "আদালতের বিচার",
+        "সাইকিয়াট্রিক হাসপাতাল"
+      ],
+      "character": "customer",
+      "characterPose": "sad",
+      "characterPosition": "right",
+      "secondaryCharacter": "kamal",
+      "secondaryPose": "pointing",
+      "secondaryPosition": "left",
+      "backgroundTheme": "police_station",
+      "prop": {
+        "type": "gavel_strike_court",
+        "verdictText": "অনির্দিষ্টকালের সাইকিয়াট্রিক হাসপাতাল বন্দিদশা"
+      },
+      "screenShake": false,
+      "parallax": true,
+      "lightingMood": "tense_red",
+      "topPillBadge": {
+        "icon": "⚖️",
+        "text": "COURT CONVICTION",
+        "color": "#ec4899"
+      },
+      "jumpCutZoom": "normal"
+    },
+    {
+      "type": "animated-scene",
+      "sceneIndex": 8,
+      "start": 122.4,
+      "duration": 10.12,
+      "subtitle": "টিভি রিমোট দিয়ে বিলিয়ন ডলার হ্যাক—গেমিং ইতিহাসের অমর অধ্যায়!",
+      "narration": "কিন্তু কোটি কোটি ডলারের সিকিউরিটি দেয়ালকে একটি সাধারণ টিভি রিমোট দিয়ে চূর্ণ করার এই ঘটনা— গেমিং ইতিহাসের সবচেয়ে দুঃসাহসিক হ্যাক হিসেবে আজীবন লেখা থাকবে!",
+      "words": [
+        {
+          "word": "কিন্তু",
+          "start": 0,
+          "end": 0.45
+        },
+        {
+          "word": "কোটি",
+          "start": 0.45,
+          "end": 0.77
+        },
+        {
+          "word": "কোটি",
+          "start": 0.77,
+          "end": 1.09
+        },
+        {
+          "word": "ডলারের",
+          "start": 1.09,
+          "end": 1.54
+        },
+        {
+          "word": "সিকিউরিটি",
+          "start": 1.54,
+          "end": 2.18
+        },
+        {
+          "word": "দেয়ালকে",
+          "start": 2.18,
+          "end": 2.7
+        },
+        {
+          "word": "একটি",
+          "start": 2.7,
+          "end": 3.02
+        },
+        {
+          "word": "সাধারণ",
+          "start": 3.02,
+          "end": 3.47
+        },
+        {
+          "word": "টিভি",
+          "start": 3.47,
+          "end": 3.79
+        },
+        {
+          "word": "রিমোট",
+          "start": 3.79,
+          "end": 4.18
+        },
+        {
+          "word": "দিয়ে",
+          "start": 4.18,
+          "end": 4.5
+        },
+        {
+          "word": "চূর্ণ",
+          "start": 4.5,
+          "end": 4.88
+        },
+        {
+          "word": "করার",
+          "start": 4.88,
+          "end": 5.2
+        },
+        {
+          "word": "এই",
+          "start": 5.2,
+          "end": 5.4
+        },
+        {
+          "word": "ঘটনা—",
+          "start": 5.4,
+          "end": 5.88
+        },
+        {
+          "word": "গেমিং",
+          "start": 5.88,
+          "end": 6.26
+        },
+        {
+          "word": "ইতিহাসের",
+          "start": 6.26,
+          "end": 6.84
+        },
+        {
+          "word": "সবচেয়ে",
+          "start": 6.84,
+          "end": 7.29
+        },
+        {
+          "word": "দুঃসাহসিক",
+          "start": 7.29,
+          "end": 7.94
+        },
+        {
+          "word": "হ্যাক",
+          "start": 7.94,
+          "end": 8.32
+        },
+        {
+          "word": "হিসেবে",
+          "start": 8.32,
+          "end": 8.77
+        },
+        {
+          "word": "আজীবন",
+          "start": 8.77,
+          "end": 9.16
+        },
+        {
+          "word": "লেখা",
+          "start": 9.16,
+          "end": 9.48
+        },
+        {
+          "word": "থাকবে!",
+          "start": 9.48,
+          "end": 10.12
+        }
+      ],
+      "highlightWords": [
+        "টিভি রিমোট",
+        "দুঃসাহসিক হ্যাক",
+        "গেমিং ইতিহাস"
+      ],
+      "character": "customer",
+      "characterPose": "presenting",
+      "characterPosition": "center",
+      "backgroundTheme": "golden_sunrise",
+      "prop": {
+        "type": "trophy_pedestal",
+        "trophyBadge": "★ গেমিং ইতিহাসের কিংবদন্তি হ্যাক ★",
+        "trophyTitle": "একটি টিভি রিমোট ও ২ বিলিয়ন ডলারের হ্যাক!",
+        "trophySubtext": "এমন জিনিয়াসের কি এই পরিণতি প্রাপ্য ছিল? কমেন্টে জানান! 👇"
+      },
+      "screenShake": false,
+      "parallax": true,
+      "cameraMotion": "slow_push",
+      "lightingMood": "warm_golden",
+      "topPillBadge": {
+        "icon": "🏆",
+        "text": "LEGENDARY HACK",
+        "color": "#eab308"
+      },
+      "jumpCutZoom": "punch_115"
+    },
+    {
+      "type": "audio",
+      "src": "media/voice.wav",
+      "start": 0,
+      "duration": 132.52,
+      "volume": 1
     }
   ],
   "soundEffects": [
     {
+      "src": "media/sfx/whoosh.wav",
+      "frame": 624,
+      "durationInFrames": 11,
+      "volume": 0.18
+    },
+    {
       "src": "media/sfx/ding.wav",
-      "frame": 8,
+      "frame": 632,
       "durationInFrames": 21,
       "volume": 0.22
     },
     {
       "src": "media/sfx/whoosh.wav",
-      "frame": 150,
-      "durationInFrames": 11,
-      "volume": 0.18
-    },
-    {
-      "src": "media/sfx/pop.wav",
-      "frame": 375,
-      "durationInFrames": 6,
-      "volume": 0.25
-    },
-    {
-      "src": "media/sfx/ding.wav",
-      "frame": 158,
-      "durationInFrames": 21,
-      "volume": 0.22
-    },
-    {
-      "src": "media/sfx/whoosh.wav",
-      "frame": 300,
-      "durationInFrames": 11,
-      "volume": 0.18
-    },
-    {
-      "src": "media/sfx/pop.wav",
-      "frame": 366,
-      "durationInFrames": 6,
-      "volume": 0.25
-    },
-    {
-      "src": "media/sfx/pop.wav",
-      "frame": 504,
-      "durationInFrames": 6,
-      "volume": 0.25
-    },
-    {
-      "src": "media/sfx/pop.wav",
-      "frame": 660,
-      "durationInFrames": 6,
-      "volume": 0.25
-    },
-    {
-      "src": "media/sfx/whoosh.wav",
-      "frame": 450,
+      "frame": 1080,
       "durationInFrames": 11,
       "volume": 0.18
     },
     {
       "src": "media/sfx/whoosh.wav",
-      "frame": 600,
+      "frame": 1680,
       "durationInFrames": 11,
       "volume": 0.18
     },
     {
       "src": "media/sfx/whoosh.wav",
-      "frame": 750,
+      "frame": 2235,
+      "durationInFrames": 11,
+      "volume": 0.18
+    },
+    {
+      "src": "media/sfx/whoosh.wav",
+      "frame": 2865,
+      "durationInFrames": 11,
+      "volume": 0.18
+    },
+    {
+      "src": "media/sfx/whoosh.wav",
+      "frame": 3375,
+      "durationInFrames": 11,
+      "volume": 0.18
+    },
+    {
+      "src": "media/sfx/whoosh.wav",
+      "frame": 3672,
       "durationInFrames": 11,
       "volume": 0.18
     }
@@ -1353,27 +1730,35 @@
   "voiceIntervals": [
     {
       "startFrame": 0,
-      "endFrame": 150
+      "endFrame": 624
     },
     {
-      "startFrame": 150,
-      "endFrame": 300
+      "startFrame": 624,
+      "endFrame": 1080
     },
     {
-      "startFrame": 300,
-      "endFrame": 450
+      "startFrame": 1080,
+      "endFrame": 1680
     },
     {
-      "startFrame": 450,
-      "endFrame": 600
+      "startFrame": 1680,
+      "endFrame": 2235
     },
     {
-      "startFrame": 600,
-      "endFrame": 750
+      "startFrame": 2235,
+      "endFrame": 2865
     },
     {
-      "startFrame": 750,
-      "endFrame": 900
+      "startFrame": 2865,
+      "endFrame": 3375
+    },
+    {
+      "startFrame": 3375,
+      "endFrame": 3672
+    },
+    {
+      "startFrame": 3672,
+      "endFrame": 3976
     }
   ],
   "cinematicOverlay": true

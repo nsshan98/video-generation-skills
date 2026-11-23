@@ -1,6 +1,7 @@
 import React from "react";
 import { Img, staticFile } from "remotion";
 import { ScenePropConfig } from "./sceneTypes";
+import { ActionPropsRenderer } from "./ActionPropsRenderer";
 
 export interface ScenePropRendererProps {
   prop?: ScenePropConfig;
@@ -1828,33 +1829,80 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
 
     case "office_desk_computer": {
       return (
-        <div
-          style={{
-            position: "absolute",
-            bottom: 0,
-            left: isLandscape ? "50%" : 0,
-            right: isLandscape ? undefined : 0,
-            transform: isLandscape ? "translateX(-50%)" : undefined,
-            width: isLandscape ? 1200 : "100%",
-            height: isLandscape ? 520 : 750,
-            zIndex: 22,
-            pointerEvents: "none",
-          }}
-        >
-          <svg viewBox="0 0 1080 750" style={{ width: "100%", height: "100%" }}>
-            <defs>
-              <linearGradient id="cubicleWood" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#475569" />
-                <stop offset="15%" stopColor="#334155" />
-                <stop offset="100%" stopColor="#1e293b" />
-              </linearGradient>
-              <linearGradient id="screenBeam" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#0284c7" stopOpacity="0" />
-              </linearGradient>
-            </defs>
+        <>
+          {/* Rockstar Games Official Headquarters Top Wall Sign */}
+          <div
+            style={{
+              position: "absolute",
+              top: isLandscape ? 20 : 36,
+              left: "50%",
+              transform: "translateX(-50%)",
+              zIndex: 25,
+              pointerEvents: "none",
+              display: "flex",
+              alignItems: "center",
+              gap: 16,
+              backgroundColor: "rgba(15, 23, 42, 0.95)",
+              border: "3px solid #f9a01b",
+              borderRadius: 24,
+              padding: "10px 30px",
+              boxShadow: "0 12px 40px rgba(0, 0, 0, 0.85), 0 0 35px rgba(249, 160, 27, 0.45)",
+            }}
+          >
+            <div style={{ fontSize: 36, display: "flex", alignItems: "center" }}>🏢</div>
+            <div style={{ textAlign: "left" }}>
+              <div
+                style={{
+                  color: "#ffffff",
+                  fontSize: 22,
+                  fontWeight: 900,
+                  fontFamily: "system-ui, sans-serif",
+                  letterSpacing: "0.15em",
+                }}
+              >
+                ROCKSTAR GAMES
+              </div>
+              <div
+                style={{
+                  color: "#f9a01b",
+                  fontSize: 12,
+                  fontWeight: 900,
+                  fontFamily: "system-ui, sans-serif",
+                  letterSpacing: "0.28em",
+                }}
+              >
+                GLOBAL HEADQUARTERS • NEW YORK
+              </div>
+            </div>
+          </div>
 
-            {/* Floating Live Work HUD Card on Top-Right (Data-driven) */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: isLandscape ? "50%" : 0,
+              right: isLandscape ? undefined : 0,
+              transform: isLandscape ? "translateX(-50%)" : undefined,
+              width: isLandscape ? 1200 : "100%",
+              height: isLandscape ? 520 : 750,
+              zIndex: 22,
+              pointerEvents: "none",
+            }}
+          >
+            <svg viewBox="0 0 1080 750" style={{ width: "100%", height: "100%" }}>
+              <defs>
+                <linearGradient id="cubicleWood" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#475569" />
+                  <stop offset="15%" stopColor="#334155" />
+                  <stop offset="100%" stopColor="#1e293b" />
+                </linearGradient>
+                <linearGradient id="screenBeam" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#0284c7" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+
+              {/* Floating Live Work HUD Card on Top-Right (Data-driven) */}
             {prop.hudCard && (
               <g transform="translate(650, -25)">
                 <rect x="0" y="0" width="390" height="190" rx="14" fill="rgba(15, 23, 42, 0.94)" stroke="#0284c7" strokeWidth="2.5" filter="drop-shadow(0 12px 28px rgba(0,0,0,0.6))" />
@@ -1884,9 +1932,9 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
               <polygon points="30,0 210,0 290,-160 -50,-160" fill="url(#screenBeam)" />
               {/* Laptop Screen Lid (Back facing camera) */}
               <polygon points="30,0 210,0 228,166 12,166" fill="#0f172a" stroke="#64748b" strokeWidth="3.5" />
-              {/* Glowing minimalist tech logo on lid */}
-              <circle cx="120" cy="80" r="14" fill="#38bdf8" opacity="0.85" />
-              <circle cx="120" cy="80" r="7" fill="#ffffff" />
+              {/* Tech Emblem on Laptop Lid */}
+              <circle cx="120" cy="80" r="18" fill="#f9a01b" />
+              <text x="120" y="86" textAnchor="middle" fill="#0f172a" fontSize="18" fontWeight="bold">★</text>
               {/* Laptop Keyboard Base (Right under Rakib's hands) */}
               <polygon points="0,166 240,166 260,226 -20,226" fill="#334155" stroke="#475569" strokeWidth="2.5" />
               <polygon points="18,172 222,172 238,218 2,218" fill="#1e293b" />
@@ -1910,7 +1958,7 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
               <rect x="8" y="38" width="145" height="26" rx="4" fill="#0284c7" stroke="#0369a1" strokeWidth="2" />
               <rect x="4" y="16" width="148" height="24" rx="4" fill="#ef4444" stroke="#b91c1c" strokeWidth="2" />
               <rect x="30" y="0" width="85" height="28" rx="3" fill="#fde047" stroke="#eab308" strokeWidth="1.5" />
-              <text x="72" y="18" fill="#854d0e" fontSize="13" fontWeight="900" textAnchor="middle">কাজের চাপ</text>
+              <text x="72" y="18" fill="#854d0e" fontSize="12" fontWeight="900" textAnchor="middle">{prop.fileLabel || "FILES"}</text>
             </g>
 
             {/* Coffee Mug on right */}
@@ -1922,8 +1970,9 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
             </g>
           </svg>
         </div>
-      );
-    }
+      </>
+    );
+  }
 
     case "executive_desk": {
       const isLeft = prop.deskPosition === "left";
@@ -3577,6 +3626,27 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
         </div>
       );
     }
+
+    // Dynamic Script-Driven Action Props (Thriller, Tech, Crime, Courtroom & Universal Fallbacks)
+    case "tv_firestick_setup":
+    case "hacker_terminal_live":
+    case "chat_app_threat":
+    case "police_raid_hotel":
+    case "gavel_strike_court":
+    case "leaked_media_grid":
+    case "trophy_pedestal":
+    case "dynamic_action":
+    case "card_progress_fit":
+    case "file_transfer_flight":
+    case "daraz_browser_network":
+    case "restaurant_api_analogy":
+    case "smartphone_api_json":
+    case "fastapi_pillars_swagger":
+    case "punchline_freeze":
+    case "progressive_flow_diagram":
+    case "animated_data_chart":
+    case "chat_story_messenger":
+      return <ActionPropsRenderer prop={prop} frame={frame} isLandscape={isLandscape} />;
 
     default:
       return null;

@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """
-Autonomous AI Director & Script Analyzer for Video Generation Skill
+Universal Script-to-Storyboard AI Director (v5.0 - Micro-Beat Engine)
 =====================================================================
-Analyzes raw script text / narration / STT transcript and automatically infers:
-1. Physical Activities & Appropriate Props (Computer, Phone, Stool, Cash, Files, Tea Stall, etc.)
-2. Characters & Seated/Standing Postures
-3. 6 Core Emotions & Facial Expressions (Anger, Joy, Tension, Fear/Shock, Sadness, Neutral)
-4. Cinematic Staging (Automated Shot-Reverse-Shot for dialogues)
-5. Pacing Rules (Strict 4-10 second scene granularity)
-Outputs a production-ready story-input.json.
+Transforms raw scripts into fast-paced, hyper-interactive visual storyboards
+following the "ML Bhaiya / Vox / Fireship" cadence:
+1. Sentence-level Micro-Beats (Strict 2.5s - 5.0s per beat, ZERO static dead air)
+2. Literal Word-Synchronized Visual Metaphors (Browser search, mobile API, file flight, Swagger, etc.)
+3. Procedural Characters with Badges (রাফি, সাকিব, আপনি) + Corner Mascot Robot
+4. Event-Driven Reveal (Dialog bubbles, thought callouts, pill badges, and progress fills)
+5. Supports both 16:9 Landscape (1280x720) and 9:16 Vertical (1080x1920)
+
+Usage:
+  python3 scripts/analyze-script-director.py --script=scripts/my-script.txt --out=scripts/my-input.json --orientation=landscape
 """
 
 import json
@@ -16,109 +19,470 @@ import re
 import sys
 import argparse
 
-def analyze_sentence_intent(text):
-    t = text.lower()
+# =============================================================================
+# ACTION METAPHOR PATTERNS
+# =============================================================================
+METAPHOR_PATTERNS = [
+    # 1. Card Progress Fit (Model testing, CV/Resume match, score)
+    (
+        ["জব ফিট", "মডেল বানাল", "মডেল বানিয়েছে", "প্রজেক্ট বানাল", "ফিট", "মডেল তৈরি", "job fit", "model fit", "progress"],
+        {
+            "prop": {"type": "card_progress_fit", "fitTitle": "Job-এ কতটা Fit?", "progressPercent": 82},
+            "character": "rafi",
+            "characterBadge": "রাফি",
+            "characterPose": "using_computer",
+            "characterPosition": "left",
+            "bg": "tech_dot_grid",
+        }
+    ),
+    # 2. File Transfer Flight (Sending file across from Rafi to Sakib)
+    (
+        ["মডেল পাঠায়", "ফাইল পাঠাল", "ফাইল পাঠিয়ে", "পাঠাল", "পাঠিয়ে দিল", "পাঠিয়ে দিলো", "ফাইল ট্রান্সফার", "model.ipynb", "ফাইলটা পাঠাল"],
+        {
+            "prop": {"type": "file_transfer_flight", "fileName": "model.ipynb"},
+            "character": "rafi",
+            "characterBadge": "রাফি",
+            "characterPose": "pointing",
+            "characterPosition": "left",
+            "secondaryCharacter": "customer",
+            "secondaryBadge": "সাকিব",
+            "secondaryPose": "shocked",
+            "secondaryPosition": "right",
+            "bg": "tech_dot_grid",
+        }
+    ),
+    # 3. Daraz E-Commerce & Chrome Network Tab
+    (
+        ["দারাজ", "daraz", "সার্চ", "নেটওয়ার্ক", "নেটওয়ার্ক", "network tab", "browser", "ওয়েবসাইট", "fetch", "xhr", "হেডফোন"],
+        {
+            "prop": {"type": "daraz_browser_network", "browserUrl": "daraz.com.bd", "searchQuery": "Headphone"},
+            "character": "none",
+            "bg": "tech_dot_grid",
+        }
+    ),
+    # 4. Restaurant Waiter & Kitchen API Analogy
+    (
+        ["রেস্টুরেন্ট", "রেস্তোরাঁ", "ওয়েটার", "ওয়েটার", "কিচেন", "রান্নাঘর", "অর্ডার", "খাবার", "টেবিল", "restaurant", "kitchen", "waiter"],
+        {
+            "prop": {"type": "restaurant_api_analogy", "restaurantCustomer": "আপনি (User)", "kitchenLabel": "KITCHEN (Backend)"},
+            "character": "woman",
+            "characterBadge": "আপনি",
+            "characterPose": "sitting_desk",
+            "characterPosition": "left",
+            "bg": "tech_dot_grid",
+        }
+    ),
+    # 5. Smartphone App Request to API Server with JSON Response
+    (
+        ["স্মার্টফোন", "মোবাইল অ্যাপ", "json", "এপিআই ডাক", "রিকোয়েস্ট", "রেসপন্স", "api", "job portal", "score", "endpoint"],
+        {
+            "prop": {"type": "smartphone_api_json", "apiEndpoint": "https://api.rafi.dev/score"},
+            "character": "none",
+            "bg": "tech_dot_grid",
+        }
+    ),
+    # 6. FastAPI 4 Pillars & Swagger Docs
+    (
+        ["fastapi", "ফাস্টএপিআই", "সোয়েগার", "swagger", "ডকুমেন্টেশন", "validation", "async", "দ্রুততম", "docs"],
+        {
+            "prop": {"type": "fastapi_pillars_swagger"},
+            "character": "none",
+            "bg": "tech_dot_grid",
+        }
+    ),
+    # 7. Punchline Freeze / Question Dilemma
+    (
+        ["উত্তর জানে না", "কীভাবে বসাব", "কিন্তু কীভাবে", "সমস্যাটা আসলে কোথায়", "চ্যালেঞ্জ", "প্রশ্ন হলো", "বিভ্রান্ত", "উত্তর খোঁজা"],
+        {
+            "prop": {"type": "punchline_freeze"},
+            "character": "rafi",
+            "characterBadge": "রাফি",
+            "characterPose": "thinking",
+            "characterPosition": "left",
+            "secondaryCharacter": "customer",
+            "secondaryBadge": "সাকিব",
+            "secondaryPose": "thinking",
+            "secondaryPosition": "right",
+            "bg": "tech_dot_grid",
+        }
+    ),
+    # 8. Fire TV Stick / Hardware Hack
+    (
+        ["ফায়ার টিভি", "ফায়ার টিভি", "fire stick", "fire tv", "টিভির পেছনে", "টিভি রিমোট", "রিমোট দিয়ে", "plug", "hdmi"],
+        {
+            "prop": {"type": "tv_firestick_setup"},
+            "character": "none",
+            "bg": "home_study",
+            "lightingMood": "warm_golden",
+            "cameraMotion": "slow_push",
+        }
+    ),
+    # 9. Slack / Chat Threat & Ransom
+    (
+        ["স্ল্যাক", "slack", "হুমকি", "চব্বিশ ঘণ্টা", "২৪ ঘণ্টা", "চব্বিশ ঘন্টার", "ransom", "threat", "ultimatum"],
+        {
+            "prop": {"type": "chat_app_threat"},
+            "character": "none",
+            "bg": "dark_conflict",
+            "lightingMood": "tense_red",
+            "cameraMotion": "slow_push",
+        }
+    ),
+    # 10. Live Hacker Terminal / Cyber Intrusion
+    (
+        ["টার্মিনাল", "কোডিং", "হ্যাক", "সিস্টেম ব্রেক", "hack", "terminal", "source code"],
+        {
+            "prop": {"type": "hacker_terminal_live"},
+            "character": "none",
+            "bg": "dark_conflict",
+            "lightingMood": "tense_red",
+            "cameraMotion": "slow_push",
+        }
+    ),
+    # 11. Leaked Media Grid
+    (
+        ["লিক", "ভিডিও লিক", "প্রকাশ্যে ঘুরছে", "ভাইরাল", "leak", "leaked", "৯০টি", "আনরিলিজড"],
+        {
+            "prop": {"type": "leaked_media_grid"},
+            "character": "none",
+            "bg": "dark_conflict",
+            "lightingMood": "tense_red",
+            "screenShake": True,
+        }
+    ),
+    # 12. Police Raid / Confiscated Hardware
+    (
+        ["পুলিশ", "সিজ", "গ্রেপ্তার", "ট্রাভলজ", "ট্রাভেলজ", "হোটেলে", "গৃহবন্দী", "police", "arrest", "seize"],
+        {
+            "prop": {"type": "police_raid_hotel"},
+            "character": "customer",
+            "characterPose": "arms_crossed",
+            "characterPosition": "right",
+            "bg": "living_room",
+            "lightingMood": "melancholy_night",
+        }
+    ),
+    # 13. Courtroom Gavel / Legal Verdict
+    (
+        ["আদালত", "বিচার", "রায়", "শাস্তি", "হাসপাতাল", "সাইকিয়াট্রিক", "court", "judge", "verdict"],
+        {
+            "prop": {"type": "gavel_strike_court"},
+            "character": "customer",
+            "characterPose": "sad",
+            "characterPosition": "right",
+            "bg": "police_station",
+            "lightingMood": "tense_red",
+        }
+    ),
+    # 14. Trophy / Legend Outro
+    (
+        ["কিংবদন্তি", "ইতিহাস", "অমর", "আজীবন", "দুঃসাহসিক", "শাস্তি প্রাপ্য", "কমেন্টে জানান", "trophy", "legend"],
+        {
+            "prop": {"type": "trophy_pedestal"},
+            "character": "customer",
+            "characterPose": "presenting",
+            "characterPosition": "center",
+            "bg": "golden_sunrise",
+            "lightingMood": "warm_golden",
+        }
+    ),
+    # 15. Progressive Flow Diagram (iArt Architecture / System Flow)
+    (
+        ["আর্কিটেকচার", "ফ্লো", "পাইপলাইন", "গেটওয়ে", "ডায়গ্রাম", "ফ্লোচার্ট", "সিস্টেম ডিজাইন", "architecture", "flow", "pipeline", "diagram", "gateway", "flowchart"],
+        {
+            "prop": {
+                "type": "progressive_flow_diagram",
+                "flowNodes": [
+                    {"id": "client", "label": "Client App", "icon": "📱", "sublabel": "Next.js / Flutter", "highlight": False},
+                    {"id": "gateway", "label": "API Gateway", "icon": "⚡", "sublabel": "FastAPI Router", "highlight": True},
+                    {"id": "ai_model", "label": "AI Model", "icon": "🧠", "sublabel": "LLM / PyTorch", "highlight": False},
+                    {"id": "db", "label": "Vector DB", "icon": "💾", "sublabel": "Qdrant / PGVector", "highlight": False},
+                ]
+            },
+            "character": "none",
+            "bg": "tech_dot_grid",
+            "cameraMotion": "slow_push",
+        }
+    ),
+    # 16. Animated Data Chart (iArt Bar Benchmark / Metric / Speed)
+    (
+        ["বেঞ্চমার্ক", "পারফরম্যান্স", "গতি", "তুলনা", "চার্ট", "স্ট্যাটস", "গ্রোথ", "মেট্রিক", "benchmark", "speed", "chart", "metrics", "comparison", "growth"],
+        {
+            "prop": {
+                "type": "animated_data_chart",
+                "chartBars": [
+                    {"label": "Django", "value": 1200, "color": "#092e20", "highlight": False},
+                    {"label": "Flask", "value": 1850, "color": "#475569", "highlight": False},
+                    {"label": "Node.js", "value": 3100, "color": "#22c55e", "highlight": False},
+                    {"label": "FastAPI", "value": 4650, "color": "#06b6d4", "highlight": True},
+                ],
+                "chartMaxVal": 5000,
+            },
+            "character": "none",
+            "bg": "tech_dot_grid",
+            "cameraMotion": "slow_push",
+        }
+    ),
+    # 17. Chat Story Messenger (iArt Sequential Messaging / Chat UI)
+    (
+        ["মেসেজ", "চ্যাট", "মেসেঞ্জার", "ইনবক্স", "হোয়াটসঅ্যাপ", "টেলিগ্রাম", "মেসেজ দিল", "মেসেজ আসল", "chat", "messenger", "whatsapp", "inbox", "dm"],
+        {
+            "prop": {
+                "type": "chat_story_messenger",
+                "messengerTitle": "Encrypted Messenger",
+                "messengerSubtitle": "Peer-to-Peer Signal",
+                "messengerMessages": [
+                    {"id": "1", "sender": "them", "text": "Rockstar Games servers breached! 🔓", "time": "03:42 AM"},
+                    {"id": "2", "sender": "me", "text": "Are you serious? Show the GTA 6 source code!", "time": "03:43 AM"},
+                    {"id": "3", "sender": "them", "text": "Sending 90 clips right now on Telegram.", "time": "03:44 AM"},
+                ],
+                "isTyping": True,
+            },
+            "character": "none",
+            "bg": "dark_conflict",
+            "cameraMotion": "slow_push",
+        }
+    ),
+]
+
+def split_into_micro_beats(raw_text):
+    """
+    Splits continuous script text into short 2.5s - 5.0s micro-beats.
+    Delimiters: । , ! , ? , \n , and major pauses.
+    Also removes verbal stutters and dead-air filler sounds (captions standard).
+    """
+    clean_text = re.sub(r'<[^>]+>', '', raw_text).strip()
+    # Captions standard: strip stutters and verbal filler noises
+    clean_text = re.sub(r'\b(উম্ম+|আাহ+|আহ+|মানে\s+মানে|হুম+)\b', '', clean_text)
+    clean_text = re.sub(r'\s+', ' ', clean_text).strip()
     
-    # 1. Action & Prop Detection
-    prop = None
-    pose = "standing"
-    bg = "corporate_office"
+    # Split by Bengali/English sentence enders
+    raw_sentences = re.split(r'([।!?\n]+)', clean_text)
     
-    # Computer / Desk
-    if any(k in t for k in ["কম্পিউটার", "ল্যাপটপ", "ডেস্ক", "কোডিং", "কাজ করত", "টাইপ", "computer", "laptop", "desk", "screen"]):
-        if any(k in t for k in ["ম্যানেজার", "বস", "manager", "boss", "executive"]):
-            prop = {"type": "executive_desk"}
-            bg = "manager_cabin"
+    reconstructed = []
+    current_sentence = ""
+    for part in raw_sentences:
+        if re.match(r'^[।!?\n]+$', part):
+            current_sentence += part.strip()
+            if current_sentence.strip():
+                reconstructed.append(current_sentence.strip())
+            current_sentence = ""
         else:
-            prop = {"type": "office_desk_computer"}
-            bg = "employee_cubicle"
-        pose = "using_computer"
+            current_sentence += part
+            
+    if current_sentence.strip():
+        reconstructed.append(current_sentence.strip())
         
-    # Tea Stall / Rural / Casual Stool
-    elif any(k in t for k in ["চা", "টং", "টুল", "বেঞ্চ", "আড্ডা", "দোকানে", "tea", "stall", "bench", "stool"]):
-        bg = "tea_stall"
-        prop = {"type": "tea_stall_bench"}
-        pose = "drinking_tea" if "চা" in t else "sitting_stool"
+    beats = []
+    for s in reconstructed:
+        words = s.split()
+        # Captions rule: if sentence is longer than 12 words or >45 chars, split into 2 punchy micro-beats
+        if len(words) > 12 or len(s) > 45:
+            mid = len(words) // 2
+            beats.append(" ".join(words[:mid]))
+            beats.append(" ".join(words[mid:]))
+        elif len(words) >= 3:
+            beats.append(s)
+            
+    return beats if beats else [clean_text]
+
+def detect_dialogue_or_thought(sentence):
+    """Detects if sentence contains direct speech or internal thought"""
+    t = sentence.lower()
+    
+    # Thought patterns
+    if any(k in t for k in ["ভাবল", "ভাবছে", "কীভাবে করব", "কীভাবে বসাব", "কীভাবে সম্ভব", "মনে হলো", "মাথায় এল"]):
+        match = re.search(r'["“\']([^"”\']+)["”\']', sentence)
+        text = match.group(1) if match else sentence
+        return {"type": "thought", "text": text + " 🤔"}
         
-    # Phone / Smartphone
-    elif any(k in t for k in ["ফোন", "মোবাইল", "কল", "মেসেজ", "phone", "call", "mobile", "message"]):
-        prop = {"type": "smartphone"}
-        pose = "holding_phone"
+    # Spoken dialogue patterns
+    if any(k in t for k in ["বলল", "বললো", "বলে", "হুমকি দেয়", "জানাল", "চিৎকার করে", "পাঠা তো"]):
+        match = re.search(r'["“\']([^"”\']+)["”\']', sentence)
+        text = match.group(1) if match else sentence
+        return {"type": "speech", "text": text}
         
-    # Cash / Money / Salary
-    elif any(k in t for k in ["টাকা", "বেতন", "ক্যাশ", "বান্ডিল", "ঘুষ", "money", "salary", "cash"]):
-        prop = {"type": "cash_counter"}
-        pose = "counting_money"
-        
-    # Resignation / Letters / Disaster
-    elif any(k in t for k in ["পদত্যাগ", "চাকরি ছাড়ল", "চলে গেল", "বিপর্যয়", "resignation", "leave", "quit"]):
-        prop = {"type": "resignation_letters"}
-        pose = "sad"
-        
-    # Court / Legal
-    elif any(k in t for k in ["আদালত", "বিচারক", "আইন", "রায়", "court", "judge", "law"]):
-        prop = {"type": "courtroom_desk"}
-        bg = "police_station"
-        pose = "pointing"
-        
-    # CEO / Boardroom
-    elif any(k in t for k in ["মালিক", "সিইও", "বোর্ডরুম", "তলব", "owner", "ceo", "boardroom"]):
-        prop = {"type": "ceo_office_desk"}
-        bg = "ceo_boardroom"
-        pose = "pointing"
+    return None
 
-    # Documents / Ledger / Khata
-    elif any(k in t for k in ["খাতা", "ফাইল", "হিসাব", "নথি", "কাগজ", "file", "document", "ledger"]):
-        pose = "reading_document"
+def analyze_beat_to_scene(sentence, index, orientation="landscape"):
+    """
+    Translates a single micro-beat sentence into a full animated scene config.
+    """
+    t = sentence.lower()
+    words = sentence.split()
+    
+    # Target speech rate: ~2.4 words per second
+    calc_duration = max(2.6, min(5.0, round(len(words) / 2.3, 1)))
+    
+    # Check for metaphor pattern match
+    matched = None
+    for keywords, conf in METAPHOR_PATTERNS:
+        if any(k in t for k in keywords):
+            matched = conf
+            break
+            
+    if not matched:
+        # Contextual procedural fallback
+        has_dialogue = bool(detect_dialogue_or_thought(sentence))
+        matched = {
+            "prop": {"type": "dynamic_action", "actionTitle": f"স্টেপ #{index}", "actionDesc": sentence},
+            "character": "rafi" if index % 2 == 1 else "customer",
+            "characterBadge": "রাফি" if index % 2 == 1 else "সাকিব",
+            "characterPose": "speaking" if has_dialogue else "thinking",
+            "characterPosition": "left" if index % 2 == 1 else "right",
+            "bg": "tech_dot_grid",
+        }
 
-    # 2. Emotional Tone & Micro-Expressions
-    metaphor = "none"
-    screenShake = False
+    # Clean subtitle
+    subtitle = " ".join(words[:11]) + ("..." if len(words) > 11 else "")
+    
+    # Extract highlight words
+    highlight = []
+    for w in words:
+        if len(w) >= 5 and re.match(r'^[^\d\W]+$', w):
+            highlight.append(w)
+            if len(highlight) >= 2:
+                break
+    if not highlight and words:
+        highlight = [words[0]]
 
-    # Anger / Arrogance
-    if any(k in t for k in ["রেগে", "ধমক", "চিৎকার", "অহংকার", "বিরক্ত", "রাগ", "shout", "angry", "furious"]):
-        pose = "shouting" if pose == "standing" else pose
-        metaphor = "inner_rage"
-        screenShake = True
+    # Detect speech bubble
+    bubble = detect_dialogue_or_thought(sentence)
 
-    # Joy / Triumph
-    elif any(k in t for k in ["খুশি", "হাসল", "হাসিমুখে", "আনন্দ", "উচ্ছ্বসিত", "পদোন্নতি", "celebrate", "happy", "smile"]):
-        pose = "celebrating" if pose == "standing" else pose
-
-    # Fear / Shock / Sudden Realization
-    elif any(k in t for k in ["চমকে", "স্তব্ধ", "থেমে গেল", "ভয়", "কাঁপল", "ধরা পড়ল", "shock", "scared", "fear"]):
-        pose = "shocked" if pose == "standing" else pose
-        screenShake = True
-
-    # Tension / Worry / Dilemma
-    elif any(k in t for k in ["টেনশন", "কী করবে", "দ্বিধা", "শঙ্কা", "চিন্তা", "worried", "tense", "thinking"]):
-        pose = "nervous" if pose == "standing" else "thinking"
-
-    # Sadness / Remorse
-    elif any(k in t for k in ["মন খারাপ", "কষ্ট", "চুপ করে", "এমন ছিলি না", "অশ্রু", "sad", "hurt", "crying"]):
-        pose = "sad" if pose == "standing" else pose
-        bg = "blue_melancholy" if bg == "corporate_office" else bg
-
-    # Protest / Standing up
-    elif any(k in t for k in ["প্রতিবাদ", "সবার আগে", "দাঁড়াল", "protest"]):
-        pose = "pointing"
-
-    return {
-        "prop": prop,
-        "pose": pose,
-        "bg": bg,
-        "metaphor": metaphor,
-        "screenShake": screenShake
+    scene = {
+        "sceneIndex": index,
+        "title": f"Beat {index}: {subtitle[:28]}",
+        "type": "animated-scene",
+        "duration": calc_duration,
+        "narration": sentence,
+        "subtitle": subtitle,
+        "highlightWords": highlight,
+        "character": matched.get("character", "rafi"),
+        "characterPose": matched.get("characterPose", "standing"),
+        "characterPosition": matched.get("characterPosition", "center"),
+        "backgroundTheme": matched.get("bg", "tech_dot_grid"),
+        "mascot": True,
     }
 
-def main():
-    parser = argparse.ArgumentParser(description="Autonomous Storyboard Director")
-    parser.add_argument("--script", help="Path to script text file")
-    parser.add_argument("--stt", help="Path to speech-to-text transcript JSON", default="/tmp/transcript_stt.json")
-    parser.add_argument("--out", help="Output story-input.json path", default="scripts/story-input.json")
-    args = parser.parse_args()
+    # Badges
+    if "characterBadge" in matched:
+        scene["characterBadge"] = matched["characterBadge"]
+    if "secondaryCharacter" in matched:
+        scene["secondaryCharacter"] = matched["secondaryCharacter"]
+        scene["secondaryBadge"] = matched.get("secondaryBadge", "সাকিব")
+        scene["secondaryPose"] = matched.get("secondaryPose", "standing")
+        scene["secondaryPosition"] = matched.get("secondaryPosition", "right")
 
-    print("AI Director Analyzing Script...")
+    # Prop
+    if "prop" in matched:
+        scene["prop"] = matched["prop"]
+
+    # Lighting / Camera
+    if "lightingMood" in matched:
+        scene["lightingMood"] = matched["lightingMood"]
+    if "cameraMotion" in matched:
+        scene["cameraMotion"] = matched["cameraMotion"]
+    if matched.get("screenShake"):
+        scene["screenShake"] = True
+
+    # Speech Bubble
+    if bubble:
+        speaker_pos = "right" if "secondaryCharacter" in matched else matched.get("characterPosition", "left")
+        scene["speechBubble"] = {
+            "text": bubble["text"],
+            "type": bubble["type"],
+            "speakerPosition": speaker_pos,
+        }
+
+    # Contextual Top-Left Pill
+    if any(k in t for k in ["৩ মাস", "বছর", "দিন", "ঘণ্টা", "সময়", "মিনিট"]):
+        time_match = re.search(r'(\d+\s*(?:মাস|বছর|দিন|ঘণ্টা|মিনিট)[^\s,]*)', sentence)
+        p_text = time_match.group(1) if time_match else "⏱ ৩ মাস খেটে..."
+        scene["topPillBadge"] = {"icon": "⏱", "text": p_text, "color": "#f59e0b"}
+    elif any(k in t for k in ["সমস্যা", "চ্যালেঞ্জ", "কোথায়", "কোথায়"]):
+        scene["topPillBadge"] = {"icon": "🔍", "text": "সমস্যাটা আসলে কোথায়?", "color": "#f97316"}
+    elif any(k in t for k in ["রেস্টুরেন্ট", "খাবার", "অর্ডার"]):
+        scene["topPillBadge"] = {"icon": "🍽️", "text": "রেস্টুরেন্ট অ্যানালজি", "color": "#10b981"}
+
+    return scene
+
+def synthesize_script_storyboard(script_path, out_path, orientation="landscape", title="Auto Generated Video"):
+    """Main synthesizer function"""
+    with open(script_path, "r", encoding="utf-8") as f:
+        raw_text = f.read()
+
+    is_landscape = orientation.lower() in ["landscape", "16:9", "horizontal"]
+    width = 1280 if is_landscape else 1080
+    height = 720 if is_landscape else 1920
+
+    beats = split_into_micro_beats(raw_text)
+    
+    scenes = []
+    prev_bg = None
+    is_alt_zoom = False
+
+    for idx, beat in enumerate(beats, 1):
+        scene = analyze_beat_to_scene(beat, idx, orientation)
+        current_bg = scene.get("backgroundTheme", "tech_dot_grid")
+
+        # Vlog-Pacing Framing Rules (Jump-cut camera alternating & punchline zoom):
+        prop_type = scene.get("prop", {}).get("type", "")
+        is_punchline = (
+            prop_type in ["punchline_freeze", "fastapi_pillars_swagger"] or
+            "shocked" in str(scene.get("characterPose")) or
+            "হতবাক" in beat or "FastAPI" in beat
+        )
+
+        if is_punchline:
+            # Dramatic punch-in to 115% for the punchline beat only
+            scene["jumpCutZoom"] = "punch_115"
+            is_alt_zoom = False
+        elif current_bg != prev_bg or idx == 1:
+            # Brand new scene / background resets to clean 100%
+            scene["jumpCutZoom"] = "normal"
+            is_alt_zoom = True
+        else:
+            # Alternate 100% / 107.5% across consecutive jump cuts
+            scene["jumpCutZoom"] = "alt_107" if is_alt_zoom else "normal"
+            is_alt_zoom = not is_alt_zoom
+
+        prev_bg = current_bg
+        scenes.append(scene)
+
+    output_data = {
+        "title": title,
+        "fps": 30,
+        "width": width,
+        "height": height,
+        "orientation": "landscape" if is_landscape else "vertical",
+        "defaultBackground": "tech_dot_grid",
+        "progressBar": True,
+        "cinematicOverlay": True,
+        "autoSfx": True,
+        "mascot": True,
+        "scenes": scenes,
+    }
+
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(output_data, f, ensure_ascii=False, indent=2)
+
+    total_duration = sum(s["duration"] for s in scenes)
+    print(f"==================================================")
+    print(f"✓ Micro-Beat Storyboard Synthesized Successfully!")
+    print(f"📁 Source Script : {script_path}")
+    print(f"🎬 Output JSON   : {out_path}")
+    print(f"📐 Canvas Ratio  : {width}x{height} ({'16:9 Landscape' if is_landscape else '9:16 Vertical'})")
+    print(f"⚡ Total Beats   : {len(scenes)} (Avg {round(total_duration/len(scenes), 1)}s per beat)")
+    print(f"⏱ Total Duration: {round(total_duration, 1)}s ({int(total_duration*30)} frames)")
+    print(f"🤖 Corner Mascot : Enabled (MascotRobot)")
+    print(f"==================================================")
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Universal AI Video Storyboard Director")
+    parser.add_argument("--script", required=True, help="Path to input text/narration file")
+    parser.add_argument("--out", required=True, help="Path to output JSON storyboard")
+    parser.add_argument("--orientation", default="landscape", choices=["landscape", "vertical"], help="Orientation")
+    parser.add_argument("--title", default="Dynamic Explainer Video", help="Video Title")
+    args = parser.parse_args()
+
+    synthesize_script_storyboard(args.script, args.out, args.orientation, args.title)
