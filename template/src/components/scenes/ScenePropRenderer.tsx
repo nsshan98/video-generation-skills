@@ -1172,11 +1172,11 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
         <div
           style={{
             position: "absolute",
-            top: (isLandscape ? 110 : 200) + floatY,
+            top: (prop.top ?? (isLandscape ? 110 : 380)) + floatY,
             left: isLandscape ? 360 : "50%",
             transform: isLandscape ? undefined : "translateX(-50%)",
-            width: isChat || isSocial ? 330 : 280,
-            height: isChat || isSocial ? (isLandscape ? 500 : 540) : 440,
+            width: prop.width ?? (isLandscape ? 330 : 380),
+            height: prop.height ?? (isLandscape ? 480 : 580),
             backgroundColor: "#0f172a",
             borderRadius: 36,
             border: "6px solid #334155",
@@ -2575,10 +2575,10 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
         <div
           style={{
             position: "absolute",
-            top: (prop.top ?? 200) + (1 - dropSpring) * -120,
+            top: (prop.top ?? (isLandscape ? 120 : 360)) + (1 - dropSpring) * -120,
             left: "50%",
             transform: "translateX(-50%)",
-            width: 520,
+            width: prop.width ?? (isLandscape ? 520 : 680),
             zIndex: 35,
             opacity: dropSpring,
           }}

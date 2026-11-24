@@ -1,542 +1,350 @@
 ---
 name: video-generation-skills
-description: "Master Universal Video Director & Generator for Remotion. Houses three visual production engines: 1) Character Storytelling & Drama Engine (procedural 2D flat cartoon characters, speech bubbles, room backgrounds, lip sync, psychological/educational narratives), 2) Micro-Beat Educational & Tech Explainer Engine v5.0 (2.5s-5.0s sentence-level visual segmentation, animated floating mascot robot, interactive browser/dev-tools, parabolic file flight, restaurant API analogy, mobile JSON response editor, FastAPI swagger docs, 16:9 landscape & 9:16 vertical cadence matching top viral tech explainers), and 3) Kinetic Motion Graphics & Promo Engine (commercial ads, SaaS/e-commerce explainers, dot grid, phone mockups, card mechanics, dark caption pill with neon green highlights). Features Dynamic Script-Driven Asset Synthesis, audio/SRT sync or Cartesia Sonic TTS, self-check visual inspection, and strict two-point approval workflow."
+description: "Master Universal Video Director & Generator for Remotion. Houses three visual production engines: 1) Character Storytelling & Drama Engine (procedural 2D flat cartoon characters, speech bubbles, room backgrounds, lip sync, psychological/educational narratives), 2) Kinetic Motion Graphics & Promo Engine (commercial ads, SaaS/e-commerce explainers, dot grid, phone mockups, card mechanics, dark caption pill with neon green highlights), and 3) Micro-Beat Tech & Explainer Engine (rapid 2.5s-5.0s pacing, live API/code analogies, interactive data charts, swagger docs, dual 9:16 and 16:9). Includes Zero-Model Motion Graphics Suite (Beat-Sync BPM Quantization, Cyber HUD Overlays, Kinetic 3D Typography, Traveler Camera Guide, Continuous Morph Containers, CSS Device Mockups, and Transparent Alpha Video Export). Features Multilingual Script Support (native Bengali and English synthesis), Edge/Cartesia/ElevenLabs TTS, and strict two-point approval workflow."
 metadata:
-  version: 5.0.0
+  version: 5.2.0
 ---
 
-# Universal Multi-Engine Video Director & Generator (v5.0)
+# Universal Multi-Engine Video Director & Generator (v5.2)
 
-Production-grade automated video generation skill in Remotion for 9:16 vertical short-form videos (YouTube Shorts, TikTok, Instagram Reels, Facebook Ads). Encapsulates **two distinct visual engines** under a single unified project:
+Production-grade automated video generation skill in Remotion for 9:16 vertical short-form videos (YouTube Shorts, TikTok, Instagram Reels, Facebook Ads) and 16:9 landscape explainers. Encapsulates **three distinct visual production engines** under a single unified, data-driven architecture:
 
 ```
                                   ┌────────────────────────┐
                                   │  User Script or Audio  │
                                   └───────────┬────────────┘
                                               │
-                      ┌───────────────────────┴───────────────────────┐
-                      ▼                                               ▼
-         [ Mode 1: Character Story ]                     [ Mode 2: Kinetic Promo ]
-      - Procedural 2D Flat Characters                 - 2D Flat Kinetic Motion Graphics
-      - Dialog & Thought Callout Bubbles              - Persistent Brand Header & Watermark
-      - 100% Full-Screen Rooms & Poses                - Dot-Grid Floating Canvas
-      - Selective Subtitles (Zero Duplicate)          - Dark Bottom Caption Pill + Neon Green
-      - Psychological & Life Narratives               - Script-Driven Bespoke Vector Assets
+                      ┌───────────────────────┼───────────────────────┐
+                      ▼                       ▼                       ▼
+         [ Mode 1: Character Story ] [ Mode 2: Kinetic Promo ] [ Mode 3: Tech Explainer ]
+      - Procedural 2D Flat Avatars  - Strictly NO Characters  - Rapid Micro-Beats (2.5-5s)
+      - Dynamic Dialogue Bubbles    - Dot-Grid Floating Canvas - Live Interactive Terminal
+      - 100% Full-Screen Rooms      - Sticky Top Hook Banner  - Code & Architecture Flows
+      - Selective Speaker Lip-Sync  - Vox Torn Paper Cards    - Live Data Charts & Gauges
+      - Drama & Life Narratives     - Glowing Product Cards   - Floating Robot Mascot
 ```
 
 ---
 
-## ১. ইঞ্জিন মোড নির্বাচন (Dual-Engine Mode Selection)
+## 1. Engine Mode Selection Matrix
 
-ব্যবহারকারী একটি মাত্র স্কিল ইনস্টল বা ব্যবহার করবেন। স্ক্রিপ্টের ধরণ অনুযায়ী বা ব্যবহারকারীর নির্দেশে স্বয়ংক্রিয়ভাবে সঠিক ইঞ্জিন সক্রিয় হবে:
+The user installs and invokes a single unified skill. The director automatically selects the optimal engine based on the script structure, keywords, and explicit user preference:
 
-| মোড | ট্রিগার কীওয়ার্ড | স্ক্রিপ্টের ধরণ | ভিজ্যুয়াল মেটাফর ও স্টাইল |
+| Mode | Trigger Keywords | Script Type | Visual Metaphor & Aesthetic |
 | :--- | :--- | :--- | :--- |
-| **Mode 1: Character Storytelling Engine** | `story`, `cartoon`, `drama`, `character`, `golpo`, `গল্প`, `কার্টুন` | ক্যারেক্টার নির্ভর সংলাপ, মানসিক দ্বন্দ্ব, শিক্ষামূলক গল্প, পডকাস্ট ন্যারেশন | প্রসিডিউরাল ২ডি ফ্ল্যাট ক্যারেক্টার, লিপ-সিঙ্ক, স্পিচ বাবল, ফুল-স্ক্রিন বেডরুম/অফিস রুম ব্যাকগ্রাউন্ড |
-| **Mode 2: Kinetic Motion Graphics & Promo Engine** | `promo`, `ad`, `commercial`, `saas`, `kinetic`, `explainer`, `বিজ্ঞাপন`, `প্রমো` | প্রোডাক্ট অ্যাড, SaaS/সফটওয়্যার ডেমো, ই-কমার্স প্রমো, বিজনেস স্ট্র্যাটেজি | ডট-গ্রিড টেক্সচার, ব্রান্ড হেডার, কর্নার ওয়াটারমার্ক, ফোন মকআপ, কার্ড মেকানিক্স, ডার্ক বটম ক্যাপশন পিল |
+| **Mode 1: Character Storytelling Engine** | `story`, `cartoon`, `drama`, `character`, `golpo`, `গল্প`, `কার্টুন` | Dialogue-driven stories, emotional conflict, educational parables, podcast narratives | Procedural 2D flat avatars, lip-sync, speech bubbles, full-screen room backgrounds |
+| **Mode 2: Kinetic Motion Graphics & Promo Engine** | `promo`, `ad`, `commercial`, `saas`, `kinetic`, `explainer`, `gym`, `ecommerce`, `বিজ্ঞাপন`, `প্রমো` | Product launches, event openings, business strategies, e-commerce offers, brand commercials | **Strictly NO cartoon characters.** Dot-grid floating canvas, sticky hook banner, phone mockups, torn paper cards, countUp tickers, data charts, neon green subtitles |
+| **Mode 3: Micro-Beat Tech & Explainer Engine** | `tech`, `tutorial`, `api`, `code`, `system`, `architecture`, `database` | Software engineering, coding tutorials, AI/ML concepts, SaaS workflows | 2.5s–5.0s sentence beats, interactive terminal, API analogy diagrams, progressive flow charts, swagger docs, floating robot mascot |
 
-> [!TIP]
-> ব্যবহারকারী যদি কোনো মোড উল্লেখ না করেন, তবে স্ক্রিপ্টে দৃশ্যমান চরিত্র বা কথোপকথন থাকলে **Mode 1 (Story)** এবং বিজনেস প্রবলেম/প্রোডাক্ট সলিউশন থাকলে **Mode 2 (Promo)** স্বয়ংক্রিয়ভাবে বেছে নেওয়া হবে এবং অনুমোদন টেবিলে তা উল্লেখ করা হবে।
+> [!IMPORTANT]
+> If the user explicitly asks for a promo, ad, gym, opening, or e-commerce video—or says *"no cartoon characters"*—**Mode 2 (Kinetic Promo)** must be selected immediately. Never render 2D cartoon avatars in commercial or promo videos.
 
 ---
 
-## ২. ⚠️ অতি গুরুত্বপূর্ণ নিয়ম: ১০০% ডেটা-ড্রিভেন ইউনিভার্সাল স্কিল আর্কিটেকচার (Universal Data-Driven Architecture)
+## 2. ⚠️ Universal Data-Driven Pipeline (Golden Architecture Rule)
 
 > [!CAUTION]
-> **প্রতিটি নতুন স্ক্রিপ্টের জন্য কখনো নতুন রিঅ্যাক্ট কম্পোনেন্ট, কোড ফাইল, আলাদা ফোল্ডার বা এককালীন `.mjs` স্ক্রিপ্ট তৈরি করা কঠোরভাবে নিষিদ্ধ!**
-> এটি একটি গ্লোবাল ইউনিভার্সাল স্কিল যা যেকোনো ব্যবহারকারী ইনস্টল করে যেকোনো বিষয়ের স্ক্রিপ্টে চালাতে পারবেন।
-> সমস্ত স্ক্রিপ্ট-স্পেসিফিক পরিবর্তন (চরিত্রের লুক, পোশাক, ব্যাকগ্রাউন্ড থিম, সংলাপ, অ্যাকশন বিটস, ইনফোগ্রাফিক্স ও সিলেক্টিভ কার্ডস) **শুধুমাত্র ১টি ইনপুট JSON ফাইলে** কনফিগার করতে হবে।
+> **Never create ad-hoc React components, one-off `.mjs` scripts, or separate project directories for new scripts!**
+> This is a universal, production-grade engine designed to run any topic purely through JSON configuration. All script-specific configurations (character looks, attire, background themes, dialogues, action beats, infographics, charts, and cards) **must be declared solely within a single input JSON file** (`scripts/<name>-input.json`).
 
-### ইউনিভার্সাল ভিডিও জেনারেশন পাইপলাইন (মাত্র ২টি কমান্ড):
-১. **স্ক্রিপ্ট থেকে অটোমেটেড সিন্থেসিস ও ইনপুট JSON তৈরি (AI Director Analyzer)**:
-   - স্ক্রিপ্টের বিষয়বস্তু, শারীরিক কার্যকলাপ, অবজেক্ট/প্রপ্স, আবেগ ও সংলাপ স্বয়ংক্রিয়ভাবে বিশ্লেষণ করে ডায়নামিক স্টোরিবোর্ড তৈরি করতে:
+### Standard 4-Step Execution Pipeline:
+1. **Analyze Script & Generate Input JSON**:
+   Analyze script clauses, metaphors, emotional beats, and props:
+   ```bash
+   python3 scripts/analyze-script-director.py --script=scripts/<name>.txt --out=scripts/<name>-input.json
+   ```
+   Or craft `scripts/<name>-input.json` following `examples/sample-story-input.json`.
+
+2. **Synthesize Audio & Frame Timing (Universal TTS Engine)**:
+   ```bash
+   node scripts/tts-engine.mjs --input=scripts/<name>-input.json --provider=edge
+   ```
+   Auto-detects language (Bengali or English), generates voiceover with Edge/ElevenLabs/Cartesia, normalizes loudness (-16 LUFS), probes audio duration with internal `ffprobe`, and writes exact frame timings directly to the JSON.
+
+3. **Compile Timeline JSON**:
+   ```bash
+   node scripts/build-story-timeline.mjs --input=scripts/<name>-input.json
+   ```
+   Generates `template/src/timeline.json` for Remotion.
+
+4. **Validate Stills & Full Render**:
+   ```bash
+   cd template
+   # Self-check keyframes:
+   npx remotion still src/index.ts Main ../out/scene1.png --frame 60
+   # Full render:
+   npx remotion render src/index.ts Main ../out/<name>.mp4 --concurrency=4
+   # Copy deliverable to user-accessible folders:
+   cp ../out/<name>.mp4 /home/sakib/Downloads/<name>.mp4
+   cp ../out/<name>.mp4 /home/sakib/Desktop/<name>.mp4
+   ```
+
+---
+
+## 3. Multilingual Support Guidelines (Bengali & English Mastery)
+
+The skill handles both **Bengali** and **English** (and other languages) natively without requiring separate components or code alterations.
+
+### A. Bengali Video Generation Standards:
+- **Script Style**: Natural conversational spoken Bengali (চলিত ভাষা). Avoid archaic or stiff Sadhu Bhasha unless requested for historical context.
+- **Punctuation & Cadence**: Always include standard punctuation—Dari (`।`), commas (`,`), and question marks (`?`). Punctuation enables TTS models to insert natural breathing pauses and creates accurate word-level alignment for karaoke captions.
+- **Typography & Font**: Pixel-perfect rendering using Google Font `Hind Siliguri` (fallback to `Noto Sans Bengali`). Always apply `whiteSpace: "nowrap"` on individual words to prevent floating punctuation marks or broken conjunct characters (যুক্তাক্ষর).
+- **TTS Engine Mapping**:
+  - *Edge TTS (Built-in Free)*: `voice: "bn-BD-PradeepNeural"` (Male) or `bn-BD-NabanitaNeural` (Female).
+  - *Cartesia Sonic*: Language code `"bn"`.
+  - *ElevenLabs*: `model_id: "eleven_multilingual_v2"`.
+
+### B. English Video Generation Standards:
+- **Script Style**: Crisp, high-energy, punchy phrasing with active verbs. Hook the audience within the first 3 seconds.
+- **Pacing**: Rapid information density (140–160 words per minute).
+- **TTS Engine Mapping**:
+  - *Edge TTS (Built-in Free)*: `voice: "en-US-AndrewMultilingualNeural"` (confident broadcast tone) or `en-US-GuyNeural`.
+  - *ElevenLabs*: `voiceId: "pNInz6obpgDQGcFmaJgB"` (Adam / deep narrative).
+  - *OpenAI*: `voice: "alloy"`.
+- **Typography**: Clean, bold sans-serif with `tabular-nums` for counters, charts, and metrics.
+
+---
+
+## 4. Mode 1: Character Storytelling Engine Guidelines
+
+1. **Dynamic Character Casting & Staging**:
+   - **Cast Count**: Stage 1, 2, or 3 characters with distinct visual identities.
+   - **No Cloned Face Syndrome**: When multiple characters share the screen, never clone the same face or hairstyle. Differentiate age, clothing, and facial hair.
+   - **Eyeglasses Rule**: Restrict glasses to elderly characters, scholars, or specific professions. Never force circular glasses on young employees or casual customers.
+   - **Solid Hairline Cap**: Head scalps must be fully covered with a solid cap geometry (no transparent crescent hairline gaps).
+   - **Scale & Staging Hierarchy**:
+     - *1 Character*: `scale: 1.85`, positioned at `center` or `left`/`right`.
+     - *2 Characters*: `scale: 1.75`, positioned at `left: 80` and `right: 80` (`bottom: 160`).
+     - *3 Characters (`tertiaryCharacter`)*: `scale: 1.55`. Secondary on left (`left: 20`), tertiary in center, primary protagonist on right (`right: 20`, `flip: true`).
+   - **Background Crowd Layer (`crowd`)**:
+     - For retail or busy office scenes, add `crowd: "shoppers" | "office_team" | "village_crowd" | "classroom_students"`. Renders behind characters (`zIndex: 12`, `scale: 1.1–1.15`, `bottom: 240-260`) with a subtle 2px blur for realistic depth of field.
+
+2. **Dynamic Environments & Procedural Fallback**:
+   - Over 26 pre-built background themes:
+     - *Retail & Commerce*: `clothing_store`, `electronics_store`, `pharmacy`, `grocery_store`
+     - *Home & Leisure*: `living_room`, `home_study`, `tea_stall`, `cafe`, `wedding_hall`
+     - *Office & Institutional*: `corporate_office`, `hospital_clinic`, `police_station`, `classroom`, `deep_library`
+     - *Rural & Outdoors*: `village_bazaar`, `village_sunset`, `street_outdoor`, `bus_interior`
+     - *Dramatic & Mood*: `dark_conflict`, `dramatic_red`, `blue_melancholy`, `golden_sunrise`
+   - *Smart Procedural Fallback*: If an unlisted theme is provided (e.g. `gym`, `bakery`, `courtroom`), the engine decodes the theme name into semantic silhouettes and color vectors rather than defaulting to an office.
+   - Full edge-to-edge rendering: 100% full-screen (`width: 100%, height: 100%`).
+
+3. **Tone-Calibrated Screen Shake & Tremble (STRICT MAX 1.0–1.2 SECONDS)**:
+   - ⚠️ **Continuous screen shaking or trembling is strictly prohibited.** It degrades viewer retention and causes fatigue.
+   - **Character Tremble Limit (`trembleX`)**: Fear, anger, or shock trembles must last a maximum of **1.0 to 1.2 seconds (30–36 frames)**, smoothly decaying to zero.
+   - **Tone Check**: For normal dialogue, casual conversation, or customer interactions, keep the screen and characters completely stable (`screenShake: false`).
+
+4. **Speech & Thought Callout Bubbles (`SpeechCalloutBubble`)**:
+   - Placed at `top: 650` with tails pointing directly to the speaking character's head (`left: 180` or `right: 180`).
+   - Floating speaker name tag with solid border and backdrop blur.
+
+5. **Selective Subtitles & Voice-Matched Karaoke Pill**:
+   - **Zero Duplicate Rule**: When a speech bubble or center card is on screen, hide the bottom subtitle pill completely.
+   - Dynamic 3–5 word punchy phrase capsules appear at the bottom only when the center stage is free.
+   - Active spoken word highlighted in Neon Green (`#22C55E`) with smooth spring scale-up (`scale(1.08)`).
+   - Amber/gold keyword badge (`#F59E0B` ➔ `#EA580C`).
+
+6. **Selective Speaker Lip-Sync Rule**:
+   - Only the character active in the speech bubble moves their mouth (`isSpeaking: true`).
+   - The listener character maintains a closed, resting mouth line. Never allow both characters to flap mouths simultaneously.
+
+7. **Narrator vs Dialogue Timing Rule**:
+   - When third-person narration plays without direct dialogue, **all character mouths remain completely closed**, and no speech bubbles appear.
+   - Dialogue bubbles and lip-sync trigger only during first-person character speech (`speechBubbles: [{ start, duration }]`).
+
+8. **Semantic Activity-to-Prop & Seating Matrix**:
+   | Scene Context | Prop Type (`prop`) | Pose (`pose`) | Visual Elements |
+   | :--- | :--- | :--- | :--- |
+   | **Office / Coding / Desk** | `office_desk_computer` / `executive_desk` | `using_computer` (`isSeated: true`) | Ergonomic office chair, keyboard typing hands, monitor glow, live HUD card |
+   | **Smartphone / Call / SMS** | `smartphone` | `holding_phone` | Hand holding smartphone, lit screen, incoming message waves |
+   | **Tea Stall / Street Talk** | `tea_stall_bench` | `sitting_stool` / `drinking_tea` | Wooden bench, earthen/glass tea cup, rising steam |
+   | **Cash Register / Payment** | `cash_counter` | `counting_money` | Cash drawer, counting banknotes, POS terminal |
+   | **Accounting / Ledger / Documents** | `office_file` / `checking_khata` | `reading_document` | Traditional ledger or file, focused downward gaze |
+   | **Court / Law / Dispute** | `courtroom_desk` | `pointing` | Judge wooden bench, wooden gavel strike, golden balance scales |
+   | **Hospital / Medical** | `hospital_bed` | `concerned` / `sad` | Heart rate monitor with green pulse line, IV drip stand |
+
+9. **6 Core Emotions & Micro-Expression Engine**:
+   - **Anger & Rage**: Furrowed brows, anime anger symbol (💢), red ambient flare (`metaphor: "inner_rage"`), max 1.0s shake for sudden outbursts.
+   - **Joy & Triumph**: Wide smile, celebratory arm raise (`celebrating`), golden twinkle stars (✨).
+   - **Tension & Dilemma**: Animated sweat drop (💧), chin rest (`thinking`), wandering gaze.
+   - **Fear & Shock**: Dilated eyes (`shocked`), open mouth, blue shock lines, max 1.2s decaying tremble.
+   - **Sadness & Remorse**: Downward mouth curve, tear drop animation (😢), slumped posture, blue melancholy lighting (`blue_melancholy`).
+   - **Determination & Protest**: Firm forward gaze, raised pointing finger (`pointing`), forward torso lean.
+
+10. **Shot-Reverse-Shot Protocol for 9:16 Dialogue**:
+    - In mobile 9:16 vertical view, avoid cramming multi-character debates into a single stagnant frame.
+    - Cut dynamically:
+      - *Shot A*: Speaker delivering lines (medium close-up, speech bubble, mouth synced).
+      - *Shot B*: Listener reaction (close-up reaction, closed mouth).
+      - *Shot C*: Reply delivery (second speaker close-up).
+
+---
+
+## 5. Mode 2: Kinetic Motion Graphics & Promo Engine Guidelines (Zero Cartoons)
+
+When crafting commercials, product promos, gym launches, SaaS explainers, or brand campaigns:
+1. **Strictly NO Cartoon Characters**: Replace character props with high-energy kinetic UI cards, interactive data graphs, mockups, and micro-interactions.
+2. **Visual Hierarchy & Staging**:
+   - **Top Layer**: Persistent Sticky Hook Banner (`stickyHook`) or Brand Header (`brandingBadge`).
+   - **Center Stage**: Hero Kinetic Component (Torn Paper Card, Flow Diagram, Animated Data Chart, CountUp Ticker, Phone Mockup).
+   - **Micro-Interaction**: Animated Mouse Cursor (`interactiveCursor`) traveling and clicking elements with ripple effects and audio SFX.
+   - **Bottom Layer**: Dark frosted caption capsule (`rgba(0,0,0,0.85)`) with neon green highlighted keywords.
+3. **Core Color Palettes**:
+   - *Dark Slate & Tech*: `#0F172A` background, `#38BDF8` cyan accents, `#22C55E` green successes.
+   - *Dark Emerald Forest*: `#072B20` background, `#27D050` radiant green, `#F0FDF4` mint white.
+   - *Luxury Gold & Amber*: `#0B0F19` background, `#F59E0B` gold accents, `#FDE047` yellow badges.
+
+---
+
+## 6. Mode 3: Micro-Beat Tech & Explainer Engine Guidelines
+
+1. **Strict 2.5s–5.0s Pacing Rule**:
+   - Break technical scripts into atomic clauses. No single visual frame remains static for more than 4 seconds.
+2. **Specialized Technical Action Props**:
+   - `progressive_flow_diagram`: 3-stage disclosure (nodes enter $\to$ connector lines draw $\to$ labels pop), traveling electric dash packets, active node cyber-glow.
+   - `animated_data_chart`: Baseline-drop bar growth via `cubic-bezier(0.22, 1, 0.36, 1)`, winner pulse badge, tabular numbers.
+   - `chat_story_messenger`: Staggered message pop-in, 3-dot typing wave, double blue delivery ticks.
+   - `hacker_terminal_live`: Color-coded bash commands, profile scan status, blinking cursor.
+   - `restaurant_api_analogy`: Customer (Client), Waiter (API), Kitchen (Backend Model).
+   - `smartphone_api_json`: Mobile form submission $\to$ live syntax-highlighted JSON response editor.
+   - `fastapi_pillars_swagger`: 4 FastAPI pillars (Speed, Async, Validation, Docs) $\to$ interactive Swagger UI docs.
+3. **Floating Robot Mascot (`MascotRobot`)**:
+   - Enable via `"mascot": true` in JSON. Floats smoothly in bottom-right corner with blinking eyes, wave greetings, and pulsing chest core.
+
+---
+
+## 7. Audio & Voiceover Hierarchy (3-Tier Protocol)
+
+Follow this strict priority order when handling voiceover:
+
+1. **Priority 1: User-Provided Audio / Recording**:
+   - If user supplies an audio file (`voice.mp3`, `.wav`) and optional `.srt` file, bypass TTS generation and synchronize the timeline directly to their audio.
+
+2. **Priority 2: Cloud TTS API Key**:
+   - If user provides an API key for ElevenLabs, Cartesia, OpenAI, or Gemini, synthesize with high-fidelity emotional voices:
      ```bash
-     python3 scripts/analyze-script-director.py --script=scripts/<story-name>.txt --out=scripts/<story-name>-input.json
+     node scripts/tts-engine.mjs --input=scripts/<name>-input.json --provider=cartesia --apiKey=<key>
      ```
-   - অথবা `examples/sample-story-input.json` রেফারেন্স দেখে দৃশ্য অনুযায়ী `scripts/<story-name>-input.json` তৈরি করুন।
-২. **ইউনিভার্সাল অডিও ও টাইমিং সিন্থেসিস**:
-   ```bash
-   node scripts/tts-engine.mjs --input=scripts/<story-name>-input.json
-   ```
-   - এটি স্বয়ংক্রিয়ভাবে কার্টেশিয়া বা সিলেক্টেড TTS দিয়ে প্রতিটি সিনের ভয়েস তৈরি করবে এবং অডিওর নিখুঁত সেকেন্ড/ফ্রেম টাইমিং ইনপুট JSON-এ সেভ করবে।
-৩. **ইউনিভার্সাল টাইমলাইন কম্পাইলেশন**:
-   ```bash
-   node scripts/build-story-timeline.mjs --input=scripts/<story-name>-input.json
-   ```
-   - এটি রিমোশনের জন্য রেডি `template/src/timeline.json` তৈরি করবে।
-৪. **প্রিভিউ চেক ও ফুল রেন্ডার**:
-   ```bash
-   cd template && npx remotion render src/index.ts Main ./out/<video-name>.mp4 --concurrency=4
-   ```
 
----
-
-## ৩. মোড ১: ক্যারেক্টার স্টোরিটেলিং ইঞ্জিনের নিয়মাবলী (Mode 1 Guidelines)
-
-1. **চরিত্র গঠন, কাস্টিং ও ৩ জনের বেশি চরিত্রের স্ট্যাজিং (Dynamic Character Casting & Staging)**:
-   - **স্ক্রিপ্ট অনুযায়ী কাস্টিং**: স্ক্রিপ্টে কতজন চরিত্র প্রয়োজন তা নিরূপণ করে প্রত্যেকের আলাদা পরিচয় তৈরি করতে হবে।
-   - **চেহারার স্বকীয়তা**: একাধিক চরিত্র থাকলে কখনো একই ফেস/চশমা ক্লোন করা যাবে না। বয়স, চুলের স্টাইল ও পোশাকে সুস্পষ্ট পার্থক্য থাকতে হবে।
-   - **চশমার ব্যবহার**: শুধুমাত্র বয়স্ক বা নির্দিষ্ট পেশার চরিত্রে চশমা থাকবে; সাধারণ কাস্টমার বা কর্মচারীর চোখে অযথা গোল চশমা দেওয়া কঠোরভাবে নিষিদ্ধ।
-   - **পোশাক ও পরিচয়**: দোকান মালিক (পাঞ্জাবি/কুর্তা), সেলস স্টাফ (ইউনিফর্ম/পোলো), কাস্টমার (ক্যাজুয়াল টি-শার্ট/হুডি)।
-   - **সলিড হেয়ারলাইন ক্যাপ**: মাথার খুলি সম্পূর্ণ আবৃত থাকবে (কোনো ফাঁকা ক্রিসেন্ট দাগ থাকবে না)।
-   - **স্কেলিং ও ফ্রেমিং (১, ২ বা ৩ জন চরিত্র)**:
-     - *১ জন চরিত্র*: `scale: 1.85`, মাঝখানে (`center`) অথবা বামে/ডানে।
-     - *২ জন চরিত্র*: `scale: 1.75`, বামে ও ডানে (`left: 80`, `right: 80`, `bottom: 160`)।
-     - *৩ জন চরিত্র (`tertiaryCharacter`)*: ৯:১৬ ফ্রেমে ৩ জন মানুষ থাকলে নিখুঁত কম্পোজিশনের জন্য `scale: 1.55` হবে। বামে সেকেন্ডারি (`left: 20`), মাঝখানে ৩য় চরিত্র (`center`), এবং ডানে মূল চরিত্র (`right: 20`, `flip: true`) থাকবে।
-   - **ব্যাকগ্রাউন্ড ক্রাউড লেয়ার (`crowd`)**:
-     - দোকানে ক্রেতা বা অফিসে দল থাকলে `crowd: "shoppers"` | `"office_team"` | `"village_crowd"` | `"classroom_students"` যোগ করুন। এটি ক্যারেক্টারদের পেছনে (`zIndex: 12`), ছোট স্কেলে (`scale: 1.1 - 1.15`), `bottom: 240-260`, হালকা ব্লার (`blur: 2px`) এবং প্রাকৃতিক ডেপথ অফ ফিল্ড (Depth of Field) তৈরি করে।
-2. **পরিবেশ ও প্রেক্ষাপট বিশ্লেষণ (Dynamic Environment & Semantic Procedural Fallback)**:
-   - পরিবেশ অনুযায়ী প্রাক-নির্মিত ২৬+ ব্যাকগ্রাউন্ড থিম ব্যবহার করতে হবে:
-     - *দোকানপাট*: `clothing_store`, `electronics_store`, `pharmacy`, `grocery_store`
-     - *বাসাবাড়ি ও আড্ডা*: `living_room`, `home_study`, `tea_stall`, `cafe`, `wedding_hall`
-     - *অফিস ও প্রতিষ্ঠান*: `corporate_office`, `hospital_clinic`, `police_station`, `classroom`, `deep_library`
-     - *গ্রাম ও আউটডোর*: `village_bazaar`, `village_sunset`, `street_outdoor`, `bus_interior`
-     - *মুড ও দ্বন্দ্ব*: `dark_conflict`, `dramatic_red`, `blue_melancholy`, `golden_sunrise`
-   - **স্মার্ট সিম্যান্টিক প্রসিডিউরাল রুম জেনারেটর (No Blind Office Fallback)**:
-     - সম্পূর্ণ নতুন বা আনলিস্টেড কোনো থিম দিলে (যেমন `bakery`, `gym`, `bank`, `courtroom`, `kitchen`) ইঞ্জিন অন্ধভাবে অফিসে যায় না; বরং থিমের নাম ডিকোড করে প্রাসঙ্গিক সিলুয়েট, সাইনবোর্ড ও ইন্টেরিয়র কালার ভেক্টর স্বয়ংক্রিয়ভাবে জেনারেট করে নেয়।
-   - প্রতিটি দৃশ্য স্ক্রিনের শুরু থেকে শেষ পর্যন্ত ১০০% ফুল-স্ক্রিন (`width: 100%, height: 100%`) থাকবে।
-3. **ক্যামেরা ঝাঁকুনি ও ক্যারেক্টার কম্পন রুল (Tone-Calibrated Screen Shake & Character Tremble - STRICT MAX 1.0-1.2 SECONDS)**:
-   - ⚠️ **একটানা ঝাঁকুনি বা ক্যারেক্টার কাঁপা নিষিদ্ধ**: কোনো অবস্থাতেই একটি দৃশ্যে ১০–২০ সেকেন্ড একটানা ক্যামেরা কাঁপানো বা ক্যারেক্টারকে কাঁপিয়ে রাখা যাবে না। এটি দর্শকের চরম বিরক্তির কারণ হয়।
-   - **ক্যারেক্টার কম্পন লিমিট (`trembleX`)**: ক্যারেক্টারের ভীতি, ক্রোধ বা শকের ক্ষেত্রে কম্পন সর্বোচ্চ **১.০ থেকে ১.২ সেকেন্ড (৩০–৩৬ ফ্রেম)** স্থায়ী হবে এবং এরপর মসৃণভাবে শূন্যে নেমে এসে স্বাভাবিক ভঙ্গিমায় স্থির হবে।
-   - **টোন চেক**: সাধারণ ডায়লগ, স্বাভাবিক তর্ক, কাস্টমার কথা বলা বা বর্ণনায় স্ক্রিন ও ক্যারেক্টার সম্পূর্ণ স্থির থাকবে (`screenShake: false`)।
-   - **আকস্মিক শক লিমিট**: শুধুমাত্র অত্যন্ত তীব্র আকস্মিক ধাক্কা বা শকের ক্ষেত্রে সর্বোচ্চ **১.০ থেকে ১.২ সেকেন্ড (৩০–৩৬ ফ্রেম)** ক্ষণস্থায়ী ঝাঁকুনি দেওয়া যাবে, যা সাথে সাথে মসৃণভাবে ডিকে (decay) হয়ে ক্যামেরা আবার স্থির হয়ে যাবে।
-4. **স্পিচ ও থট বাবল (`SpeechCalloutBubble`)**:
-   - উচ্চতা `top: 650` যাতে বাবলের টেইল সরাসরি কথা বলা চরিত্রের মাথার দিকে নির্দেশ করে (বামে `left: 180`, ডানে `right: 180`)।
-   - **স্পিকার নেম ট্যাগ**: বাবলের উপরে ভাসমান থাকবে (`zIndex: 60`, `padding: "5px 20px"`, `border: "2.5px solid #ffffff"`).
-5. **⚠️ সিলেক্টিভ সাবটাইটেল ও নিখুঁত ভয়েস-সিঙ্ক ক্যাপশন (Selective Subtitles & Voice-Matched Karaoke Pill)**:
-   - যখন পর্দায় স্পিচ বাবল বা ফুল-স্ক্রিন সেন্টার কার্ড থাকবে, তখন নিচে আলাদা সাবটাইটেল সম্পূর্ণ বন্ধ থাকবে (Zero Duplicate)।
-   - শুধুমাত্র যখন উপরে কোনো বাবল বা কার্ড নেই, তখন ন্যারেশনের আসল ভয়েস টেক্সট থেকে ডাইনামিকালি ৩–৫ শব্দের পাঞ্চি ফ্রেজ ক্যাপশন নিচে আসবে।
-   - ক্যাপশন কখনো এক লাইনের স্ট্যাটিক সামারি স্ট্রেচ করবে না; অডিওতে যা উচ্চারিত হচ্ছে ঠিক সেই শব্দগুলোই ফ্রেজ বাই ফ্রেজ রিয়েল-টাইমে স্ক্রিনে আসবে।
-   - **ভিজ্যুয়াল ইফেক্টস**:
-     - প্রতিটি ফ্রেজ আসার সময় ডার্ক গ্লাস ক্যাপসুল পিল মসৃণ স্প্রিং পপ (`spring` স্কেল) দিয়ে প্রবেশ করবে।
-     - উচ্চারিত রিয়েল-টাইম ওয়ার্ড: নিয়ন গ্রিন (`#22C55E`) গ্লোয়িং টেক্সট + ব্যাকগ্রাউন্ড পিল হাইলাইট + `scale(1.08)` পাঞ্চ।
-     - হাইলাইট কিওয়ার্ড: ভাইব্র্যান্ট অ্যাম্বার/গোল্ডেন ব্যাজ (`#F59E0B` ➔ `#EA580C`)।
-     - ফ্রেজ ট্রানজিশনে কোনো ব্ল্যাঙ্ক ফ্রেম বা ফ্লিকার থাকবে না; সিমলেসলি এক ফ্রেজ থেকে অন্য ফ্রেজে ট্রানজিশন হবে।
-6. **⚠️ লিপ-সিঙ্ক ও সক্রিয় স্পিকার নিয়ম (Selective Speaker Lip-Sync Rule)**:
-   - যখন পর্দায় দুইজন মানুষ থাকবে, তখন যার স্পিচ বাবল নির্দেশ করছে (`speechBubble.speakerPosition`), **শুধুমাত্র তার মুখ নড়াচড়া করবে** (`isSpeaking: true`)।
-   - অপর শ্রোতা বা লিসেনার চরিত্রের মুখ শান্ত ও বন্ধ থাকবে (`isSpeaking: false` -> closed resting line)। কখনো দুজন মানুষের মুখ একসাথে নড়বে না।
-7. **⚠️ কথক বনাম সংলাপ টাইমিং (Narrator vs Dialogue Timing Rule)**:
-   - কোনো দৃশ্যে ন্যারেশন বা কথক যখন তৃতীয় পুরুষে ঘটনা বর্ণনা করছেন, তখন স্ক্রিনের **কোনো চরিত্রের মুখ নড়বে না** (`isSpeaking: false`) এবং কোনো স্পিচ বাবল থাকবে না।
-   - স্পিচ বাবল শুধুমাত্র চরিত্রের নিজস্ব প্রথম পুরুষের সংলাপের সময় নির্দিষ্ট ফ্রেমে (`speechBubbles: [{ start, duration }]`) ভেসে উঠবে এবং শুধুমাত্র সেই নির্দিষ্ট সেকেন্ডগুলোতে তার মুখ নড়বে; সংলাপ শেষ হলে বাবল উধাও হয়ে যাবে এবং মুখ আবার বন্ধ হয়ে যাবে।
-8. **⚠️ চরিত্রের ভূমিকা ও সংলাপের অখণ্ডতা (Speaker Identity & Role Integrity)**:
-   - এক চরিত্রের সংলাপ কখনোই অন্য চরিত্রের পোশাকে থাকা ক্যারেক্টারের মুখ দিয়ে বলানো যাবে না (যেমন: কর্মচারীর উক্তি কাস্টমারের মুখ দিয়ে বের হওয়া মারাত্মক ব্লান্ডার)।
-   - কোনো দৃশ্যে কথোপকথনের চরিত্র পরিবর্তিত হলে (মালিক বনাম কর্মচারী থেকে কাস্টমারের আগমন): দৃশ্যটিকে ছোট শটে ভাগ (Camera Cut) করতে হবে, যাতে যে কথা বলছে স্ক্রিনে সঠিক পোশাকে ঠিক সেই চরিত্রই দৃশ্যমান থাকে।
-9. **⚠️ শারীরিক কার্যকলাপ ও অ্যাট-আ-গ্ল্যান্স অ্যাকশন বিটস (At-A-Glance Timed Action Beats)**:
-   - চরিত্রদের রোবটের মতো হাত সোজা রেখে একটানা দাঁড়িয়ে রাখা যাবে না, আবার কোনো কার্যকলাপ পুরো দৃশ্য জুড়ে ১০–১৫ সেকেন্ড ফ্রিজ করেও রাখা যাবে না।
-   - অ্যাকশন ও প্রপ্স শুধুমাত্র সংশ্লিষ্ট সংলাপের সময় **অ্যাট-আ-গ্ল্যান্স (২.০ থেকে ৩.৫ সেকেন্ড)** ভেসে উঠবে (`characterPoses` / `secondaryPoses`):
-     - *খাতা চেক (`checking_khata`)*: হিসাব বা খাতার কথার সময় দুই হাতে লাল খাতা ধরে দেখা, চোখ নিচে থাকবে; সংলাপ শেষে খাতা নামিয়ে স্বাভাবিক ভঙ্গিমায় ফিরবে।
-     - *ইনভেন্টরি খোঁজাখুঁজি (`searching_inventory`)*: খোঁজার সংলাপের সময় তাকের দিকে হাত বাড়িয়ে ম্যাগনিফাইং গ্লাস ও খালি তাক ট্যাগ দেখা যাবে; কথা শেষ হলে হাত নামিয়ে স্বাভাবিকভাবে কথা বলবে।
-     - *নমুনা শার্ট উঁচিয়ে ধরা (`holding_shirt`)*: কাস্টমার শার্ট চাওয়ার মুহূর্তে ২-৩ সেকেন্ড হ্যাঙ্গারে শার্ট উঁচিয়ে দেখাবে, তারপর হাত ভাঁজ করে অপেক্ষা করবে।
-     - *অধৈর্য অপেক্ষা (`arms_crossed`)*: বুকের ওপর হাত আড়াআড়ি বেঁধে দাঁড়িয়ে থাকা।
-10. **⚠️ শর্ট-ফর্ম পেসিং ও কার্ড হোল্ড লিমিট (Max 12-18s Card/Scene Retention Rule)**:
-    - টিকটক, ইউটিউব শর্টস বা রিলসে কোনো একটি একক স্থির মোশন গ্রাফিক্স বা ইনফোগ্রাফিক্স কার্ডকে কখনো ২০-৪০ সেকেন্ড একটানা স্ক্রিনে হোল্ড করে রাখা যাবে না। এটি চরম দর্শক ড্রপ-অফ (Audience Drop-off / Retention Killer) ঘটায়।
-    - দীর্ঘ ন্যারেশন বা ব্যাখ্যামূলক টেক্সটকে (যেমন গল্পের শিক্ষা ও সমাপ্তি) স্বয়ংক্রিয়ভাবে ছোট ছোট ভিজ্যুয়াল বিটে ভাগ করতে হবে:
-      ১) **ক্যারেক্টার ইমোশনাল রেজোলিউশন / আত্মোপলব্ধি অ্যানিমেটেড সিন** (১২–১৫ সে.): মূল চরিত্রের আবেগ ও নীরব সমাপ্তি।
-      ২) **কোর মোরাল কম্প্যারিসন কার্ড** (১৫–১৮ সে.): দ্রুত পড়তে পারা যায় এমন মূল পয়েন্টের তুলনা।
-      ৩) **অডিয়েন্স ইন্টারেকশন ও ফলো CTA কার্ড** (১০–১২ সে.): সরাসরি দর্শককে কমেন্ট ও ফলো করতে আহ্বান।
-    - প্রতিটি দৃশ্য ও কার্ড সর্বোচ্চ ৮ থেকে ১৮ সেকেন্ডের মধ্যে পরিবর্তিত হয়ে নতুন ভিজ্যুয়াল উদ্দীপনা তৈরি করবে।
-11. **⚠️ কার্যকলাপ অনুযায়ী ভিজ্যুয়াল ম্যাপিং ও প্রপ্স (Activity-Driven Visual Storytelling & Literal Narrative Mapping)**:
-    - স্ক্রিপ্ট বা ভয়েসওভারে যখন কোনো নির্দিষ্ট শারীরিক কার্যকলাপের উল্লেখ থাকে (যেমন: "কম্পিউটার থেকে চোখ না তুলেই বলল", "ডেস্কে বসে কাজ করত", "মালিক ডেকে পাঠাল", "পদত্যাগপত্র জমা দিল", "প্রতিবাদ করল"):
-      - দৃশ্যটিতে অবশ্যই সেই কার্যকলাপ ও উপযুক্ত প্রপ্স দৃশ্যমান থাকতে হবে (`prop: "office_desk_computer"` | `"executive_desk"` | `"ceo_office_desk"` | `"resignation_letters"` এবং ক্যারেক্টার পোজ: `using_computer` | `sitting_desk` | `pointing` | `reading_document` | `celebrating`)।
-      - চরিত্রদের কখনোই খালি ঘরে রোবটের মতো দাঁড় করিয়ে রাখা যাবে না; বর্ণনায় কম্পিউটার বা ডেস্কের কথা থাকলে টেবিলে বসে মনিটরে কাজ করার পার্সপেক্টিভ ফুটিয়ে তুলতে হবে।
-12. **⚠️ দৃশ্য বিভাজন ও ঘন ঘন দৃশ্যপট পরিবর্তন (Strict 4-10s Scene Granularity & Dynamic Perspective Rule)**:
-    - পুরো গল্পে কখনোই একটি একক ব্যাকগ্রাউন্ড বা ফ্রেম ২০–৩০ সেকেন্ড একটানা ধরে রাখা যাবে না। ভয়েসওভারে বিষয় বা মুড পরিবর্তনের সাথে সাথে ভিজ্যুয়াল দৃশ্যপটও অবশ্যই কাট (Scene Cut) করতে হবে।
-    - প্রতিটি দৃশ্য সর্বোচ্চ ৪ থেকে ১০ সেকেন্ড দীর্ঘ হবে।
-    - বর্ণনায় সময়ের পরিবর্তন, পদের রূপান্তর বা স্থান বদল হলে (যেমন: সাধারণ কর্মী ➔ প্রতিবাদ ➔ আড্ডা ➔ ম্যানেজার পদোন্নতি ➔ শোকজ নোটিশ ➔ সহকর্মীদের ভয় ➔ সুমনের সাথে সংঘাত ➔ গণপদত্যাগ ➔ মালিকের চেম্বার ➔ একাকী উপলব্ধি) প্রতিটির জন্য আলাদা আলাদা ভিজ্যুয়াল দৃশ্য, ফ্রেম ও পার্সপেক্টিভ নিশ্চিত করতে হবে।
-13. **⚠️ ইউনিভার্সাল অ্যাকশন, অবজেক্ট ও সিটিং ম্যাট্রিক্স (Universal Semantic Action-to-Prop & Seating Matrix)**:
-    - স্ক্রিপ্টে যে বিষয় বা পরিবেশেরই উল্লেখ থাকুক না কেন, চরিত্রকে কখনোই অন্ধভাবে দাঁড়িয়ে রাখা যাবে না; নিচের ম্যাট্রিক্স অনুযায়ী স্বয়ংক্রিয় প্রপ ও বসার ব্যবস্থা নিতে হবে:
-      | দৃশ্য ও প্রেক্ষাপট | স্বয়ংক্রিয় প্রপ (`prop`) | বসার ব্যবস্থা / পোজ (`pose`) | ভিজ্যুয়াল উপাদান |
-      | :--- | :--- | :--- | :--- |
-      | **অফিস / কোডিং / ডেস্কটপ** | `office_desk_computer` / `executive_desk` | `using_computer` (`isSeated: true`) | এরগনোমিক অফিস চেয়ার, কিবোর্ডে টাইপিং হাত, স্ক্রিন গ্লো, লাইভ HUD কার্ড |
-      | **স্মার্টফোন / কল / মেসেজ** | `smartphone` | `holding_phone` | হাতে স্মার্টফোন কানে ধরা, স্ক্রিন অন, ওয়েভ সিগন্যাল |
-      | **টং দোকান / আড্ডা / গ্রাম** | `tea_stall_bench` | `sitting_stool` / `drinking_tea` | কাঠের টুল/বেঞ্চ, মাটির ভাঁড় বা কাঁচের কাপে গরম চা, ধোঁয়া |
-      | **লেনদেন / বেতন / কেনাকাটা** | `cash_counter` | `counting_money` | ক্যাশ ড্রয়ার, টাকার বান্ডিল হাত দিয়ে গোনা, পিওএস মেশিন |
-      | **হিসাব / খাতা / ফাইলপত্র** | `office_file` / `checking_khata` | `reading_document` | দুই হাতে ফাইল বা লাল খাতা ধরা, চোখ নিচের দিকে নিবদ্ধ |
-      | **আদালত / বিচার / আইন** | `courtroom_desk` | `pointing` | বিচারকের কাঠের বেঞ্চ, হাতুড়ি (Gavel), সোনালী দাঁড়িপাল্লা |
-      | **হাসপাতাল / অসুস্থতা** | `hospital_bed` | `sad` / `concerned` | ইসিজি মনিটরে সবুজ পালস লাইন, স্যালাইন ড্রিপ স্ট্যান্ড |
-14. **⚠️ ৬টি প্রধান মানসিক অবস্থা ও মাইক্রো-এক্সপ্রেশন ইঞ্জিন (Comprehensive 6-Core Emotion & Micro-Expression Engine)**:
-    - ভয়েসওভারের শব্দের তীব্রতা ও মুড অনুযায়ী মুখের এক্সপ্রেশন এবং মেটাফর স্বয়ংক্রিয়ভাবে ক্যারেক্টারে প্রতিফলিত হতে হবে:
-      - **১. রাগ ও অহংকার (Anger & Rage)**: "রেগে গেল", "ধমক দিল", "চেঁচিয়ে উঠল" ➔ কপাল কুঁচকানো ভ্রু, অ্যানিমে রাগ মার্কার (💢), ব্যাকগ্রাউন্ডে ক্ষণস্থায়ী লাল আভা (`metaphor: "inner_rage"`), তীব্র ক্ষেত্রে ১.০ সেকেন্ড স্ক্রিন শেক।
-      - **২. আনন্দ ও বিজয় (Joy & Triumph)**: "হাসিমুখে", "খুশি হয়ে", "উচ্ছ্বসিত", "পদোন্নতি" ➔ চওড়া হাসি, হাত উঁচিয়ে উদযাপন (`celebrating`), মাথার পাশে সোনালী টুইঙ্কল স্টার (✨)।
-      - **৩. টেনশন ও মানসিক দ্বিধা (Tension & Dilemma)**: "কী করবে বুঝতে পারল না", "টেনশন", "শঙ্কা" ➔ কপালে অ্যানিমেটেড ঘামের ফোঁটা (💧), চিবুকে হাত দিয়ে চিন্তা (`thinking`), চোখ এদিক-ওদিক তাকানো।
-      - **৪. ভয় ও আকস্মিক শক (Fear & Shock)**: "ভয়ে পিছিয়ে গেল", "চমকে উঠল", "স্তব্ধ হয়ে গেল" ➔ বড় চোখ (`shocked`), মুখের হাঁ বড়, মাথায় নীল শক লাইন, সর্বোচ্চ ১.২ সেকেন্ড ক্ষণস্থায়ী কম্পন (`tremble`).
-      - **৫. দুঃখ ও অনুশোচনা (Sadness & Remorse)**: "মন খারাপ", "কষ্ট পেল", "চোখে জল", "উপলব্ধি করল" ➔ নিচের দিকে বাঁকানো মুখ, গালে অশ্রুবিন্দু (😢), কাঁধ নুয়ে পড়া, ড্রামাটিক ব্লু লাইটিং (`blue_melancholy`)।
-      - **৬. দৃঢ় সংকল্প / প্রতিবাদ (Determination & Protest)**: "প্রতিবাদ করল", "দাঁড়াল" ➔ দৃঢ় দৃষ্টি, হাত উঁচিয়ে পয়েন্ট করা (`pointing`), সামনের দিকে ঝুঁকে থাকা।
-15. **⚠️ সংলাপ ও দ্বন্দ্বে স্বয়ংক্রিয় শর্ট-রিভার্স-শর্ট প্রোটোকল (Autonomous Multi-Perspective & Shot-Reverse-Shot Protocol)**:
-    - ৯:১৬ ভার্টিক্যাল মোবাইল ফরম্যাটে দুই বা ততোধিক চরিত্রের সংলাপে কখনোই সবাইকে এক ফ্রেমে ২০-৩০ সেকেন্ড দাঁড়িয়ে রাখা যাবে না (এটি ক্যারেক্টার ও প্রপ্স সংঘর্ষ ঘটায়)।
-    - যেকোনো কথোপকথন বা বিতর্কে স্বয়ংক্রিয়ভাবে সিনেমাটিক **Shot-Reverse-Shot** ব্যবহার করতে হবে:
-      - **শট ক (Shot A)**: বক্তা চরিত্র কথা বলছে (মিডিয়াম ক্লোজ-আপ, স্পিচ বাবল, মুখ নড়ছে)।
-      - **শট খ (Shot B)**: শ্রোতা চরিত্রের প্রতিক্রিয়া (ক্লোজ-আপ রিঅ্যাকশন—আঘাত, বিস্ময় বা কড়া দৃষ্টি, মুখ বন্ধ)।
-      - **শট গ (Shot C)**: ফিরতি জবাব (দ্বিতীয় চরিত্রের ক্লোজ-আপ ও স্পিচ বাবল)।
-16. **⚠️ অডিও-ভিজ্যুয়াল প্রাসঙ্গিকতা ও রিটেনশন নিয়ম (Audio-Visual Literal Co-occurrence & Retention Optimization)**:
-    - স্ক্রিপ্ট যে বস্তুর কথা বলছে, পর্দায় ঠিক সেই মুহূর্তেই সেই বস্তুটি সক্রিয় থাকতে হবে (যেমন: "কম্পিউটার থেকে চোখ না তুলে" বলার মুহূর্তে ল্যাপটপেই চোখ থাকতে হবে, অন্য জায়গায় নয়)।
-    - কোনো শট বা কার্ড ১০-১২ সেকেন্ডের বেশি স্থির থাকবে না; দীর্ঘ শিক্ষামূলক বা দার্শনিক উপসংহারকে (ক) আত্মোপলব্ধি অ্যানিমেশন, (খ) তুলনা কার্ড, ও (গ) ফলো CTA কার্ড—এই ৩টি পাঞ্চি অংশে বিন্যস্ত করতে হবে।
-
----
-
-## ৪. মোড ২: কাইনেটিক মোশন গ্রাফিক্স ও প্রমো ইঞ্জিনের নিয়মাবলী (Mode 2 Guidelines)
-
-1. **৩টি কোর কালার থিম (Three Vibrant Color Themes)**:
-   - **Dark Emerald Forest (`#072B20`)**: হুক, ড্রামাটিক সমস্যা বা আউট্রো সিন।
-   - **Mint Cream (`#F0FDF4` / `#E8F5E9`)**: তথ্যবহুল কার্ড, ব্যাখ্যা ও ফ্লো।
-   - **Radiant Vivid Green (`#22C55E` / `#27D050`)**: প্রবৃদ্ধি, সফলতা, সমাধান ও অ্যাকশন।
-2. **ভিজ্যুয়াল লেয়ারিং (Persistent Hierarchy)**:
-   - **লেয়ার ১ (Background)**: সলিড ব্যাকগ্রাউন্ড কালার + ভাসমান ডট-গ্রিড টেক্সচার (`DotGridBackground`).
-   - **লেয়ার ২ (Header)**: উপরে ব্র্যান্ডের নাম ও মিনি লোগো (`BrandHeader`).
-   - **লেয়ার ৩ (Corner Watermark)**: ডানদিকের নিচের কোণায় ব্র্যান্ডের আইকন (`CornerWatermark`).
-   - **লেয়ার ৪ (Center Stage)**: স্ক্রিপ্টের মেটাফর অনুযায়ী অ্যানিমেটেড কার্ড, ফোন মকআপ বা ভেক্টর দৃশ্য।
-   - **লেয়ার ৫ (Bottom Caption Pill)**: নিচে ডার্ক ক্যাপশন ক্যাপসুল (`rgba(0,0,0,0.85)`), যাতে মূল কিওয়ার্ডগুলো নিয়ন গ্রিন (`#27D050`) রঙে হাইলাইটেড থাকে (`BottomCaptionPill`).
-
----
-
-## ৫. অডিও ও ভয়েসওভার নিয়ম (Strict 3-Tier Audio Hierarchy)
-
-ভিডিও তৈরির সময় অডিও ও ভয়েসওভার নির্ধারণে নিচের ৩টি ধাপ ক্রমানুসারে (Priority Order) কঠোরভাবে অনুসরণ করতে হবে:
-
-1. **অগ্রাধিকার ১ (Priority 1: ব্যবহারকারীর নিজস্ব অডিও / ভয়েস)**:
-   - ব্যবহারকারী যদি কোনো অডিও ফাইল (`voice.mp3` বা নিজস্ব রেকর্ডিং) এবং ঐচ্ছিক SRT সাবটাইটেল প্রদান করে, তবে কোনো এআই ভয়েস না বানিয়ে সরাসরি সেই নিজস্ব অডিও ফাইলটি টাইমলাইনে সিঙ্ক করতে হবে।
-
-2. **অগ্রাধিকার ২ (Priority 2: ব্যবহারকারীর কাছে API Key চাওয়া ও পছন্দের ইঞ্জিনে তৈরি)**:
-   - ব্যবহারকারী যদি কোনো অডিও ফাইল না দেয়, তবে ভিডিও তৈরির আগে ব্যবহারকারীকে স্পষ্টভাবে জিজ্ঞাসা করতে হবে:
-     *"আপনার কাছে কি কোনো এআই ভয়েস API Key আছে? (যেমন: ElevenLabs, Google Gemini, Cartesia, বা OpenAI?)"*
-   - ব্যবহারকারী যে প্রোভাইডারের API Key দেবে, সেই ইঞ্জিন ব্যবহার করে প্রিমিয়াম ও ইমোশনাল ভয়েস জেনারেট করতে হবে (`scripts/tts-engine.mjs --provider=<provider>`).
-
-3. **অগ্রাধিকার ৩ (Priority 3: ডিফল্ট বিল্ট-ইন ফলব্যাক ইঞ্জিন)**:
-   - ব্যবহারকারী যদি অডিও-ও না দেয় এবং কোনো API Key-ও না দেয়, তবে কাজ আটকে না রেখে স্বয়ংক্রিয়ভাবে স্কিলের ডিফল্ট বিল্ট-ইন ইঞ্জিন (`Edge Neural / Free TTS`) দিয়ে ভয়েস তৈরি করে পুরো ভিডিওর কাজ শেষ করতে হবে।
-   - প্রতিটি অডিও ক্লিপের দৈর্ঘ্য `ffprobe` দিয়ে নিখুঁত মেপে ফ্রেমে রূপান্তর করবে (`frames = Math.round(durationSec * fps)`).
-
----
-
-## ৫.১ ইন্টারঅ্যাক্টিভ ও ভাইরাল হুক ফিচারস (Interactive & Viral Engagement Suite)
-
-ভিডিওগুলোতে দর্শক ধরে রাখা ও সোশ্যাল মিডিয়ায় ভাইরাল হওয়ার জন্য বিশ্বমানের ৫টি ওপেন-সোর্স ভিডিও ফ্রেমওয়ার্কের আইডিয়া নিয়ে তৈরি এই নতুন ফিচারগুলো ইনপুট JSON-এ সহজেই ব্যবহারযোগ্য:
-
-1. **টপ রিটেনশন প্রগ্রেস বার (`TopProgressBar` — ViralForge inspired)**:
-   - JSON-এর রুটে `"progressBar": true` দিলেই ভিডিওর শীর্ষে (Top: 0) একটি স্লিক ২-৩ পিক্সেল নিয়ন বার চালু হয়।
-   - এটি দর্শকদের সাইকোলজিক্যালি শেষ পর্যন্ত ভিডিওটি দেখতে উদ্বুদ্ধ করে এবং ড্রপ-অফ রেট কমিয়ে দেয়।
-2. **অটোমেটেড ফ্রেম-সিঙ্কড সাউন্ড এফেক্টস (`autoSfx: true` — Product Launch Motion inspired)**:
-   - কোনো ম্যানুয়াল অডিও এডিটিং ছাড়া `build-story-timeline.mjs` স্বয়ংক্রিয়ভাবে ফ্রেম ক্যালকুলেট করে SFX বসায়:
-     - স্পিচ বাবল পপ হলে: `pop.wav` (ভলিউম `0.25`)
-     - সিন বা কার্ড ট্রানজিশন হলে: `whoosh.wav` (ভলিউম `0.18`)
-     - মাউস/বাটন ক্লিক হলে: `click.wav` (ভলিউম `0.32`)
-     - ইনফো কার্ড, মার্কার বা গুরুত্বপূর্ণ নোটে: `ding.wav` (ভলিউম `0.22`)
-     - ক্যাশ বা কাউন্টারের সময়: `cash.wav` (ভলিউম `0.28`)
-3. **ইউআই মাইক্রো-ইন্টারেকশনস (`interactiveCursor` & `countUp`)**:
-   - `"interactiveCursor": { "startX": 900, "startY": 1600, "targetX": 540, "targetY": 950, "clickFrame": 24, "label": "অর্ডার করুন" }`: স্ক্রিনে মাউস উড়ে এসে বাটনে ক্লিক করবে, সাথে ক্লিক রিপল ও শব্দ হবে।
-   - `"countUp": { "from": 0, "to": 50000, "prefix": "৳", "label": "মোট প্রবৃদ্ধি" }`: কিউবিক ইজিং দিয়ে লাইভ ওডোমিটার কাউন্টার চলবে।
-4. **ভক্স-স্টাইল পেপার কোল্যাজ ও মার্কার পেন (`TornPaperCard` & `MarkerHighlight` — Vox Director inspired)**:
-   - `"tornPaperCard": { "badge": "গোপন রিপোর্ট", "title": "...", "points": ["...", "..."] }`: ছেঁড়া কাগজের এজ ও স্কচ টেপসহ ড্রামাটিক ইনফো কার্ড।
-   - `"markerHighlight": { "text": "দ্বিগুণ লাভ", "color": "#FDE047" }`: কি-ওয়ার্ডের নিচে রিয়েল-টাইম মার্কার পেনের কালার সোয়াইপ অ্যানিমেশন।
-5. **ওয়ান-টেক কন্টিনিউয়াস জুম (`oneTakeTransition` — onetake inspired)**:
-   - `"oneTakeTransition": { "enabled": true, "target": "phone", "zoomLevel": 1.85 }`: সিনের শেষ ফ্রেমগুলোতে ক্যামেরা হার্ড-কাট না দিয়ে নির্দিষ্ট অবজেক্টে স্মুথলি জুম-ইন হয়ে পরবর্তী সিনের জন্য মসৃণ ট্রানজিশন তৈরি করে।
-6. **লাইটওয়েট ভেক্টর পার্টিকেলস (`particleBurst`)**:
-   - `"particleBurst": { "type": "cash_rain" | "confetti" | "sparkles" }`: সফলতার মুহূর্তে স্ক্রিন জুড়ে পিওর ভেক্টর ব্লাস্ট।
-
----
-
-## ৫.২ সিনেমাটিক মোশন, সাউন্ড ও এডিটিং মাস্টারক্লাস (Advanced Motion, Sound & Cinematography Suite)
-
-হলিউড ও প্রিমিয়াম এজেন্সি লেভেলের প্রোডাকশনের জন্য নিচের আরও ৫টি অ্যাডভান্সড ফিচার স্কিলে সরাসরি যুক্ত করা হয়েছে:
-
-1. **স্মার্ট বিজিএম অটো-ডাকিং (`bgm.autoDucking` — RuiC-motion-reel inspired)**:
-   - JSON-এর রুটে `"bgm": { "src": "media/music.mp3", "volume": 0.32, "duckedVolume": 0.08, "autoDucking": true }` দিলেই ভয়েস চলাকালীন মিউজিক স্বয়ংক্রিয়ভাবে ৮%-এ নেমে যায় এবং ডায়লগ শেষ হলে মসৃণভাবে ৩২%-এ বুস্ট হয়।
-2. **২.৫ডি মাল্টি-প্লেন প্যারাল্যাক্স ডেপথ (`parallax: true` — parallax-doc inspired)**:
-   - সিনের ব্যাকগ্রাউন্ড রুম ধীরগতিতে সরবে (`drift * 0.35`) এবং ক্যারেক্টার মিডগ্রাউন্ডে থাকবে, যা ফ্ল্যাট ২ডি কার্টুনেও বাস্তব ক্যামেরার সিনেমাটিক থ্রিডি ডেপথ সৃষ্টি করে।
-3. **শটক্যাফট সিনেমাটিক ক্যামেরা অ্যাঙ্গেলস (`cameraAngle` — video-shotcraft-dsh inspired)**:
-   - `"cameraAngle": "dutch_left" | "dutch_right"`: চরিত্র যখন চরম দুশ্চিন্তা, ভয় বা বিপদে পড়ে, ক্যামেরা স্বয়ংক্রিয়ভাবে ৪.৫ ডিগ্রি হেলে যাবে (Dutch Tilt)।
-   - `"cameraAngle": "low_hero"`: সাফল্যের মুহূর্তে নিচ থেকে হিরো শট ফ্রেমিং।
-   - `"cameraAngle": "high_tension"`: তীব্র সাসপেন্সে ক্যামেরার হালকা ট্রেমর পালস ও জুম।
-4. **লাইভ ইলেকট্রিক ফ্লো লাইনস (Mode 2 Flow Steps — live-panel-skill inspired)**:
-   - ডেমো মোডে প্রসেস স্টেপগুলোর (`flowSteps`) মাঝে স্ট্যাটিক চিহ্নের বদলে নিয়ন বিদ্যুৎ কণা গড়িয়ে এক ধাপ থেকে অন্য ধাপে যাবে।
-5. **সিনেমাটিক এজ ভিনিয়েট (`cinematicOverlay: true` — claude-video-effects inspired)**:
-   - ভিডিওর কোণাগুলোতে মৃদু ডার্ক সিনেমাটিক ভিনিয়েট ব্যাকগ্রাউন্ডকে গভীর করে এবং কেন্দ্রীয় বিষয়বস্তু ও ক্যারেক্টারকে উজ্জ্বলভাবে ফুটিয়ে তোলে।
-
----
-
-## ৫.৩ সাস লেসন্স ও কাইনেটিক স্টোরিটেলিং স্যুট (Sus Lessons & Dynamic Narrative Suite)
-
-ইউটিউবের জনপ্রিয় গল্প ও শিক্ষামূলক চ্যানেলগুলোর (যেমন Sus Lessons, Vox, ইত্যাদি) মতো স্ক্রিপ্ট যাই হোক না কেন, প্রতিটি ন্যারেশনকে জীবন্ত ও আকর্ষণীয় করতে এই সার্বজনীন ফিচারগুলো অন্তর্ভুক্ত:
-
-1. **ডায়নামিক পেসিং নিয়ম (Fast B-Roll Pacing Rule)**:
-   - কখনোই একটি চরিত্রের ওপর একটানা ৫-৭ সেকেন্ডের বেশি স্থির ক্যামেরা রাখা যাবে না।
-   - যখনই ন্যারেশনে তারিখ, সময়, বিল, জরিমানা, খালি পকেট বা মেটাফর আসবে, ঠিক তখনই দৃশ্য ভেঙে বা প্রপ্স পরিবর্তন করে রিয়েল অ্যানিমেটেড অবজেক্ট দেখাতে হবে।
-
-2. **সার্বজনীন অ্যানিমেটেড প্রপ্স লাইব্রেরি (Universal Dynamic Props)**:
-   - `calendar`:
-     ```json
-     "prop": {
-       "type": "calendar",
-       "month": "চলতি মাস",
-       "startDay": 1,
-       "endDay": 20,
-       "markerCircle": true,
-       "calendarTitle": "২০ তারিখেই পকেট ফাঁকা!"
-     }
-     ```
-     ক্যালেন্ডারের তারিখ ১ থেকে ২০ পর্যন্ত ফ্লিপ করে লাল কালির মার্কার বৃত্ত আঁকা হবে।
-   - `bill_receipt`:
-     ```json
-     "prop": {
-       "type": "bill_receipt",
-       "billTitle": "বাড়িভাড়ার বকেয়া রসিদ",
-       "billNumber": "RENT-DUE #22",
-       "billItems": [{ "label": "বাড়িভাড়া বকেয়া", "amount": "৳১৫,০০০" }],
-       "totalAmount": "৳১৫,০০০",
-       "stampText": "UNPAID / বকেয়া",
-       "stampColor": "#ef4444"
-     }
-     ```
-     থার্মাল পেপারের বিল ওপরে থেকে ড্রপ করবে এবং বিকট শব্দে "UNPAID" রাবার স্ট্যাম্প পড়বে।
-   - `leaky_bucket`:
-     ```json
-     "prop": {
-       "type": "leaky_bucket",
-       "waterInflowLabel": "মাসিক বেতন ৳৭০,০০০",
-       "leaksLabel": "১০টি অদৃশ্য ফুটো (অপচয়)"
-     }
-     ```
-     উপরের পাইপ থেকে পানি পড়বে কিন্তু বালতির পাশের ফুটোগুলো দিয়ে অবিরাম পানি ফিনকি দিয়ে বের হবে।
-   - `credit_card_swipe`:
-     ```json
-     "prop": {
-       "type": "credit_card_swipe",
-       "cardStatus": "DECLINED",
-       "cardStatusText": "লিমিট শেষ! কার্ড রিজেক্টেড"
-     }
-     ```
-     টার্মিনালে কার্ড সোয়াইপ হবে এবং লাল আলো জ্বলে "DECLINED" দেখাবে।
-   - `empty_pocket`:
-     ```json
-     "prop": {
-       "type": "empty_pocket",
-       "title": "পকেট পুরোপুরি গড়ের মাঠ!"
-     }
-     ```
-     প্যান্টের পকেট উল্টে ধুলো ওড়া এবং ০ টাকার ব্যালেন্স দেখানো।
-
-3. **কাইনেটিক অ্যাকশন পোজ (Kinetic Action Poses)**:
-   - `head_in_hands`: কপালে/মাথায় দুই হাত দিয়ে চরম দুশ্চিন্তা ও মানসিক চাপে কাঁপানো।
-   - `writing_pen`: ডায়েরি বা নোটে কলম দিয়ে অবিরাম হিসেব বা বাজেট লেখার জীবন্ত হাত নাড়ানোর লুপ।
-   - `walking`: স্ক্রিনে পা ফেলে ফিজিক্যালি হেঁটে একপাশ থেকে অন্য ডেস্কে যাওয়া।
-   - `using_computer`: স্ক্রিনের আলো মুখে ফেলে কিবোর্ডে আঙুল দিয়ে টাইপ করা।
-   - `counting_money`: হাত দিয়ে নোটের বান্ডিল গুনে এগিয়ে দেওয়া।
-   - `drinking_tea`: চায়ের কাপ হাতে ধরে চুমুক দেওয়া।
-
-৪. **৫.৪ সিনেমাটিক ক্যামেরা, ডায়নামিক পোজ ও মাইক্রো-ইমোশন স্যুট (Cinematic Director Engine)**:
-   - **Cinematic Camera Motion (`cameraMotion`)**:
-     - `slow_push`: পুরো দৃশ্যে স্লো জুম-ইন ($1.0 \to 1.15$), আবেগ ও আকর্ষণ বৃদ্ধির জন্য।
-     - `slow_pull`: স্লো জুম-আউট ($1.14 \to 1.0$), বাস্তবতা বা নিঃসঙ্গতা প্রকাশের জন্য।
-     - `dramatic_zoom`: আকস্মিক ইমোশনাল পাঞ্চ ($1.0 \to 1.28$ in 24 frames)।
-     - `pan_left` / `pan_right`: ক্যামেরার অনুভূমিক ড্রাফট ($45\text{px} \to -45\text{px}$)।
-   - **Camera Shot Types (`cameraShot`)**:
-     - `close_up`: নাটকীয় ক্লোজ-আপ ফ্রেম ($1.38\times$ স্কেল, বুক ও মুখ ফোকাস)। তীব্র আবেগ, কান্না বা বিশ্বাসঘাতকতার জন্য।
-     - `wide`: ওয়াইড শট ($0.92\times$ স্কেল)। পরিবেশ ও স্থানিক অবস্থা বোঝাতে।
-     - `medium`: স্ট্যান্ডার্ড কোমর-থেকে-মাথা ভিউ।
-   - **Mid-Scene Dynamic Pose Transitions (`poseSequence`)**:
-     - কখনো পুরো দৃশ্যে ক্যারেক্টারকে একটিমাত্র পোজে স্থির রাখবেন না। কথার সময় অনুযায়ী অ্যাকশন বদলাবেন:
-       ```json
-       "poseSequence": [
-         { "pose": "standing", "atSecond": 0 },
-         { "pose": "holding_phone", "atSecond": 2.5 },
-         { "pose": "head_in_hands", "atSecond": 6.0 }
-       ]
-       ```
-   - **Micro-Emotion Particle FX (`emotionEffect`)**:
-     - `tears`: চোখের কোণ বেয়ে অবিরত অশ্রু গড়িয়ে পড়ার অ্যানিমেশন (শোক, প্রবাসের কষ্ট, অবহেলা)।
-     - `sweat`: ৫০ ডিগ্রি রোদে কাজের সময় বা চরম উদ্বেগে কপাল বেয়ে ঘামের ফোঁটা পড়া।
-     - `sigh`: হতাশা বা ক্লান্তিতে মুখ দিয়ে নিঃশ্বাসের ধোঁয়া বা দীর্ঘশ্বাসের মেঘ বের হওয়া।
-     - `shock_lines`: মাথায় হঠাৎ চড়ক গাছ বা তীব্র ধাক্কায় শক লাইনের স্পার্ক।
-   - **Walk-in Entry (`walkIn`)**:
-     - `walkIn: "left"` অথবা `"right"` দিলে ক্যারেক্টার বাইরে থেকে হেঁটে ফ্রেমে প্রবেশ করবে।
-   - **Atmospheric Lighting Mood (`lightingMood`)**:
-     - `harsh_sun`: ৫০ ডিগ্রি মরুর প্রখর রোদের তাপ ও হিট শিমার (হলুদ-অ্যাম্বার আভা)।
-     - `melancholy_night`: রাতের একাকীত্ব ও নিঃসঙ্গতা (ডিপ কোল্ড ব্লু ভিনিয়েট)।
-     - `warm_golden`: আশা, মুক্তি ও পারিবারিক উষ্ণতা (গোল্ডেন গ্লো)।
-     - `tense_red`: চরম দ্বন্দ্ব ও ইমার্জেন্সি (রেড ড্রামাটিক আভা)।
-
-৫. **৫.৫ SobEUlto স্টাইল ইমোশনাল ড্রামা ও বুক ফিলোসফি স্যুট (SobEUlto Storytelling Suite)**:
-   - **Torn Paper Quote Banner (`tornPaperQuote` অথবা `dialogueStyle: "torn_paper"`)**:
-     - সাধারণ কার্টুন বাবলের বদলে ছেঁড়া কাগজের ভিন্টেজ স্ট্রিপে গভীর ডায়ালগ বা কোটেশন (যেমন: *"তুমি গুনছিলে কত টাকা গেল… আমি গুনছিলাম কতজন দাঁড়াল।"*)।
-     - স্পিকারের সার্কুলার অবতার ব্যাজ (মিতালি, তাপস বা কাস্টম মুখাবয়ব), নাম ও ভূমিকা ট্যাগ।
-     - বোল্ড বাংলা টাইপোগ্রাফির সাথে কী-ওয়ার্ড হাইলাইট (যেমন: `highlightWords: ["কত টাকা গেল", "কতজন দাঁড়াল"]`)।
-   - **Persistent Top Hook Strip (`stickyHook`)**:
-     - ভিডিওর উপরে ডার্ক ফ্রস্টেড ট্রাঞ্জলুসেন্ট বার, যা দর্শকের কৌতুহল ধরে রাখে (যেমন: `badge: "বাস্তব গল্প"`, `hook: "ফার্স্ট বয় ছিল... এখন জেরক্স করে?"`)।
-   - **Wisdom Takeaways Breakdown (`prop: { type: "wisdom_takeaway" }`)**:
-     - বই বা দর্শনের ৩টি মূল সূত্র সিকোয়েন্সিয়ালি নম্বর কার্ড (০১, ০২, ০৩), আইকন ও টাইটেল সহ অ্যানিমেট হয়ে আসার ডেডিকেটেড নন-ফিকশন লেআউট।
-   - **Diegetic Story Metaphor Props**:
-     - `biscuit_tin_notes`: বিস্কুটের মেটালিক টিন, খোলা ঢাকনা এবং উপচে পড়া ৪৭টি "পরে দিও" চিরকুট।
-     - `xerox_machine`: মা তারা জেরক্স সাইনবোর্ড, গ্লাস বেডে সবুজ স্ক্যান লাইট অ্যানিমেশন, ও কিপ্যাড সহ বাস্তব ফটোকপিয়ার।
-     - `vintage_ledger`: লাল মলাটের ঐতিহ্যবাহী বাংলা হালখাতা / দেনা-পাওনার হিসাব খাতা।
-     - `certificate_frame`: দেওয়ালে বা ডেস্কে ঝোলানো কাঠের সোনালী ফ্রেমে স্কুলের ১ম স্থান সার্টিফিকেট।
-     - `money_stack`: ৫০০০/১০০০ টাকার ব্যান্ড লাগানো নোটের বান্ডিল ও সোনালী স্পার্কল।
-
-
----
-
-## ৫.৬ মাইক্রো-বিট ইঞ্জিন v5.0 (Micro-Beat Explainer & Rapid-Cadence Story Engine)
-
-ইউটিউব, ফেসবুক ও রিলসের শীর্ষ টেক টিউটোরিয়াল এবং অ্যানিমেটেড ব্যাখ্যামূলক ভিডিওর (যেমন ML ভাইয়া, Veritasium, Fireship) মূল জাদু হলো: **কোনো ফ্রেমই ৩–৫ সেকেন্ডের বেশি স্থির থাকে না; স্ক্রিপ্টে যা উচ্চারিত হয়, ঠিক সেই মুহূর্তে পর্দায় সেই অ্যানিমেশন বা অবজেক্ট সক্রিয় হয়।** v5.0 মাইক্রো-বিট ইঞ্জিনের মূল বৈশিষ্ট্য:
-
-1. **বাক্য ও ক্লজ স্তরে মাইক্রো-বিট বিভাজন (Strict 2.5s - 5.0s Pacing Rule)**:
-   - দীর্ঘ প্যারাগ্রাফকে কখনোই একটি একক ১৫–২০ সেকেন্ডের দৃশ্যে রাখা যাবে না।
-   - স্ক্রিপ্টকে ক্লজ ও ছোট ছোট বাক্যে ভেঙে প্রতিটি বিটের দৈর্ঘ্য **২.৫ থেকে ৫.০ সেকেন্ড (গড়ে ৩.৫ সেকেন্ড)** রাখা হয়।
-   - অটোমেটেড এআই ডিরেক্টর স্ক্রিপ্ট চালানো:
+3. **Priority 3: Built-In Edge Neural Engine (Default Free Fallback)**:
+   - If no audio file or external API key is provided, use the built-in Microsoft Edge Neural TTS engine:
      ```bash
-     python3 scripts/analyze-script-director.py --script=scripts/<name>.txt --out=scripts/<name>-input.json
+     node scripts/tts-engine.mjs --input=scripts/<name>-input.json --provider=edge
      ```
+   - Includes automatic language detection, retry backoff on 429 rate limits, and zero external costs.
 
-2. **ডায়নামিক ওয়ার্ড-সিঙ্কড মেটাফর ও অ্যাকশন প্রপ্স (Literal Narrative Action Props)**:
-   - `card_progress_fit`: ৩ মাস ধরে কষ্ট করে মডেল বানানোর গ্রোথ কার্ড, ব্যাজ ও গ্রেডিয়েন্ট প্রগ্রেস বার।
-   - `file_transfer_flight`: বন্ধুর কাছে ফাইল পাঠানোর প্যারাবোলিক ট্রাভেল আর্ক, জুপিটার নোটবুক আইকন ও টাইমার ব্যাজ।
-   - `daraz_browser_network`: ব্রাউজারে রিয়েল-টাইম টাইপিং সিমুলেশন ও ক্রোম DevTools Network ট্যাবে লাইভ রিকোয়েস্ট লিস্টিং।
-   - `restaurant_api_analogy`: টেবিল (ইউজার), ওয়েটার (API) এবং কিচেন (ব্যাকএন্ড মডেল) উপমা ডায়গ্রাম।
-   - `smartphone_api_json`: মোবাইল জব পোর্টাল ফর্ম, API গেটওয়ে ও কালার-কোডেড সিনট্যাক্স হাইলাইটেড JSON রেসপন্স এডিটর।
-   - `fastapi_pillars_swagger`: FastAPI-র ৪টি কোর পিলার (Fast, Async, Validation, Docs) ও ইন্টারেক্টিভ Swagger ডক্স।
-   - `punchline_freeze`: ডায়লগ বা হুক লাইনের সময় সিনেমাটিক ড্রপ-শ্যাডো ও কার্টুন ফ্রিজ-ফ্রেম।
-
-3. **প্রসিডিউরাল রোবট ম্যাসকট (`MascotRobot`)**:
-   - ইনপুট JSON-এ `"mascot": true` দিলে ভিডিওর ডানদিকের নিচের কোণে ফ্লোটিং কিউট রোবট ম্যাসকট উপস্থিত হয়।
-   - এটি স্মুথলি বাতাসে ভাসে (Sine wave hover), চোখের পলক ফেলে, হাত নেড়ে দর্শককে স্বাগত জানায় এবং চেস্টে থাকা নিউরাল নেট পালস করে।
-
-4. **১৬:৯ ল্যান্ডস্কেপ ও ৯:১৬ ভার্টিক্যাল ডুয়াল রেজোলিউশন অ্যাডাপ্টেশন**:
-   - ল্যান্ডস্কেপ (`1280x720` বা `1920x1080`): চরিত্র, ক্যানভাস ও টেক অ্যানিমেশন অনুভূমিকভাবে সুন্দর ব্যালেন্সে থাকে (`charScale: 1.15-1.25`, `bottom: 50`)।
-   - ভার্টিক্যাল (`1080x1920`): মোবাইল শর্টসে ক্যারেক্টার ও কার্ড উল্লম্বভাবে সাজানো হয় (`charScale: 1.75`)।
-
-5. **ক্যারেক্টার ও কন্টেক্সট পিল ব্যাজ**:
-   - ক্যারেক্টারের পরিচয় স্পষ্ট করতে তাদের নিচে ভাসমান ডার্ক ব্যাজ (`characterBadge: "রাফি"`, `secondaryBadge: "সাকিব"`).
-   - স্ক্রিনের উপরে বামে সিনের বিষয়বস্তু ও সময় নির্দেশ করতে স্ট্যাটাস পিল (`topPillBadge: { "icon": "⏱", "text": "৩ মাস", "color": "#f59e0b" }`).
----
-
+4. **Broadcast Audio Standards**:
+   - **Loudness Normalization**: All generated or imported voice tracks are normalized to ITU-R BS.1770-4 standards (`-16 LUFS`, `-2.0 dBTP`).
+   - **Auto BGM Ducking**: Background music automatically drops to `-14 dB` during speech (`duckedVolume: 0.08`) and smoothly rises to `0.32` during transitions (1.2s envelope).
 
 ---
 
-## ৫.৭ আন্তর্জাতিক ভ্লগ ও এডিটর স্কিলস ইন্টিগ্রেশন (Vlog-Pacing, Audio Ducking, Safe Zones & Caption Standards)
+## 8. Interactive, Motion Graphics & Cyber Utilities
 
-ভিডিও এডিটিংয়ের বিশ্বমানের স্ট্যান্ডার্ড (appariciojunior/video-editor-skills অনুসরণে) আমাদের ইঞ্জিনে অন্তর্ভুক্ত করা হয়েছে:
+### A. Viral Micro-Interaction Suite
+| Component | JSON Key | Visual Behavior |
+| :--- | :--- | :--- |
+| **Top Progress Bar** | `"progressBar": true` | Sleek 2–3px neon bar across top of screen (0% to 100%), boosting short-form completion rates. |
+| **Auto Sound Effects** | `"autoSfx": true` | Automatically inserts frame-accurate SFX: `pop.wav` (bubbles), `whoosh.wav` (transitions), `click.wav` (cursor clicks), `ding.wav` (cards/notes), `cash.wav` (payments). |
+| **Interactive Cursor** | `"interactiveCursor": { startX, startY, targetX, targetY, clickFrame, label }` | Mouse cursor glides across canvas, clicks button/card with animated ripple expansion and click SFX. |
+| **CountUp Ticker** | `"countUp": { from, to, prefix, suffix, label, position }` | Dynamic odometer counter animated with cubic ease-out and non-wrapping `tabular-nums`. |
+| **Torn Paper Card** | `"tornPaperCard": { badge, title, points: [], position }` | Vox-style ripped paper card with scotch tape, realistic shadows, and custom bullet points. |
+| **Marker Highlight** | `"markerHighlight": { text, color }` | Real-time fluorescent highlighter pen swipe beneath key phrases. |
+| **Particle Burst** | `"particleBurst": { "type": "confetti" \| "cash_rain" \| "sparkles" }` | Lightweight vector particle explosion celebrating success or launch milestones. |
+| **Sticky Hook Strip** | `"stickyHook": { badge, hook }` | Persistent frosted header banner retaining viewer curiosity throughout the scene. |
 
-1. **জাম্প-কাট অল্টারনেটিং ক্যামেরা জুমিং (Jump-Cut Zoom Alternation: $100\% \to 107.5\%$):**
-   - একই দৃশ্যপটে পরপর ক্লজ বা বাক্যের কাটে ক্যামেরা পর্যায়ক্রমে $100\%$ এবং $107.5\%$ স্কেলে অল্টারনেট করে (`jumpCutZoom: "alt_107"`), যা ভিডিওকে জাম্পি না বানিয়ে প্রফেশনাল মাল্টি-ক্যামেরা স্টুডিও লুক দেয়।
-   - যেকোনো নতুন ব্যাকগ্রাউন্ড বা স্থান পরিবর্তন হলে ক্যামেরা সবসময় $100\%$-এ রিসেট হয়।
-2. **পাঞ্চলাইন ড্রামাটিক জুম (115% Punch-In):**
-   - স্ক্রিপ্টের গুরুত্বপূর্ণ হুক, চমকপ্রদ তথ্য বা মোরাল পাঞ্চলাইনের সময় ক্যামেরা তাৎক্ষণিকভাবে $115\%$-এ জুম-ইন করে (`jumpCutZoom: "punch_115"`), এবং বাক্য শেষ হওয়ামাত্রই পূর্বের ফ্রেমে ফিরে আসে।
-3. **স্মুথ বিজিএম ডাকিং এনভেলপ (Smooth BGM Ducking Envelope: -14 dB & 1.2s Rise):**
-   - স্পিচ চলাকালীন ব্যাকগ্রাউন্ড মিউজিক সুনির্দিষ্টভাবে **-14 dB** নিচে নেমে যায় (`duckedVolume ≈ 0.08`), যাতে কণ্ঠস্বর শতভাগ স্পষ্ট থাকে।
-   - সিনের শেষ বা ট্রানজিশনের **০.৯ সেকেন্ড আগে** মিউজিক মসৃণভাবে ১.২ সেকেন্ড ধরে পূর্ণ ভলিউমে (`baseVolume ≈ 0.32`) ওঠে এবং পরবর্তী বাক্য শুরুর সাথে সাথে ১.০ সেকেন্ডে নিচে নেমে আসে।
-4. **ক্যাপশন ও টেক্সট সেফ-জোন প্রোটোকল (Caption-Safe & Face-Safe Zones):**
-   - স্ক্রিনের নিচের ২৫০px এলাকা (`bottom: 0` থেকে `260px`) শুধুমাত্র কারাওকে ক্যাপসুল সাবটাইটেলের জন্য সংরক্ষিত।
-   - বিরামচিহ্ন যাতে একা ভেঙে নিচের লাইনে না যায় তার জন্য প্রতিটি শব্দে `whiteSpace: "nowrap"` এবং ক্যাপশন ব্যান্ডের জন্য `textWrap: "pretty"` প্রযোজ্য।
-   - একটি ক্যাপশন লাইনে সর্বোচ্চ **৪২টি অক্ষর (Max 42 Chars)** এবং স্ক্রিনে ন্যূনতম **০.৯ সেকেন্ড** দৃশ্যমান থাকে।
-5. **ব্রডকাস্ট অডিও লাউডনেস নর্মালাইজেশন (-16 LUFS / -2.0 dBTP):**
-   - প্রতিটি ভয়েস ট্র্যাক স্বয়ংক্রিয়ভাবে ITU-R BS.1770-4 স্ট্যান্ডার্ড অনুযায়ী `-16 LUFS` লাউডনেস এবং `-2.0 dBTP` পিক লেভেলে নর্মালাইজ করা হয়।
-
----
-
-## ৫.৮ iArt Motion Skills: প্রগ্রেসিভ ডায়াগ্রাম রিভিল, লাইভ চার্ট ও মেসেঞ্জার স্টোরি (iArt Motion Integration)
-
-মোশন গ্রাফিক্সের আন্তর্জাতিক মানদণ্ড (iart-ai/motion-skills অনুসরণে) আমাদের ইঞ্জিনে যুক্ত করা হয়েছে:
-
-1. **প্রগ্রেসিভ ফ্লো ডায়াগ্রাম (`progressive_flow_diagram`):**
-   - **৩-ধাপের ডিসক্লোজার অনুক্রম:** প্রথমে নোডগুলো এন্টার করে ($0.15s$ স্টেপ) $\to$ কানেক্টর ড্র হয় $\to$ লেবেল ও সাবলেবেল পপ-ইন করে।
-   - **ফোকাস + কনটেক্সট ডিমিং:** যে নোড নিয়ে কথা বলা হচ্ছে (`highlight: true`), সেটি সাইবার নিয়ন গ্লো (`#38bdf8`) ছড়ায় এবং বাকি নোডগুলোর অপাসিটি $0.38$-এ ডিম হয়ে যায়।
-   - **মার্চিং ড্যাশ ও ট্রাভেলিং ডেটা প্যাকেট:** নোডের মাঝের লাইনগুলোতে অবিরাম এনার্জি ডেটা প্যাকেট চলাচল করে, যা রিয়েল-টাইম সিস্টেমের অনুভূতি দেয়।
-2. **লাইভ অ্যানিমেটেড ডেটা চার্ট (`animated_data_chart`):**
-   - **বেসলাইন ড্রপ গ্রোথ:** প্রতিটি বার নিচ থেকে ওপরের দিকে `cubic-bezier(0.22, 1, 0.36, 1)` কার্ভে মসৃণভাবে বাড়ে।
-   - **ট্যাবুলার নিউমেরিক ভ্যালু ট্র্যাকার:** বাড়ে মান বাড়ার সাথে সাথে সংখ্যার ফ্রেম কাঁপন (jitter) রোধ করতে `fontVariantNumeric: "tabular-nums"` বাধ্যতামূলক।
-   - **উইনার বার হাইলাইট:** সবচেয়ে দ্রুত বা বিজয়ী বারটি বিশেষ নিয়ন পালস এবং ব্যাজ (`#06b6d4` / `WINNER`) সহ সবার নজর কাড়ে।
-3. **এন্ড-টু-এন্ড সিকোয়েনশিয়াল মেসেঞ্জার (`chat_story_messenger`):**
-   - **পপ-ইন বাবুল ফ্লো:** বাম ও ডান প্রান্ত থেকে ব্যবহারকারী ও অপর পক্ষের চ্যাট বাবুলগুলো স্ট্যাগার্ড স্কেল-আপ ট্রানজিশনে স্ক্রিনে আসে।
-   - **লাইভ ৩-ডট টাইপিং ইন্ডিকেটর:** নতুন মেসেজ প্রবেশের ঠিক পূর্বে ওয়েভ সাইনোসয়েডাল ৩-ডট বাউন্সিং বাবল দেখায়।
-   - **মেসেজ ডেলিভারি ব্লু টিক্স:** মেসেজ ডেলিভারির সাথে সাথে স্মুথ ডাবল ব্লু টিক আইকন রিভিল হয়।
+### B. Zero-Model Advanced Motion Graphics & Cyber Suite (v5.2)
+100% self-contained in code (zero PyTorch, zero external neural models, zero heavy downloads):
+| Component / Utility | JSON Key / Command | Capabilities & Visual Behavior |
+| :--- | :--- | :--- |
+| **Mathematical Beat-Syncing** | `"bpm": 120` (in timeline or scene) | Quantizes scene cuts, card reveals, and text pops to music BPM via `snapToBeat` and `calculateBeatTiming`. Prevents visual drift across 60s timelines. |
+| **Cyberpunk HUD Overlay** | `"cyberHud": { showTimecode, showWaveform, showCrosshair, title }` | Technical corner reticles, REC status indicator, SMPTE frame-accurate timecode (`HH:MM:SS:FF`), and dynamic audio visualizer waveform bars. |
+| **Kinetic 3D Typography** | `"kineticText": { text, animation, bpm }` | 4 procedural text animations: `3d_flip` (perspective flip on X-axis), `stagger_wave` (letter-by-letter vertical wave), `blur_snap` (instant snap from gaussian blur), and `neon_pulse` (BPM-pulsing outer glow). |
+| **Single-Take Traveler Guide** | `"traveler": { waypoints: [{ frame, x, y, label }] }` | Glowing navigational guide orb that travels smoothly between waypoints with glowing trailing rings and breadcrumb labels, guiding viewer eyes across complex screens. |
+| **Continuous Morphing Shape** | `"continuousMorph": { stages: [{ frame, shape: "pill" \| "card" \| "panel", title }] }` | Spring-based morphing container seamlessly interpolating between Pill $\to$ Card $\to$ Panel shapes without jarring cuts. |
+| **Pure CSS Device Mockups** | `"deviceMockup": { type: "iphone" \| "browser" \| "pos_terminal", title, screenshotSrc }` | Vector-rendered hardware mockups: iPhone with Dynamic Island & home indicator, macOS/Chrome browser window with URL pill & controls, and retail POS cash terminal. |
+| **Transparent Alpha Video** | `npm run render:alpha` / `npm run render:alpha-prores` | Renders composition with transparent background (`AlphaOverlay`) into WebM VP9 with alpha channel or ProRes 4444 for drag-and-drop B-roll overlays in CapCut, Premiere, and DaVinci. |
 
 ---
 
-Progress Checklist:
-- [ ] **Step 1 (Plan & Dynamic Analysis)**: Analyze script deeply — detect Environment (custom background setting), Character Cast (count, distinct ages, attire, strictly no cloned glasses), Emotional Tone (screenShake only for sudden shock, max 1.2s), and select Mode (Story vs Promo).
-- [ ] **Approval Gate 1**: Present Scene Plan & Metaphor Table to user. **Do not write code until user says "yes" / "go".**
-- [ ] **Step 2 (Synthesize)**: Generate or update topic-specific vector components and `timeline.json`.
-- [ ] **Step 2.5 (Validate)**: Mandatory pre-release self-check. Render keyframes via `npx remotion still` and inspect with `read_file`.
-- [ ] **Approval Gate 2**: Show still frame previews to user. Ask: *"Ready to render full video?"*
-- [ ] **Step 3 (Execute)**: Render MP4 via Remotion and copy to `~/Downloads` and `~/Desktop`.
+## 9. Safe-Zone, Formatting & Cadence Standards
+
+1. **Caption Safe-Zone (Bottom 260px)**:
+   - The region from `bottom: 0` to `260px` is strictly reserved for the karaoke `SubtitlePill`.
+   - Never position interactive cards, counters, charts, or markers with `bottom < 280px` or `top > 1300px` in vertical 9:16 layout.
+2. **Text Wrapping & Typography**:
+   - Individual words and punctuation must utilize `whiteSpace: "nowrap"` to avoid widow punctuation marks (`?`, `!`, `।`) breaking onto separate lines.
+   - Maximum 42 characters per line; minimum 0.9s duration on screen.
+3. **Pacing & Card Retention (Max 8–12s Rule)**:
+   - Never freeze a static card or graphic on screen for 20–40 seconds.
+   - Divide lengthy conclusions or takeaways into 3 punchy sequential scenes:
+     1. Emotional realization / character beat (8–10s)
+     2. Comparison breakdown card (10–12s)
+     3. Follow / Subscribe CTA card (6–8s)
+4. **Camera Framing & Zoom Cadence**:
+   - *Alternating Jump-Cut Zoom*: Alternate camera scale between $100\%$ and $107.5\%$ (`jumpCutZoom: "alt_107"`) on sentence transitions within the same scene. Reset to $100\%$ on environment changes.
+   - *Punchline Zoom*: Punch in to $115\%$ (`jumpCutZoom: "punch_115"`) on pivotal climax words.
 
 ---
 
-## ৭. প্রগ্রেসিভ ডিসক্লোজার রেফারেন্স (Progressive Disclosure)
+## 10. The 22 Golden Gotchas (Avoid Common Failures)
 
-অতিরিক্ত বিস্তারিত গাইডলাইনের জন্য প্রয়োজন অনুযায়ী নিচের ফাইলগুলো পড়ুন:
-- কার্টুন স্ক্রিপ্টিং ও ডায়লগ লেখার জন্য: `read_file` -> `references/bengali-cartoon-script-writer.md`
-- প্রমো মোশন রেফারেন্স অ্যানালাইসিস: `read_file` -> `references/promo-reference-analysis.md`
-- রিমোশন গভীর আর্কিটেকচার নির্দেশিকা: `read_file` -> `references/remotion-video-director.md`
-- ফুল প্রোডাকশন মাস্টার গাইডলাইন: `read_file` -> `references/MASTER-GUIDELINES.md`
-
----
-
-## ৮. গটচাস ও সাধারণ ভুলের সমাধান (Gotchas Section)
-
-- **Gotcha 1 (Ghost Subtitles)**: কখনো স্ট্যাটিক `word-timestamps.json` থেকে সাবটাইটেল পড়বেন না। সাবটাইটেল সবসময় বর্তমান স্ক্রিপ্ট ও সিন ডিউরেশন থেকে ডাইনামিক্যালি রেন্ডার হতে হবে।
-- **Gotcha 2 (Duplicate Text)**: স্পিচ বাবল বা কিওয়ার্ড কার্ড স্ক্রিনে থাকলে নিচের ক্যাপশন পিল অবশ্যই হাইড রাখতে হবে।
-- **Gotcha 3 (Bald Hairline Glitch)**: ক্যারেক্টারের চুলে কখনোই মাথার খুলির ক্রিসেন্ট দাগ উঁকি দিতে দেওয়া যাবে না; সলিড হেয়ার ক্যাপ দিয়ে মাথার ত্বক সম্পূর্ণ আবৃত থাকবে।
-- **Gotcha 4 (Generic Asset Cloning)**: নতুন কোনো স্ক্রিপ্টে অপ্রাসঙ্গিক পুরনো আইকন ব্যবহার করবেন না। প্রতিটি বিষয়ের জন্য উপযুক্ত নতুন ভেক্টর তৈরি করুন।
-- **Gotcha 5 (Mismatched Backgrounds)**: গল্পের প্রেক্ষাপট কাপড়ের দোকান বা রিটেল শপ হলে কখনো অফিস স্কাইস্ক্র্যাপার ব্যাকগ্রাউন্ড লোড করবেন না। স্ক্রিপ্ট অনুযায়ী ব্যাকগ্রাউন্ড তৈরি করুন।
-- **Gotcha 6 (Clone Face Syndrome)**: একাধিক ক্যারেক্টারকে কখনো একই গোল চশমা ও ফেস প্রিসেট দেবেন না। বয়স, গোঁফ, চুল ও পোশাকে বৈচিত্র্য রাখুন।
-- **Gotcha 7 (10-15s Persistent Screen Shake)**: কখনো কোনো দৃশ্যে একটানা ১০-১৫ সেকেন্ড স্ক্রিন কাঁপাবেন না। ঝাঁকুনি লাগলেও তা সর্বোচ্চ ১.০-১.২ সেকেন্ডেই ডিকে হয়ে স্থির হয়ে যেতে হবে। সাধারণ কথায় ক্যামেরা ১০০% স্থির থাকবে।
-- **Gotcha 8 (Dual Mouth Flapping)**: দুই চরিত্রের দৃশ্যে কখনোই দুজন মানুষের মুখ একসাথে নড়তে দেওয়া যাবে না; যে কথা বলছে শুধুমাত্র তারই মুখ নড়বে (`isSpeaking: true`), অন্যজন শান্ত ভঙ্গিমায় মুখ বন্ধ করে শুনবে।
-- **Gotcha 9 (Narrator Mouth Flapping Disaster)**: যখন কথক বা ব্যাকগ্রাউন্ড ভয়েসওভার কোনো ঘটনা বর্ণনা করছে, তখন ক্যারেক্টারদের মুখ কখনোই নড়তে দেওয়া যাবে না। ক্যারেক্টারের মুখ শুধু তাদের নিজস্ব প্রথম পুরুষের উক্তির (`speechBubbles`) সময় নড়বে, বাকি সময় মুখ পুরোপুরি বন্ধ থাকবে।
-- **Gotcha 10 (Character Role & Dialogue Mixup)**: একই দৃশ্যে একাধিক চরিত্র থাকলে কখনো ভুল চরিত্রে সংলাপ প্লেস করবেন না। কর্মচারীর সংলাপ কখনো কাস্টমারের পোশাকে থাকা ক্যারেক্টারকে দিয়ে বলাবেন না। চরিত্রের সংলাপ পরিবর্তনের সাথে সাথে ক্যামেরা কাট বা দৃশ্য বিভাজন করুন।
-- **Gotcha 11 (Nautilus Download Confusion)**: টার্মিনাল রেন্ডার ব্রাউজার ডাউনলোড বারে দেখায় না। রেন্ডার শেষে ফাইলটি সবসময় ব্যবহারকারীর `~/Downloads/` এবং `~/Desktop/` ডিরেক্টরিতে কপি করে দিন।
-- **Gotcha 12 (One-off Script Clutter)**: নতুন কোনো স্ক্রিপ্ট আসলে কখনো রেন্ডম `build-custom-timeline.mjs` জাতীয় ফাইল বানাবেন না। সবসময় স্ট্যান্ডার্ড `scripts/story-input.json` লিখে ইউনিভার্সাল `node scripts/build-story-timeline.mjs --input=scripts/story-input.json` চালাবেন। বাস্তব রেফারেন্সের জন্য `examples/` ফোল্ডার দেখুন।
-- **Gotcha 13 (Dual Aspect Ratio Single-Pass Workflow)**: ৯:১৬ (Vertical) এবং ১৬:৯ (Landscape) এর জন্য কখনোই আলাদা প্রজেক্ট বা আলাদা টাইমলাইন তৈরি করবেন না। `Root.tsx`-এ উভয় কম্পোজিশন রেজিস্টার করা আছে এবং সিন কম্পোনেন্টগুলো অটো-অ্যাডাপ্টিভ (`width > height` লজিক দিয়ে স্বয়ংক্রিয়ভাবে খাপ খায়)। ভিডিও বানানোর সময় একটি একক টাইমলাইন তৈরি করলেই দুটি রেশিও স্বয়ংক্রিয়ভাবে প্রস্তুত হয়ে যায় এবং `npm run render:both` কমান্ড দিয়ে একসাথেই উভয় রেশিও রেন্ডার করা যায়।
-- **Gotcha 13 (40-50s Frozen Outro Card Disaster)**: গল্পের উপসংহার বা মোরাল দীর্ঘ হলে কখনো পুরো ৪০-৫০ সেকেন্ড জুড়ে একটিমাত্র কার্ড ফ্রিজ করে রাখবেন না। দর্শক ৩-৫ সেকেন্ড পরই বোর হয়ে স্ক্রোল করে দেবে। সবসময় দীর্ঘ সমাপ্তিকে (ক) ক্যারেক্টার আত্মোপলব্ধি অ্যানিমেশন, (খ) তুলনা ইনফো-কার্ড, এবং (গ) আউটরো CTA কার্ড—এই ৩টি ডায়নামিক শটে ভাগ করবেন।
-- **Gotcha 14 (Seated Floating & Bouncy Bobbing)**: বসা অবস্থায় (`isSeated`, `sitting_desk`, `sitting_stool`, `dining_table`, `using_computer`) ক্যারেক্টার কখনোই স্ক্রিনে উপর-নিচ (`translateY`) লাফালাফি করবে না। চেয়ার বা টুলে বসার সময় বডি ১০০% স্থির ও নোঙ্গর করা থাকবে (`breathY = 0`)। দাঁড়িয়ে থাকার সাধারণ সময়েও অতিরিক্ত বাউন্স নিষিদ্ধ; ব্রিদিং হবে অতি সূক্ষ্ম ($\le 0.8\text{px}$)।
-- **Gotcha 15 (Rigid Cutout Illusion & Locomotion)**: ক্যারেক্টারকে যেন কোনো স্থির স্টিল কাট-আউট মনে না হয়। হাঁটা-চলা বা অ্যাক্টিভিটির সময় হিপ জয়েন্ট থেকে পায়ের রোটেটিং সুইং (`±20°`), বিপরীত হাতের সুইং এবং প্রতিটি ধাপের রিদম অনুযায়ী ন্যাচারাল স্টেপ বাউন্স (`walkBob`) প্রয়োগ করুন। দৃশ্যে প্রবেশ বা স্থানান্তরের জন্য Remotion-এর `interpolate` ব্যবহার করে অনুভূমিক ট্রাভেল পাথ তৈরি করুন।
-- **Gotcha 16 (Subtitle Zone & Overlay Collisions)**: স্ক্রিনের নিচের ২৫০px এলাকা (`bottom: 0` থেকে `260px`) কঠোরভাবে কারাওকে `SubtitlePill`-এর জন্য সংরক্ষিত। কোনো `markerHighlight`, ইনফো কার্ড বা কাউন্টার কখনোই `bottom < 280px` প্লেস করবেন না। মার্কার হাইলাইট ও কার্ড সবসময় হেডারের নিচে বা মকআপের উপরে (`position: { "top": 440-480 }`) প্লেস করবেন, যাতে সাবটাইটেলের সাথে কোনো অবস্থাতেই ওভারল্যাপ না ঘটে।
+- **Gotcha 1 (Ghost Subtitles)**: Never read timestamps from static leftover files. Derive subtitles dynamically from the current scene narration and duration.
+- **Gotcha 2 (Duplicate Text Collision)**: Hide bottom caption pill whenever a speech callout bubble or full-size center card is active on screen.
+- **Gotcha 3 (Bald Crescent Hairline)**: Ensure avatar hair geometry includes a solid skull cap concealing forehead scalp curves.
+- **Gotcha 4 (Generic / Unrelated Icons)**: Never reuse irrelevant store icons for specialized topics (e.g. courier COD, fitness equipment, or cyber security). Design bespoke vector SVGs.
+- **Gotcha 5 (Mismatched Backgrounds)**: Do not default to office skyscrapers when the script narrates a gym, retail store, or rural setting.
+- **Gotcha 6 (Clone Face Syndrome)**: Never duplicate faces or glasses across multiple characters. Differentiate ages, facial features, and attire.
+- **Gotcha 7 (Continuous Screen Shakes)**: Trembles and shakes must strictly decay within 1.0–1.2 seconds (30–36 frames). Never sustain vibrations throughout a scene.
+- **Gotcha 8 (Dual Mouth Flapping)**: In two-character dialogues, only the active speaker flaps their mouth (`isSpeaking: true`). The listener stays closed.
+- **Gotcha 9 (Narrator Mouth Flapping)**: When a third-person narrator speaks, all on-screen character mouths must remain completely closed.
+- **Gotcha 10 (Dialogue Role Mixup)**: Never assign an employee's line to a customer avatar. Cut camera angles dynamically when speakers change.
+- **Gotcha 11 (Terminal Render Confusion)**: CLI renders do not show in browser download bars. Always copy finished MP4s to `~/Downloads/` and `~/Desktop/`.
+- **Gotcha 12 (One-off Script Sprawl)**: Never create random ad-hoc `.mjs` scripts. Always use the universal `scripts/build-story-timeline.mjs`.
+- **Gotcha 13 (Dual Aspect Ratio Single Timeline)**: Both 9:16 and 16:9 compositions are pre-registered in `Root.tsx`. Components adapt automatically via `width > height`.
+- **Gotcha 14 (Frozen Outro Card Trap)**: Break 40-second outro cards into 3 rapid dynamic beats (Realization $\to$ Summary $\to$ CTA).
+- **Gotcha 15 (Seated Character Bobbing)**: Characters seated at desks or tables must have `breathY = 0` to prevent bouncing on chair cushions.
+- **Gotcha 16 (Stiff Cutout Appearance)**: Apply leg swing ($\pm 20^\circ$) and natural counter-arm bob during locomotion and walking sequences.
+- **Gotcha 17 (Overlay Collisions with Subtitles)**: Center stage cards must reside between `top: 360` and `top: 1040`. Never overlap bottom subtitle zone (`bottom: 0` to `260px`).
+- **Gotcha 18 (Sudden BGM Jumps)**: Always apply smooth linear or curved volume envelopes for music ducking.
+- **Gotcha 19 (Over-Zooming on Cuts)**: Always reset camera scale to 100% on scene changes before applying micro-zooms.
+- **Gotcha 20 (Caption Widows)**: Guarantee `whiteSpace: "nowrap"` on trailing words and punctuation.
+- **Gotcha 21 (Zero Wall-Clock Clock Animations)**: Never use `Date.now()` or `setTimeout`. All timing must be frame-deterministic via Remotion's `useCurrentFrame()`.
+- **Gotcha 22 (Tabular Numbers for Data Metrics)**: Always set `fontVariantNumeric: "tabular-nums"` on counters and charts to prevent horizontal layout jitter.
 
 ---
 
-- **Gotcha 17 (The 15-20s Static Frame Trap)**: কোনো দৃশ্য বা অ্যানিমেশন ফ্রেম কখনোই ১৫–২০ সেকেন্ড একটানা স্ট্যাটিক ধরে রাখবেন না। দর্শকরা ১-২টি ভিডিওর পর আগ্রহ হারিয়ে ফেলবে। সবসময় স্ক্রিপ্টকে ২.৫–৫.০ সেকেন্ডের মাইক্রো-বিটে ভাগ করে প্রতিটি বাক্যের সাথে সাথে নতুন ভিজ্যুয়াল প্রপ্স, বাবল বা ডায়গ্রাম পরিবর্তন করুন।
+## 11. Two-Point Approval Gate Workflow
 
----
+```
+[ Step 1: Script Analysis ]
+         │
+         ▼
+[ Approval Gate 1: Scene Plan & Visual Strategy ] ──► (Wait for user approval)
+         │
+         ▼
+[ Step 2: Synthesis (JSON, Audio & Keyframes) ]
+         │
+         ▼
+[ Step 2.5: Mandatory Inspection (remotion still) ]
+         │
+         ▼
+[ Approval Gate 2: Preview Stills Review ] ─────────► (Wait for user approval)
+         │
+         ▼
+[ Step 3: Full MP4 Render & Distribution ]
+```
 
-- **Gotcha 18 (Sudden Volume Jumps)**: BGM কখনো ইনস্ট্যান্ট সুইচ করবেন না; মসৃণ লিনিয়ার বা কার্ভ এনভেলপ প্রয়োগ করুন।
-- **Gotcha 19 (Over-Zooming on Scene Cuts)**: নতুন সিন বা ব্যাকগ্রাউন্ড ওপেন হলে সবসময় 100%-এ রিসেট করুন; সিন পরিবর্তনের সাথে সাথে অল্টারনেটিং জুমিং চালানো বিভ্রান্তিকর।
-- **Gotcha 20 (Caption Widows & Wrap Collisions)**: বিরামচিহ্ন কখনোই একা পরের লাইনে যাবে না (whiteSpace: nowrap); এবং স্ক্রিনের নিচের ২৫০px এলাকা ক্যাপশন ব্যান্ডের জন্য সংরক্ষিত রাখতে হবে।
-- **Gotcha 21 (Zero Wall-Clock Animations)**: ডায়াগ্রাম, চার্ট ও মেসেঞ্জার অ্যানিমেশনে কখনো `Date.now()`, `setTimeout` বা থার্ড-পার্টি চার্ট ট্রানজিশন ক্লক ব্যবহার করবেন না। প্রতি পিক্সেল, বার গ্রোথ ও টাইপিং ইন্ডিকেটর সবসময় Remotion-এর `useCurrentFrame()` দিয়ে ১০০% ডিটারমিনিস্টিক হতে হবে।
-- **Gotcha 22 (Tabular Numbers for Data Metrics)**: চার্ট ও কাউন্টারে সবসময় `fontVariantNumeric: "tabular-nums"` ব্যবহার করুন, নতুবা সংখ্যা পরিবর্তনের সময় ডিজিটের প্রস্থ বদলানোর কারণে ফ্রেমের টেক্সট অনুভূমিকভাবে কাঁপবে (layout shift/jitter)।
+1. **Step 1 (Plan & Dynamic Analysis)**:
+   - Deeply analyze the user's script: detect environment, character count, emotional tone, and mode (Mode 1 Story vs Mode 2 Kinetic Promo vs Mode 3 Tech Explainer).
+   - **Approval Gate 1**: Present the structured Scene Plan table to the user. **Do not begin rendering until the user approves.**
 
----
+2. **Step 2 (Synthesize & Validate)**:
+   - Generate `scripts/<name>-input.json`, run TTS, and compile `timeline.json`.
+   - **Step 2.5 (Validate)**: Render stills for key scenes via `npx remotion still` and inspect them using `read_file` to verify text alignment and zero element collisions.
+   - **Approval Gate 2**: Present preview stills to the user. Ask: *"Ready to render full video?"*
 
-## ৯. প্রজেক্ট স্ক্রিপ্ট কমান্ড রেফারেন্স (Bundled Scripts)
-
-- **SRT ও অডিও ইনপুট পার্সিং (Priority 1)**:
-  ```bash
-  node scripts/parse-srt-input.mjs --audio=public/media/voice.mp3 --srt=scripts/story.srt --out=scripts/story-input.json
-  ```
-- **Cartesia TTS অডিও জেনারেশন (Priority 2 Fallback)**:
-  ```bash
-  node scripts/tts-engine.mjs --batch=scripts/story-input.json --provider=cartesia
-  ```
-- **ইউনিভার্সাল টাইমলাইন জেনারেশন (Universal Timeline Compiler)**:
-  ```bash
-  node scripts/build-story-timeline.mjs --input=scripts/story-input.json
-  ```
-- **স্টিল ফ্রেম সেলফ-চেক রেন্ডার**:
-  ```bash
-  cd template && npx remotion still src/index.ts Main out/scene1.png --frame 100
-  ```
-- **লাইভ প্রিভিউ স্টুডিও চালু**:
-  ```bash
-  cd template && npx remotion studio
-  ```
-- **ফুল ভিডিও রেন্ডার ও কপি (উভয় রেশিও অথবা নির্দিষ্ট রেশিও)**:
-  ```bash
-  cd template
-  # দুটি রেশিও একসাথে রেন্ডার করতে:
-  npm run render:both
-
-  # অথবা নির্দিষ্ট কোনো একটি রেন্ডার করতে:
-  npm run render:vertical     # 9:16 Shorts
-  npm run render:landscape    # 16:9 Landscape
-
-  # ফাইল ~/Downloads এবং ~/Desktop-এ কপি:
-  cp ../out/video_9_16.mp4 /home/sakib/Downloads/<name>_vertical.mp4
-  cp ../out/video_16_9.mp4 /home/sakib/Downloads/<name>_landscape.mp4
-  ```
+3. **Step 3 (Execute & Deliver)**:
+   - Render full MP4: `npx remotion render src/index.ts Main ../out/<name>.mp4 --concurrency=4`.
+   - Copy to `~/Downloads/<name>.mp4` and `~/Desktop/<name>.mp4`.
+   - Provide clickable file links (`file:///...`) in the final chat response.

@@ -12,11 +12,16 @@ import {
   TornPaperCard,
   TornPaperQuoteBanner,
   StickyHookBanner,
+  CyberHudOverlay,
+  KineticText,
 } from "../overlays";
 import {
   AnimatedCursor,
   CountUpNumber,
   ParticleBurst,
+  TravelerGuide,
+  ContinuousMorphContainer,
+  DeviceMockup,
 } from "../interactive";
 import { DynamicCharacter, MascotRobot } from "../characters";
 import { SceneBackground } from "./SceneBackground";
@@ -153,6 +158,12 @@ export interface AnimatedStorySceneProps {
     start?: number;
     duration?: number;
   };
+  cyberHud?: any;
+  kineticText?: any;
+  traveler?: any;
+  continuousMorph?: any;
+  deviceMockup?: any;
+  bpm?: number;
 }
 
 export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => {
@@ -680,6 +691,71 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
       {/* Dynamic Particle Burst (Confetti / Cash Rain / Sparkles) */}
       {props.particleBurst && (
         <ParticleBurst config={props.particleBurst} />
+      )}
+
+      {/* Pure CSS Device Mockup (iPhone, Browser, POS Terminal) */}
+      {props.deviceMockup && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 14,
+            pointerEvents: "none",
+          }}
+        >
+          <DeviceMockup config={props.deviceMockup} />
+        </div>
+      )}
+
+      {/* Continuous Morphing Container (Pill -> Card -> Panel) */}
+      {props.continuousMorph && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 15,
+            pointerEvents: "none",
+          }}
+        >
+          <ContinuousMorphContainer config={props.continuousMorph} />
+        </div>
+      )}
+
+      {/* Kinetic Typography (3D Flip, Stagger Wave, Blur Snap, Neon Pulse) */}
+      {props.kineticText && (
+        <div
+          style={{
+            position: "absolute",
+            top: props.kineticText.position?.top ?? 220,
+            left: props.kineticText.position?.left ?? 0,
+            right: props.kineticText.position?.right ?? 0,
+            bottom: props.kineticText.position?.bottom,
+            display: "flex",
+            justifyContent: "center",
+            zIndex: 16,
+            pointerEvents: "none",
+          }}
+        >
+          <KineticText config={props.kineticText} />
+        </div>
+      )}
+
+      {/* Single-Take Continuous Traveler Guide (Glowing Waypoint Orb) */}
+      {props.traveler && (
+        <TravelerGuide config={props.traveler} />
+      )}
+
+      {/* Technical Cyberpunk HUD Overlay (Crosshairs, Frame Timecode, Audio Waveform) */}
+      {props.cyberHud && (
+        <CyberHudOverlay
+          config={typeof props.cyberHud === "object" ? props.cyberHud : undefined}
+        />
       )}
 
       {/* 5. Selective Bottom Subtitle: Only shown when no Callout Bubble or Center Card is active */}

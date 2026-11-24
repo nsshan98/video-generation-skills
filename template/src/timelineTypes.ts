@@ -80,6 +80,74 @@ export interface TopProgressBarConfig {
   glow?: boolean;
 }
 
+export interface CyberHudConfig {
+  enabled?: boolean;
+  title?: string;
+  subtitle?: string;
+  color?: string;
+  showTimecode?: boolean;
+  showWaveform?: boolean;
+  showCrosshair?: boolean;
+  showRecBadge?: boolean;
+  timecodeFps?: number;
+}
+
+export interface KineticTextConfig {
+  text: string;
+  animation?: "3d_flip" | "stagger_wave" | "blur_snap" | "neon_pulse";
+  color?: string;
+  highlightColor?: string;
+  fontSize?: number;
+  bpm?: number;
+  staggerDelayFrames?: number;
+  perspective?: number;
+  position?: { top?: number; bottom?: number; left?: number; right?: number };
+}
+
+export interface TravelerWaypoint {
+  frame: number;
+  x: number;
+  y: number;
+  label?: string;
+  scale?: number;
+}
+
+export interface TravelerConfig {
+  waypoints: TravelerWaypoint[];
+  color?: string;
+  size?: number;
+  showLine?: boolean;
+  pulseSpeed?: number;
+  bpm?: number;
+}
+
+export interface ContinuousMorphStage {
+  frame: number;
+  shape: "pill" | "card" | "panel";
+  title?: string;
+  subtitle?: string;
+  icon?: string;
+  badge?: string;
+  accentColor?: string;
+  metric?: string;
+}
+
+export interface ContinuousMorphConfig {
+  stages: ContinuousMorphStage[];
+  color?: string;
+  bpm?: number;
+}
+
+export interface DeviceMockupConfig {
+  type: "iphone" | "browser" | "pos_terminal";
+  title?: string;
+  url?: string;
+  color?: string;
+  scale?: number;
+  position?: { x?: number; y?: number };
+  screenshotSrc?: string;
+}
+
 export interface ContextIconConfig {
   icon:
   | "money"
@@ -170,6 +238,12 @@ export interface AnimatedSceneItem {
   secondaryEmotionEffect?: "none" | "tears" | "sweat" | "sigh" | "shock_lines";
   walkIn?: "none" | "left" | "right";
   lightingMood?: "normal" | "harsh_sun" | "melancholy_night" | "warm_golden" | "tense_red";
+  cyberHud?: CyberHudConfig | boolean;
+  kineticText?: KineticTextConfig;
+  traveler?: TravelerConfig;
+  continuousMorph?: ContinuousMorphConfig;
+  deviceMockup?: DeviceMockupConfig;
+  bpm?: number;
 }
 
 export interface MotionGraphicsSceneItem {
@@ -200,6 +274,12 @@ export interface MotionGraphicsSceneItem {
   particleBurst?: ParticleBurstConfig;
   markerHighlight?: MarkerHighlightConfig;
   tornPaperCard?: TornPaperCardConfig;
+  cyberHud?: CyberHudConfig | boolean;
+  kineticText?: KineticTextConfig;
+  traveler?: TravelerConfig;
+  continuousMorph?: ContinuousMorphConfig;
+  deviceMockup?: DeviceMockupConfig;
+  bpm?: number;
 }
 
 export interface ImageClipItem {
@@ -360,4 +440,7 @@ export interface UniversalTimeline {
   };
   voiceIntervals?: Array<{ startFrame: number; endFrame: number }>;
   cinematicOverlay?: boolean;
+  cyberHud?: CyberHudConfig | boolean;
+  bpm?: number;
+  isTransparent?: boolean;
 }

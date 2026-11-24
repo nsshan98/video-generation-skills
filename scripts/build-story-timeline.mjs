@@ -116,6 +116,12 @@ for (let i = 0; i < scenes.length; i++) {
       particleBurst: s.particleBurst || (s.interactiveAction?.burst ? { type: s.interactiveAction.burst } : undefined),
       markerHighlight: typeof s.markerHighlight === "string" ? { text: s.markerHighlight } : s.markerHighlight,
       tornPaperCard: s.tornPaperCard,
+      cyberHud: s.cyberHud,
+      kineticText: s.kineticText,
+      traveler: s.traveler,
+      continuousMorph: s.continuousMorph,
+      deviceMockup: s.deviceMockup,
+      bpm: s.bpm,
     });
   } else {
     items.push({
@@ -177,6 +183,12 @@ for (let i = 0; i < scenes.length; i++) {
       secondaryBadge: s.secondaryBadge || undefined,
       topPillBadge: s.topPillBadge || undefined,
       jumpCutZoom: s.jumpCutZoom || undefined,
+      cyberHud: s.cyberHud,
+      kineticText: s.kineticText,
+      traveler: s.traveler,
+      continuousMorph: s.continuousMorph,
+      deviceMockup: s.deviceMockup,
+      bpm: s.bpm,
     });
   }
 
@@ -288,6 +300,9 @@ const finalTimeline = {
   bgm: rawData.bgm,
   voiceIntervals,
   cinematicOverlay: rawData.cinematicOverlay !== false,
+  cyberHud: rawData.cyberHud,
+  bpm: rawData.bpm,
+  isTransparent: rawData.isTransparent,
 };
 
 fs.writeFileSync(outputPath, JSON.stringify(finalTimeline, null, 2), "utf8");

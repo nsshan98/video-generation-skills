@@ -8,8 +8,8 @@ import {
   Img,
   staticFile,
 } from "remotion";
-import { MarkerHighlight, TornPaperCard, SubtitlePill } from "../overlays";
-import { AnimatedCursor, CountUpNumber, ParticleBurst } from "../interactive";
+import { MarkerHighlight, TornPaperCard, SubtitlePill, CyberHudOverlay, KineticText } from "../overlays";
+import { AnimatedCursor, CountUpNumber, ParticleBurst, TravelerGuide, ContinuousMorphContainer, DeviceMockup } from "../interactive";
 
 export type MotionGraphicsType =
   | "comparison"
@@ -50,6 +50,11 @@ export interface MotionGraphicsSceneProps {
   particleBurst?: any;
   markerHighlight?: any;
   tornPaperCard?: any;
+  cyberHud?: any;
+  kineticText?: any;
+  traveler?: any;
+  continuousMorph?: any;
+  deviceMockup?: any;
 }
 
 export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
@@ -78,6 +83,11 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
   particleBurst,
   markerHighlight,
   tornPaperCard,
+  cyberHud,
+  kineticText,
+  traveler,
+  continuousMorph,
+  deviceMockup,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -168,7 +178,7 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
         {type === "comparison" && comparisonLeft && comparisonRight && (() => {
           // Dynamic Staggered Reveal: Top Card enters immediately, Bottom Card activates on moral punchline!
           const topCardSpring = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
-          const bottomCardStartFrame = 255; // ~8.5s in, when narration transitions to true character
+          const bottomCardStartFrame = Math.min(100, Math.round(fps * 3.2)); // ~3.2s in, when narration transitions to true winner solution
           const bottomActive = frame >= bottomCardStartFrame;
           const bottomCardSpring = spring({
             frame: Math.max(0, frame - bottomCardStartFrame),
@@ -297,7 +307,7 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
                 <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                   {(right.points || (right.desc ? [right.desc] : [])).map((pt, i) => {
                     // Stagger points: 9.0s, 11.0s, 13.0s, 15.0s
-                    const ptStart = bottomCardStartFrame + Math.round(fps * (0.5 + i * 1.8));
+                    const ptStart = bottomCardStartFrame + Math.round(fps * (0.2 + i * 0.8));
                     const isPtVisible = frame >= ptStart;
                     const ptProgress = interpolate(frame - ptStart, [0, 8], [0, 1], {
                       extrapolateLeft: "clamp",
@@ -775,6 +785,69 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
 
       {/* Dynamic Particle Burst (Confetti / Cash Rain / Sparkles) */}
       {particleBurst && <ParticleBurst config={particleBurst} />}
+
+      {/* Pure CSS Device Mockup (iPhone, Browser, POS Terminal) */}
+      {deviceMockup && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 14,
+            pointerEvents: "none",
+          }}
+        >
+          <DeviceMockup config={deviceMockup} />
+        </div>
+      )}
+
+      {/* Continuous Morphing Container (Pill -> Card -> Panel) */}
+      {continuousMorph && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 15,
+            pointerEvents: "none",
+          }}
+        >
+          <ContinuousMorphContainer config={continuousMorph} />
+        </div>
+      )}
+
+      {/* Kinetic Typography */}
+      {kineticText && (
+        <div
+          style={{
+            position: "absolute",
+            top: kineticText.position?.top ?? 220,
+            left: kineticText.position?.left ?? 0,
+            right: kineticText.position?.right ?? 0,
+            bottom: kineticText.position?.bottom,
+            display: "flex",
+            justifyContent: "center",
+            zIndex: 16,
+            pointerEvents: "none",
+          }}
+        >
+          <KineticText config={kineticText} />
+        </div>
+      )}
+
+      {/* Single-Take Continuous Traveler Guide */}
+      {traveler && <TravelerGuide config={traveler} />}
+
+      {/* Technical Cyberpunk HUD Overlay */}
+      {cyberHud && (
+        <CyberHudOverlay
+          config={typeof cyberHud === "object" ? cyberHud : undefined}
+        />
+      )}
 
       {/* 5. Bottom Subtitle Pill */}
       {narration && (

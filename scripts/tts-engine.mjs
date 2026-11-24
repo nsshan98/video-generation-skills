@@ -141,12 +141,28 @@ async function ttsEdge(text, outputPath, voice, lang) {
   const { EdgeTTS } = await import(path.join(TEMPLATE_DIR, "node_modules/node-edge-tts/dist/edge-tts.js"));
   const detectedLang = lang || detectLanguage(text);
   const defaultVoice = detectedLang === "bn" ? "bn-BD-PradeepNeural" : "en-US-AndrewMultilingualNeural";
-  const tts = new EdgeTTS({
-    voice: voice || defaultVoice,
-    lang: detectedLang === "bn" ? "bn-BD" : "en-US"
-  });
-  await fs.mkdir(path.dirname(outputPath), { recursive: true });
-  await tts.ttsPromise(text, outputPath);
+  
+  let attempts = 0;
+  while (attempts < 5) {
+    attempts++;
+    try {
+      const tts = new EdgeTTS({
+        voice: voice || defaultVoice,
+        lang: detectedLang === "bn" ? "bn-BD" : "en-US"
+      });
+      await fs.mkdir(path.dirname(outputPath), { recursive: true });
+      await tts.ttsPromise(text, outputPath);
+      await new Promise((r) => setTimeout(r, 1200));
+      return;
+    } catch (err) {
+      if (attempts < 5 && (err.message?.includes("429") || String(err).includes("429"))) {
+        console.warn(`    ⚠ Edge TTS rate limited (429), waiting 3s before retry (${attempts}/5)...`);
+        await new Promise((r) => setTimeout(r, 3000));
+        continue;
+      }
+      throw err;
+    }
+  }
 }
 
 async function ttsGemini(text, outputPath, voice, model, apiKey) {

@@ -2427,17 +2427,17 @@ case "progressive_flow_diagram": {
         { id: "ai_model", label: "AI Model", icon: "🧠", sublabel: "LLM / PyTorch", highlight: false },
         { id: "db", label: "Vector DB", icon: "💾", sublabel: "Qdrant / PGVector", highlight: false },
       ];
-      const nodes = prop.flowNodes && prop.flowNodes.length > 0 ? prop.flowNodes : defaultNodes;
+      const nodes = (prop.flowNodes && prop.flowNodes.length > 0) ? prop.flowNodes : ((prop as any).nodes && (prop as any).nodes.length > 0) ? (prop as any).nodes : defaultNodes;
       const count = nodes.length;
 
       return (
         <div
           style={{
             position: "absolute",
-            top: isLandscape ? 80 : 320,
+            top: prop.top ?? (isLandscape ? 80 : 420),
             left: "50%",
             transform: "translateX(-50%)",
-            width: isLandscape ? 980 : 920,
+            width: prop.width ?? (isLandscape ? 980 : 940),
             zIndex: 35,
             pointerEvents: "none",
           }}
@@ -2458,7 +2458,7 @@ case "progressive_flow_diagram": {
                 letterSpacing: "0.08em",
               }}
             >
-              ⚡ SYSTEM ARCHITECTURE FLOW
+              {((prop as any).flowHeader || (prop as any).flowTitle || "⚡ SYSTEM ARCHITECTURE FLOW")}
             </span>
           </div>
 
@@ -2476,7 +2476,7 @@ case "progressive_flow_diagram": {
               position: "relative",
             }}
           >
-            {nodes.map((node, i) => {
+            {nodes.map((node: any, i: number) => {
               // Progressive Disclosure Timing (Nodes appear in sequence)
               const nodeStartFrame = i * 14;
               const nodeProgress = Math.min(1, Math.max(0, (frame - nodeStartFrame) / 12));
@@ -2623,10 +2623,10 @@ case "progressive_flow_diagram": {
         <div
           style={{
             position: "absolute",
-            top: isLandscape ? 70 : 310,
+            top: prop.top ?? (isLandscape ? 70 : 420),
             left: "50%",
             transform: "translateX(-50%)",
-            width: isLandscape ? 880 : 860,
+            width: prop.width ?? (isLandscape ? 880 : 920),
             zIndex: 35,
             pointerEvents: "none",
           }}
@@ -2655,7 +2655,7 @@ case "progressive_flow_diagram": {
                     fontFamily: "monospace",
                   }}
                 >
-                  BENCHMARK STATS
+                  {(prop as any).chartBadge || "BENCHMARK STATS"}
                 </span>
                 <div
                   style={{
@@ -2769,10 +2769,10 @@ case "progressive_flow_diagram": {
         <div
           style={{
             position: "absolute",
-            top: isLandscape ? 70 : 300,
+            top: prop.top ?? (isLandscape ? 70 : 380),
             left: "50%",
             transform: "translateX(-50%)",
-            width: isLandscape ? 680 : 780,
+            width: prop.width ?? (isLandscape ? 680 : 860),
             zIndex: 35,
             pointerEvents: "none",
           }}
@@ -2834,7 +2834,7 @@ case "progressive_flow_diagram": {
             >
               {messages.map((m, i) => {
                 const isMe = m.sender === "me";
-                const msgStartFrame = i * 22;
+                const msgStartFrame = (m as any).startFrame !== undefined ? (m as any).startFrame : ((m as any).atSecond !== undefined ? Math.round((m as any).atSecond * 30) : i * 22);
                 const isVisible = frame >= msgStartFrame;
                 if (!isVisible) return null;
 

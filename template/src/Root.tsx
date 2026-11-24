@@ -61,5 +61,18 @@ export const Root: React.FC = () => (
       fps={getFps()}
       durationInFrames={getDuration()}
     />
+
+    {/* 4. Transparent Alpha Overlay Composition (WebM VP9 with Alpha / ProRes 4444) */}
+    <Composition
+      id="AlphaOverlay"
+      component={Video}
+      width={getWidth()}
+      height={getHeight()}
+      fps={getFps()}
+      durationInFrames={getDuration()}
+      defaultProps={{
+        isTransparent: true,
+      }}
+    />
   </>
 );

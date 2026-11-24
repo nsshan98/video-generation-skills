@@ -8,6 +8,8 @@
     "render:vertical": "remotion render src/index.ts Vertical ../out/video_9_16.mp4",
     "render:landscape": "remotion render src/index.ts Landscape ../out/video_16_9.mp4",
     "render:both": "remotion render src/index.ts Vertical ../out/video_9_16.mp4 && remotion render src/index.ts Landscape ../out/video_16_9.mp4",
+    "render:alpha": "remotion render src/index.ts AlphaOverlay ../out/overlay_alpha.webm --codec=vp9 --image-format=png",
+    "render:alpha-prores": "remotion render src/index.ts AlphaOverlay ../out/overlay_alpha.mov --codec=prores --prores-profile=4444",
     "still": "remotion still src/index.ts Main",
     "tts": "node scripts/tts-engine.mjs"
   },

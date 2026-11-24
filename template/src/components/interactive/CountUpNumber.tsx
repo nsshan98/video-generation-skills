@@ -88,8 +88,10 @@ export const CountUpNumber: React.FC<CountUpNumberProps> = ({ config }) => {
             letterSpacing: "1px",
             display: "flex",
             alignItems: "center",
-            gap: "4px",
+            justifyContent: "center",
+            gap: "8px",
             lineHeight: 1.1,
+            whiteSpace: "nowrap",
           }}
         >
           {prefix && <span style={{ color: "#22C55E" }}>{prefix}</span>}

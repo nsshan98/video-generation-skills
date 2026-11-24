@@ -16,6 +16,7 @@ import { AnimatedStoryScene } from "./components/scenes/AnimatedStoryScene";
 import { MotionGraphicsScene } from "./components/scenes/MotionGraphicsScene";
 import { TopProgressBar } from "./components/interactive/TopProgressBar";
 import { CinematicOverlay } from "./components/overlays/CinematicOverlay";
+import { CyberHudOverlay } from "./components/overlays/CyberHudOverlay";
 import {
   TimelineItem,
   ImageClipItem,
@@ -269,10 +270,12 @@ const DuckedBgmTrack: React.FC<{
 
   export interface VideoProps {
     timeline?: UniversalTimeline;
+    isTransparent?: boolean;
   }
 
-  export const Video: React.FC<VideoProps> = ({ timeline: propTimeline }) => {
+  export const Video: React.FC<VideoProps> = ({ timeline: propTimeline, isTransparent: propTransparent }) => {
     const activeTimeline = (propTimeline || timelineData) as any;
+    const isTransparent = propTransparent ?? activeTimeline.isTransparent ?? false;
 
     // =========================================================================
     // 2D CARTOON CHARACTER STORYTELLING & MULTITRACK ENGINE
@@ -281,7 +284,7 @@ const DuckedBgmTrack: React.FC<{
     const toFrames = (seconds: number) => Math.round(seconds * fps);
 
     return (
-      <AbsoluteFill style={{ backgroundColor: "#0b0c10" }}>
+      <AbsoluteFill style={{ backgroundColor: isTransparent ? "transparent" : "#0b0c10" }}>
           {
             ((activeTimeline.items as TimelineItem[]) || []).map((item, index) => {
               const from = toFrames((item as any).start ?? 0);
@@ -347,6 +350,12 @@ const DuckedBgmTrack: React.FC<{
                       secondaryBadge={(item as any).secondaryBadge}
                       topPillBadge={(item as any).topPillBadge}
                       jumpCutZoom={(item as any).jumpCutZoom}
+                      cyberHud={(item as any).cyberHud}
+                      kineticText={(item as any).kineticText}
+                      traveler={(item as any).traveler}
+                      continuousMorph={(item as any).continuousMorph}
+                      deviceMockup={(item as any).deviceMockup}
+                      bpm={(item as any).bpm || activeTimeline.bpm}
                     />
                   </Sequence>
                 );
@@ -382,6 +391,11 @@ const DuckedBgmTrack: React.FC<{
                       particleBurst={(item as any).particleBurst}
                       markerHighlight={(item as any).markerHighlight}
                       tornPaperCard={(item as any).tornPaperCard}
+                      cyberHud={(item as any).cyberHud}
+                      kineticText={(item as any).kineticText}
+                      traveler={(item as any).traveler}
+                      continuousMorph={(item as any).continuousMorph}
+                      deviceMockup={(item as any).deviceMockup}
                     />
                   </Sequence>
                 );
@@ -448,7 +462,14 @@ const DuckedBgmTrack: React.FC<{
           <TopProgressBar config={activeTimeline.progressBar} />
 
           {/* Cinematic Edge Vignette (Vibha-Ramprakash/claude-video-effects) */}
-          <CinematicOverlay enabled={activeTimeline.cinematicOverlay ?? true} />
+          <CinematicOverlay enabled={isTransparent ? false : (activeTimeline.cinematicOverlay ?? true)} />
+
+          {/* Technical Cyberpunk HUD Overlay across whole timeline */}
+          {activeTimeline.cyberHud && (
+            <CyberHudOverlay
+              config={typeof activeTimeline.cyberHud === "object" ? activeTimeline.cyberHud : undefined}
+            />
+          )}
 
           {/* Smart BGM Auto-Ducking Background Music (HRuiCcc/RuiC-motion-reel) */}
           {activeTimeline.bgm?.src && (
