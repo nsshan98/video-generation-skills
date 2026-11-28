@@ -1,5 +1,26 @@
 export type SkinToneKey = "fair" | "wheatish" | "tan" | "deep_brown" | "bronze";
-export type HairStyle = "crop" | "sidepart" | "curls" | "receding" | "elder" | "long" | "hijab" | "bald";
+export type HairStyle =
+  | "crop"
+  | "sidepart"
+  | "curls"
+  | "receding"
+  | "elder"
+  | "long"
+  | "hijab"
+  | "bald"
+  | "pompadour"
+  | "fade_undercut"
+  | "spiky"
+  | "bun"
+  | "bob"
+  | "afro_curls";
+export type HeadShape = "oval" | "square_jaw" | "round" | "slim";
+export type BodyBuild = "slim" | "regular" | "broad" | "stocky";
+export type EyeStyle = "cartoon_round" | "almond_sharp" | "focused" | "cheerful";
+export type NoseStyle = "curved" | "sharp" | "broad" | "button";
+export type Headwear = "none" | "tupi" | "baseball_cap" | "delivery_helmet" | "headset" | "beanie";
+export type CharacterAccessory = "none" | "id_badge" | "apron" | "backpack_straps" | "wristwatch" | "stethoscope";
+export type DiceBearCollection = "micah" | "notionists" | "avataaars" | "open-peeps";
 export type FacialHair = "none" | "stubble" | "goatee" | "mustache" | "elder_beard";
 export type Eyewear = "none" | "square_blue" | "square_black" | "round_gold" | "round_black";
 export type OutfitStyle =
@@ -82,6 +103,21 @@ export interface CharacterConfig {
   hasTupi?: boolean;
   tupiColor?: string;
   lungiPattern?: "checkered_blue" | "checkered_green" | "checkered_red";
+  // Morphological & Visual Diversity Traits
+  headShape?: HeadShape;
+  bodyBuild?: BodyBuild;
+  eyeStyle?: EyeStyle;
+  noseStyle?: NoseStyle;
+  headwear?: Headwear;
+  headwearColor?: string;
+  accessory?: CharacterAccessory;
+  ageLines?: boolean;
+  // Alternative Character Engines (Zero overhead when procedural)
+  avatarEngine?: "procedural" | "dicebear" | "image";
+  dicebearCollection?: DiceBearCollection;
+  dicebearSeed?: string;
+  dicebearBg?: string;
+  imageSrc?: string;
 }
 
 // Named Presets
@@ -103,6 +139,11 @@ export const CHARACTER_PRESETS: Record<string, CharacterConfig> = {
     pantsColor: "#ffffff", // White pajama
     shoesColor: "#78350f",
     earrings: false,
+    headShape: "round",
+    bodyBuild: "stocky",
+    eyeStyle: "cartoon_round",
+    noseStyle: "broad",
+    ageLines: true,
   },
 
   // Jamal Saheb - Electronics Shop Owner (45yo, Businessman Polo/Shirt, Stubble, NO glasses)
@@ -122,6 +163,10 @@ export const CHARACTER_PRESETS: Record<string, CharacterConfig> = {
     pantsColor: "#1e293b", // Formal dark trousers
     shoesColor: "#0f172a",
     earrings: false,
+    headShape: "square_jaw",
+    bodyBuild: "broad",
+    eyeStyle: "focused",
+    noseStyle: "sharp",
   },
 
   // Friend / Business Advisor (38yo, Smart Blazer over crewneck, Clean-shaven, Friendly smile, NO glasses)
@@ -129,7 +174,7 @@ export const CHARACTER_PRESETS: Record<string, CharacterConfig> = {
     name: "friend",
     displayName: "বন্ধু (উপদেষ্টা ও শুভাকাঙ্ক্ষী)",
     skin: SKIN_PALETTES.fair,
-    hairStyle: "crop",
+    hairStyle: "pompadour",
     hairColor: "#0f172a",
     facialHair: "none", // Clean-shaven
     eyewear: "none", // NO glasses!
@@ -140,6 +185,10 @@ export const CHARACTER_PRESETS: Record<string, CharacterConfig> = {
     pantsColor: "#1e293b",
     shoesColor: "#475569",
     earrings: false,
+    headShape: "oval",
+    bodyBuild: "regular",
+    eyeStyle: "cheerful",
+    noseStyle: "sharp",
   },
 
   // 2. Cloth Store Employee - Young Salesman (21yo, Blue Polo, Clean-shaven, NO glasses)
@@ -147,7 +196,7 @@ export const CHARACTER_PRESETS: Record<string, CharacterConfig> = {
     name: "employee",
     displayName: "কর্মচারী (দোকানের সেলসম্যান)",
     skin: SKIN_PALETTES.tan, // Warm South Asian tan
-    hairStyle: "crop", // Modern young crop hair
+    hairStyle: "fade_undercut", // Modern young fade hair
     hairColor: "#0f172a", // Jet black hair
     facialHair: "none", // Clean-shaven youth
     eyewear: "none", // NO glasses!
@@ -158,6 +207,11 @@ export const CHARACTER_PRESETS: Record<string, CharacterConfig> = {
     pantsColor: "#334155",
     shoesColor: "#ffffff", // Sneakers
     earrings: false,
+    headShape: "slim",
+    bodyBuild: "slim",
+    eyeStyle: "almond_sharp",
+    noseStyle: "button",
+    accessory: "id_badge",
   },
 
   // 3. Customer - Trendy Shopper (Curly hair, light stubble, Casual jacket, NO glasses)
@@ -165,7 +219,7 @@ export const CHARACTER_PRESETS: Record<string, CharacterConfig> = {
     name: "customer",
     displayName: "ক্রেতা (শার্টের কাস্টমার)",
     skin: SKIN_PALETTES.fair, // Distinct skin tone
-    hairStyle: "curls", // Stylish wavy / curly hair
+    hairStyle: "afro_curls", // Stylish wavy / curly hair
     hairColor: "#1e1b4b", // Dark indigo tint hair
     facialHair: "stubble", // Modern light stubble
     facialHairColor: "#1e1b4b",
@@ -177,6 +231,11 @@ export const CHARACTER_PRESETS: Record<string, CharacterConfig> = {
     pantsColor: "#1e293b", // Dark jeans
     shoesColor: "#0f172a",
     earrings: false,
+    headShape: "oval",
+    bodyBuild: "regular",
+    eyeStyle: "almond_sharp",
+    noseStyle: "curved",
+    accessory: "wristwatch",
   },
 
   // Rakib - Young Humble Employee (Phase 1)
@@ -596,7 +655,23 @@ function simpleHash(str: string): number {
 }
 
 const SKIN_KEYS: SkinToneKey[] = ["fair", "wheatish", "tan", "deep_brown", "bronze"];
-const HAIR_STYLES: HairStyle[] = ["crop", "sidepart", "curls", "long", "crop", "sidepart"];
+const HAIR_STYLES: HairStyle[] = [
+  "crop",
+  "sidepart",
+  "curls",
+  "pompadour",
+  "fade_undercut",
+  "spiky",
+  "afro_curls",
+  "long",
+  "bob",
+  "bun",
+];
+const HEAD_SHAPES: HeadShape[] = ["oval", "square_jaw", "round", "slim"];
+const BODY_BUILDS: BodyBuild[] = ["slim", "regular", "broad", "stocky"];
+const EYE_STYLES: EyeStyle[] = ["cartoon_round", "almond_sharp", "focused", "cheerful"];
+const NOSE_STYLES: NoseStyle[] = ["curved", "sharp", "broad", "button"];
+const ACCESSORIES: CharacterAccessory[] = ["none", "none", "none", "id_badge", "wristwatch", "backpack_straps"];
 const HAIR_COLORS = ["#171923", "#271c19", "#32261f", "#1a202c", "#4a3319"];
 const FACIAL_HAIRS: FacialHair[] = ["none", "none", "stubble", "stubble", "goatee", "mustache"];
 const EYEWEAR_STYLES: Eyewear[] = ["none", "none", "square_black", "square_blue", "round_black", "round_gold"];
@@ -670,10 +745,45 @@ export function parseCharacterDescription(desc: string): Partial<CharacterConfig
   }
 
   // 3. Headwear & Accessories
-  if (d.includes("টুপি") || d.includes("tupi") || d.includes("cap")) {
+  if (d.includes("হেলমেট") || d.includes("রাইডার") || d.includes("helmet") || d.includes("rider")) {
+    result.headwear = "delivery_helmet";
+    result.headwearColor = "#ef4444";
+  } else if (d.includes("ক্যাপ") || d.includes("cap")) {
+    result.headwear = "baseball_cap";
+    result.headwearColor = "#1d4ed8";
+  } else if (d.includes("হেডসেট") || d.includes("গেমার") || d.includes("headset") || d.includes("support")) {
+    result.headwear = "headset";
+  } else if (d.includes("বিনি") || d.includes("beanie")) {
+    result.headwear = "beanie";
+  } else if (d.includes("টুপি") || d.includes("tupi")) {
     result.hasTupi = true;
     result.tupiColor = "#ffffff";
   }
+
+  if (d.includes("ডাক্তার") || d.includes("doctor") || d.includes("stethoscope")) {
+    result.accessory = "stethoscope";
+    result.outfit = "formal_shirt";
+    result.primaryColor = "#ffffff";
+  } else if (d.includes("অ্যাপ্রন") || d.includes("শেফ") || d.includes("apron") || d.includes("chef")) {
+    result.accessory = "apron";
+  } else if (d.includes("আইডি") || d.includes("id_badge") || d.includes("কর্মী")) {
+    result.accessory = "id_badge";
+  } else if (d.includes("ব্যাগ") || d.includes("ব্যাকপ্যাক") || d.includes("backpack")) {
+    result.accessory = "backpack_straps";
+  }
+
+  // Body & Face structure keywords
+  if (d.includes("চওড়া") || d.includes("broad") || d.includes("muscular")) {
+    result.bodyBuild = "broad";
+    result.headShape = "square_jaw";
+  } else if (d.includes("মোটা") || d.includes("গোলগাল") || d.includes("stocky")) {
+    result.bodyBuild = "stocky";
+    result.headShape = "round";
+  } else if (d.includes("রোগা") || d.includes("স্লিম") || d.includes("slim")) {
+    result.bodyBuild = "slim";
+    result.headShape = "slim";
+  }
+
   if (d.includes("গামছা") || d.includes("gamcha")) {
     result.hasGamcha = true;
   }
@@ -711,7 +821,39 @@ export function parseCharacterDescription(desc: string): Partial<CharacterConfig
 }
 
 export function getCharacterConfig(nameOrSeed?: string, overrides?: Partial<CharacterConfig>): CharacterConfig {
-  const normalized = (nameOrSeed || "").trim().toLowerCase();
+  const raw = (nameOrSeed || "").trim();
+  const normalized = raw.toLowerCase();
+
+  // 0. Explicit DiceBear or Image character syntax:
+  //    e.g. "dicebear:micah:sadia" or "image:media/hero.png"
+  if (normalized.startsWith("dicebear:")) {
+    const parts = raw.split(":");
+    const col = (parts[1] || "micah").toLowerCase() as DiceBearCollection;
+    const validCols: DiceBearCollection[] = ["micah", "notionists", "avataaars", "open-peeps"];
+    const dicebearCollection = validCols.includes(col) ? col : "micah";
+    const dicebearSeed = parts.slice(2).join(":") || "story-character";
+    const base: CharacterConfig = {
+      ...CHARACTER_PRESETS.friend,
+      name: normalized,
+      displayName: dicebearSeed,
+      avatarEngine: "dicebear",
+      dicebearCollection,
+      dicebearSeed,
+    };
+    return overrides ? { ...base, ...overrides } : base;
+  }
+
+  if (normalized.startsWith("image:")) {
+    const imageSrc = raw.slice(6).trim();
+    const base: CharacterConfig = {
+      ...CHARACTER_PRESETS.friend,
+      name: normalized,
+      displayName: "",
+      avatarEngine: "image",
+      imageSrc,
+    };
+    return overrides ? { ...base, ...overrides } : base;
+  }
 
   // 1. Direct or partial preset matches
   if (normalized) {
@@ -750,10 +892,16 @@ export function getCharacterConfig(nameOrSeed?: string, overrides?: Partial<Char
   const skinKey = SKIN_KEYS[hash % SKIN_KEYS.length];
   const hairStyle = HAIR_STYLES[(hash >> 2) % HAIR_STYLES.length];
   const hairColor = HAIR_COLORS[(hash >> 4) % HAIR_COLORS.length];
-  const facialHair = hairStyle === "long" ? "none" : FACIAL_HAIRS[(hash >> 6) % FACIAL_HAIRS.length];
+  const isFemaleHair = hairStyle === "long" || hairStyle === "bob" || hairStyle === "bun" || hairStyle === "hijab";
+  const facialHair = isFemaleHair ? "none" : FACIAL_HAIRS[(hash >> 6) % FACIAL_HAIRS.length];
   const eyewear = EYEWEAR_STYLES[(hash >> 8) % EYEWEAR_STYLES.length];
-  const outfit = hairStyle === "long" && (hash % 2 === 0) ? "smart_blazer" : OUTFIT_STYLES[(hash >> 10) % OUTFIT_STYLES.length];
+  const outfit = isFemaleHair && (hash % 2 === 0) ? "smart_blazer" : OUTFIT_STYLES[(hash >> 10) % OUTFIT_STYLES.length];
   const palette = OUTFIT_COLOR_PALETTES[(hash >> 12) % OUTFIT_COLOR_PALETTES.length];
+  const headShape = HEAD_SHAPES[(hash >> 14) % HEAD_SHAPES.length];
+  const bodyBuild = BODY_BUILDS[(hash >> 16) % BODY_BUILDS.length];
+  const eyeStyle = EYE_STYLES[(hash >> 18) % EYE_STYLES.length];
+  const noseStyle = NOSE_STYLES[(hash >> 20) % NOSE_STYLES.length];
+  const accessory = ACCESSORIES[(hash >> 22) % ACCESSORIES.length];
 
   const generated: CharacterConfig = {
     name: normalized || "custom",
@@ -769,9 +917,14 @@ export function getCharacterConfig(nameOrSeed?: string, overrides?: Partial<Char
     accentColor: palette.accent,
     pantsColor: palette.pants,
     shoesColor: palette.shoes,
-    earrings: hairStyle === "long" && (hash % 3 === 0),
+    earrings: isFemaleHair && (hash % 3 === 0),
     hasShawl: outfit === "panjabi_kurta" && (hash % 2 === 0),
     shawlColor: palette.accent,
+    headShape,
+    bodyBuild,
+    eyeStyle,
+    noseStyle,
+    accessory,
     ...descOverrides,
   };
 

@@ -1,4 +1,28 @@
-export type MotionPreset = "zoom-in" | "zoom-out" | "pan-left" | "pan-right" | "drift" | "static";
+export type MotionPreset =
+  | "zoom-in"
+  | "zoom-out"
+  | "pan-left"
+  | "pan-right"
+  | "drift"
+  | "punch_115"
+  | "handheld"
+  | "static";
+export type VideoColorGrade =
+  | "none"
+  | "teal_orange"
+  | "apple_clean"
+  | "moody_gym"
+  | "warm_film"
+  | "cyber_neon"
+  | "bw_noir";
+export type VideoSplitMode =
+  | "none"
+  | "split_horizontal"
+  | "split_vertical"
+  | "pip_bottom_right"
+  | "pip_top_right"
+  | "pip_bottom_left"
+  | "pip_top_left";
 export type CaptionStyle = "tiktok" | "cinema" | "minimal";
 
 export type CameraAngle =
@@ -148,6 +172,166 @@ export interface DeviceMockupConfig {
   screenshotSrc?: string;
 }
 
+export type TransitionPresetType =
+  | "none"
+  | "fade"
+  | "slide"
+  | "wipe"
+  | "flip"
+  | "clockWipe"
+  | "crossZoom"
+  | "dreamyZoom"
+  | "filmBurn"
+  | "pushCut"
+  | "blurSlide";
+
+export interface SceneTransitionConfig {
+  type: TransitionPresetType;
+  direction?: "from-left" | "from-right" | "from-top" | "from-bottom";
+  durationFrames?: number;
+  timing?: "linear" | "spring";
+}
+
+export interface ShotcraftCameraConfig {
+  preset:
+    | "none"
+    | "2.5d_tilt"
+    | "3d_orbit"
+    | "dolly_zoom"
+    | "hero_reveal"
+    | "card_flip"
+    | "float_perspective";
+  intensity?: number;
+  perspective?: number;
+  startFrame?: number;
+  durationFrames?: number;
+}
+
+export interface AudioVisualizerConfig {
+  audioSrc: string;
+  style?: "bars" | "wave" | "pulse_ring" | "orb";
+  color?: string;
+  accentColor?: string;
+  barCount?: number;
+  position?: "bottom" | "top" | "center";
+  height?: number;
+  opacity?: number;
+  bottom?: number;
+  top?: number;
+}
+
+export interface LottieOverlayConfig {
+  src?: string;
+  animationData?: Record<string, unknown>;
+  loop?: boolean;
+  playbackRate?: number;
+  direction?: "forward" | "backward";
+  width?: number;
+  height?: number;
+  scale?: number;
+  position?: { top?: number; bottom?: number; left?: number; right?: number };
+}
+
+export interface InteractivePollConfig {
+  question: string;
+  badge?: string;
+  options: Array<{
+    label: string;
+    percent: number;
+    votes?: string;
+    isWinner?: boolean;
+  }>;
+  selectFrame?: number;
+  accentColor?: string;
+  position?: { top?: number; left?: number; width?: number };
+}
+
+export interface BentoShowcaseConfig {
+  title?: string;
+  badge?: string;
+  cards: Array<{
+    title: string;
+    value?: string;
+    delta?: string;
+    badge?: string;
+    icon?: string;
+    accentColor?: string;
+    chartPoints?: number[];
+    span?: 1 | 2;
+  }>;
+  position?: { top?: number; width?: number };
+}
+
+export interface CodeShowcaseConfig {
+  title?: string;
+  language?: string;
+  code: string | string[];
+  highlightLines?: number[];
+  addedLines?: number[];
+  removedLines?: number[];
+  typewriter?: boolean;
+  position?: { top?: number; width?: number };
+}
+
+export interface InteractiveMapPinConfig {
+  title?: string;
+  fromLabel: string;
+  toLabel: string;
+  distanceLabel?: string;
+  etaLabel?: string;
+  accentColor?: string;
+  routeStyle?: "curved" | "straight";
+  position?: { top?: number; width?: number };
+}
+
+export interface WhiteboardSketchConfig {
+  title: string;
+  subtitle?: string;
+  theme?: "paper" | "chalkboard" | "dark_blueprint";
+  underlineColor?: string;
+  blocks: Array<{
+    title: string;
+    subtitle?: string;
+    badge?: string;
+    color?: string;
+    highlight?: boolean;
+  }>;
+  showArrows?: boolean;
+  position?: { top?: number; width?: number };
+}
+
+export interface AnimatedDiagramConfig {
+  title?: string;
+  badge?: string;
+  direction?: "horizontal" | "vertical";
+  nodes: Array<{
+    id: string;
+    label: string;
+    sublabel?: string;
+    icon?: string;
+    color?: string;
+  }>;
+  edges?: Array<{
+    from: string;
+    to: string;
+    label?: string;
+    dashed?: boolean;
+  }>;
+  accentColor?: string;
+  position?: { top?: number; width?: number };
+}
+
+export interface AudiogramCardConfig {
+  showTitle?: string;
+  episodeBadge?: string;
+  quote: string;
+  speakerName?: string;
+  speakerCharacter?: string;
+  audioSrc?: string;
+  accentColor?: string;
+  position?: { top?: number; width?: number };
+}
+
 export interface ContextIconConfig {
   icon:
   | "money"
@@ -179,6 +363,7 @@ export interface AnimatedSceneItem {
   words?: Array<{ word: string; start: number; end: number }>;
   highlightWords?: string[];
   character?: string;
+  characterOverrides?: Record<string, any>;
   characterPose?: any;
   characterPoses?: Array<{
     pose: string;
@@ -189,6 +374,7 @@ export interface AnimatedSceneItem {
   }>;
   characterPosition?: "center" | "left" | "right";
   secondaryCharacter?: string;
+  secondaryOverrides?: Record<string, any>;
   secondaryPose?: any;
   secondaryPoses?: Array<{
     pose: string;
@@ -199,6 +385,7 @@ export interface AnimatedSceneItem {
   }>;
   secondaryPosition?: "center" | "left" | "right";
   tertiaryCharacter?: string;
+  tertiaryOverrides?: Record<string, any>;
   tertiaryPose?: any;
   tertiaryPoses?: Array<{
     pose: string;
@@ -230,7 +417,7 @@ export interface AnimatedSceneItem {
   oneTakeTransition?: OneTakeTransitionConfig;
   cameraAngle?: CameraAngle;
   parallax?: boolean;
-  cameraMotion?: "none" | "slow_push" | "slow_pull" | "pan_left" | "pan_right" | "dramatic_zoom";
+  cameraMotion?: "none" | "slow_push" | "slow_pull" | "pan_left" | "pan_right" | "dramatic_zoom" | "organic_handheld";
   cameraShot?: "wide" | "medium" | "close_up";
   poseSequence?: any[];
   secondaryPoseSequence?: any[];
@@ -244,17 +431,46 @@ export interface AnimatedSceneItem {
   continuousMorph?: ContinuousMorphConfig;
   deviceMockup?: DeviceMockupConfig;
   bpm?: number;
+  transition?: SceneTransitionConfig;
+  shotcraftCamera?: ShotcraftCameraConfig;
+  audioVisualizer?: AudioVisualizerConfig;
+  lottie?: LottieOverlayConfig;
+  pollCard?: InteractivePollConfig;
+  bentoShowcase?: BentoShowcaseConfig;
+  codeShowcase?: CodeShowcaseConfig;
+  mapPin?: InteractiveMapPinConfig;
+  whiteboard?: WhiteboardSketchConfig;
+  diagram?: AnimatedDiagramConfig;
+  audiogram?: AudiogramCardConfig;
 }
 
 export interface MotionGraphicsSceneItem {
   type: "motion-graphics-scene";
   start: number;
   duration: number;
-  mgType: "comparison" | "checklist" | "flow" | "time" | "quote_cta" | "app_demo";
+  mgType:
+    | "comparison"
+    | "checklist"
+    | "flow"
+    | "time"
+    | "quote_cta"
+    | "app_demo"
+    | "apple_hero"
+    | "interactive_phone"
+    | "play_store_morph"
+    | "interactive_bento"
+    | "web_browser_demo";
+  interactivePhone?: any;
+  playStoreMorph?: any;
+  interactiveBento?: any;
+  webBrowserDemo?: any;
   title: string;
   subtitle?: string;
   badge?: string;
   imageSrc?: string;
+  logoSrc?: string;
+  ctaLabel?: string;
+  accentColor?: string;
   narration?: string;
   words?: Array<{ word: string; start: number; end: number }>;
   highlightWords?: string[];
@@ -280,6 +496,17 @@ export interface MotionGraphicsSceneItem {
   continuousMorph?: ContinuousMorphConfig;
   deviceMockup?: DeviceMockupConfig;
   bpm?: number;
+  transition?: SceneTransitionConfig;
+  shotcraftCamera?: ShotcraftCameraConfig;
+  audioVisualizer?: AudioVisualizerConfig;
+  lottie?: LottieOverlayConfig;
+  pollCard?: InteractivePollConfig;
+  bentoShowcase?: BentoShowcaseConfig;
+  codeShowcase?: CodeShowcaseConfig;
+  mapPin?: InteractiveMapPinConfig;
+  whiteboard?: WhiteboardSketchConfig;
+  diagram?: AnimatedDiagramConfig;
+  audiogram?: AudiogramCardConfig;
 }
 
 export interface ImageClipItem {
@@ -307,9 +534,63 @@ export interface VideoClipItem {
   duration: number;
   startFrom?: number;
   volume?: number;
+  muted?: boolean;
   fit?: "cover" | "contain";
   fadeIn?: number;
   fadeOut?: number;
+  playbackRate?: number;
+  speedRamp?: {
+    from: number;
+    to: number;
+    segments?: number;
+  };
+  colorGrade?: VideoColorGrade;
+  motion?: MotionPreset;
+  zoomFrom?: number;
+  zoomTo?: number;
+  panXFrom?: number;
+  panXTo?: number;
+  panYFrom?: number;
+  panYTo?: number;
+  letterbox?: boolean | { ratio?: number; color?: string; animate?: boolean };
+  vignette?: boolean;
+  splitMode?: VideoSplitMode;
+  secondaryVideoSrc?: string;
+  secondaryImageSrc?: string;
+  secondaryStartFrom?: number;
+  secondaryPlaybackRate?: number;
+  secondaryLabel?: string;
+  badge?: string;
+  topPillBadge?: string | { text: string; color?: string; accentColor?: string };
+  accentColor?: string;
+  narration?: string;
+  subtitle?: string;
+  words?: Array<{ word: string; start: number; end: number }>;
+  highlightWords?: string[];
+  kineticText?: KineticTextConfig;
+  posterHeadline?: {
+    topLabel?: string;
+    mainText: string;
+    ghostText?: string;
+    accentColor?: string;
+    top?: number;
+  };
+  whipZoom?: "in" | "out" | "bounce";
+  flashIn?: boolean | { color?: string; frames?: number; peakOpacity?: number };
+  impactShake?: boolean | { intensity?: number; decayFrames?: number };
+  glitchBurst?: boolean | { frames?: number; intensity?: number };
+  lightLeak?: boolean | { color?: string; intensity?: number };
+  anamorphicFlare?: boolean | { color?: string };
+  viewfinderHud?: boolean | { tag?: string; fpsLabel?: string; resolution?: string; bpm?: number };
+  filmGrain?: boolean;
+  sfxCue?: string;
+  shotcraftCamera?: ShotcraftCameraConfig;
+  interactiveCursor?: InteractiveCursorConfig;
+  countUp?: CountUpConfig;
+  particleBurst?: ParticleBurstConfig;
+  markerHighlight?: MarkerHighlightConfig;
+  audioVisualizer?: AudioVisualizerConfig;
+  transition?: SceneTransitionConfig;
 }
 
 export interface AudioItem {
@@ -443,4 +724,6 @@ export interface UniversalTimeline {
   cyberHud?: CyberHudConfig | boolean;
   bpm?: number;
   isTransparent?: boolean;
+  defaultTransition?: SceneTransitionConfig;
+  audioVisualizer?: AudioVisualizerConfig;
 }

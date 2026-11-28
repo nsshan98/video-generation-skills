@@ -17,7 +17,86 @@ Usage:
 import json
 import re
 import sys
+import random
+import hashlib
 import argparse
+
+# =============================================================================
+# COMBINATORIAL VARIETY PALETTES, TRANSITIONS & AVATAR MIXERS (ZERO SLOW SHADERS)
+# =============================================================================
+VARIETY_PALETTES = {
+    "emerald_obsidian": {
+        "accent": "#25D366",
+        "secondary": "#A3E635",
+        "bgGradient": "radial-gradient(circle at 50% 35%, rgba(37, 211, 102, 0.16) 0%, #050A07 72%)",
+        "bgTheme": "tech_dot_grid",
+    },
+    "cyber_cyan": {
+        "accent": "#38BDF8",
+        "secondary": "#22D3EE",
+        "bgGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
+        "bgTheme": "tech_dot_grid",
+    },
+    "electric_violet": {
+        "accent": "#A78BFA",
+        "secondary": "#F472B6",
+        "bgGradient": "radial-gradient(circle at 50% 30%, rgba(167, 139, 250, 0.18) 0%, #090714 72%)",
+        "bgTheme": "dark_conflict",
+    },
+    "amber_gold": {
+        "accent": "#F59E0B",
+        "secondary": "#FACC15",
+        "bgGradient": "radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.16) 0%, #0C0A06 72%)",
+        "bgTheme": "golden_sunrise",
+    },
+    "mint_coral": {
+        "accent": "#10B981",
+        "secondary": "#FB7185",
+        "bgGradient": "radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.16) 0%, #07110E 72%)",
+        "bgTheme": "tech_dot_grid",
+    },
+}
+
+FAST_TRANSITIONS = [
+    {"type": "slide", "direction": "from-right", "durationFrames": 12},
+    {"type": "wipe", "direction": "from-left", "durationFrames": 12},
+    {"type": "slide", "direction": "from-left", "durationFrames": 12},
+    {"type": "flip", "direction": "from-right", "durationFrames": 12},
+    {"type": "wipe", "direction": "from-bottom", "durationFrames": 12},
+    {"type": "fade", "durationFrames": 12},
+]
+
+KINETIC_STYLES = ["typewriter", "blur_snap", "3d_flip", "stagger_wave"]
+CAMERA_PRESETS = ["2.5d_tilt", "dolly_zoom", "float_perspective", "hero_reveal"]
+CHARACTER_HAIR_PALETTE = ["#0F172A", "#27272A", "#451A03", "#1E293B", "#312E81"]
+CHARACTER_SHIRT_PALETTE = ["#22C55E", "#38BDF8", "#F59E0B", "#EC4899", "#8B5CF6", "#14B8A6"]
+
+def infer_archetype_and_mood(raw_text, explicit_mode="auto"):
+    t = raw_text.lower()
+    if explicit_mode != "auto":
+        mode = explicit_mode
+    elif any(k in t for k in ["website", "browser", "url", "sign in", "otp", "dashboard", "portal", "saas"]):
+        mode = "web_demo"
+    elif any(k in t for k in ["play store", "app store", "download", "apple", "launch", "promo", "gym"]):
+        mode = "promo"
+    elif any(k in t for k in ["api", "fastapi", "pipeline", "architecture", "benchmark", "code", "hack"]):
+        mode = "tech"
+    else:
+        mode = "story"
+
+    if any(k in t for k in ["gym", "fitness", "workout", "lift", "stronger"]):
+        mood = "fitness"
+    elif mode == "web_demo":
+        mood = "web_demo"
+    elif mode == "promo":
+        mood = "apple_launch"
+    elif any(k in t for k in ["hack", "leak", "police", "threat"]):
+        mood = "cinematic"
+    elif mode == "tech":
+        mood = "explainer"
+    else:
+        mood = "story"
+    return mode, mood
 
 # =============================================================================
 # ACTION METAPHOR PATTERNS
@@ -406,48 +485,123 @@ def analyze_beat_to_scene(sentence, index, orientation="landscape"):
 
     return scene
 
-def synthesize_script_storyboard(script_path, out_path, orientation="landscape", title="Auto Generated Video"):
-    """Main synthesizer function"""
+def synthesize_script_storyboard(
+    script_path,
+    out_path,
+    orientation="landscape",
+    title="Auto Generated Video",
+    mode="auto",
+    silent=False,
+    palette_name="auto",
+    seed=None,
+    bgm_path=None,
+):
+    """Main synthesizer function with Combinatorial Variety Engine."""
     with open(script_path, "r", encoding="utf-8") as f:
         raw_text = f.read()
 
+    if seed is None:
+        h = int(hashlib.sha256(f"{raw_text}:{random.random()}".encode("utf-8")).hexdigest()[:8], 16)
+        seed = h
+    rng = random.Random(seed)
+
+    detected_mode, detected_mood = infer_archetype_and_mood(raw_text, mode)
+    if palette_name == "auto" or palette_name not in VARIETY_PALETTES:
+        palette_name = rng.choice(list(VARIETY_PALETTES.keys()))
+    palette = VARIETY_PALETTES[palette_name]
+
     is_landscape = orientation.lower() in ["landscape", "16:9", "horizontal"]
-    width = 1280 if is_landscape else 1080
-    height = 720 if is_landscape else 1920
+    width = 1920 if (is_landscape and detected_mode in ["promo", "web_demo"]) else (1280 if is_landscape else 1080)
+    height = 1080 if (is_landscape and detected_mode in ["promo", "web_demo"]) else (720 if is_landscape else 1920)
 
     beats = split_into_micro_beats(raw_text)
-    
+
+    # Shuffled pools for unique per-video combinations (never repetitive)
+    trans_pool = list(FAST_TRANSITIONS)
+    rng.shuffle(trans_pool)
+    kin_pool = list(KINETIC_STYLES)
+    rng.shuffle(kin_pool)
+    cam_pool = list(CAMERA_PRESETS)
+    rng.shuffle(cam_pool)
+
+    char_seed_base = rng.randint(100, 9999)
+    shirt_a = rng.choice(CHARACTER_SHIRT_PALETTE)
+    shirt_b = rng.choice([c for c in CHARACTER_SHIRT_PALETTE if c != shirt_a])
+
     scenes = []
     prev_bg = None
     is_alt_zoom = False
 
     for idx, beat in enumerate(beats, 1):
-        scene = analyze_beat_to_scene(beat, idx, orientation)
-        current_bg = scene.get("backgroundTheme", "tech_dot_grid")
+        if silent or detected_mode == "promo":
+            words = beat.split()
+            calc_duration = max(2.6, min(4.2, round(len(words) / 2.2 + 1.2, 1)))
+            kin_style = kin_pool[(idx - 1) % len(kin_pool)]
+            cam_preset = cam_pool[(idx - 1) % len(cam_pool)]
+            scene = {
+                "sceneIndex": idx,
+                "type": "motion-graphics-scene",
+                "mgType": "apple_hero",
+                "duration": calc_duration,
+                "title": "",
+                "accentColor": palette["accent"],
+                "backgroundGradient": palette["bgGradient"],
+                "shotcraftCamera": {"preset": cam_preset, "intensity": 0.65},
+                "kineticText": {
+                    "text": beat.upper() if len(beat) <= 36 else " ".join(words[:6]).upper(),
+                    "style": kin_style,
+                    "fontSize": 56 if is_landscape else 64,
+                    "color": "#FFFFFF",
+                    "accentColor": palette["accent"],
+                    "top": 460 if is_landscape else 780,
+                },
+            }
+            if idx > 1:
+                scene["transition"] = trans_pool[(idx - 2) % len(trans_pool)]
+            scenes.append(scene)
+            continue
 
-        # Vlog-Pacing Framing Rules (Jump-cut camera alternating & punchline zoom):
+        scene = analyze_beat_to_scene(beat, idx, orientation)
+        current_bg = scene.get("backgroundTheme", palette["bgTheme"])
+
+        # Unique procedural character appearance per video via seeded overrides
+        if scene.get("character") and scene["character"] != "none":
+            scene["characterOverrides"] = {
+                "shirtColor": shirt_a if scene["character"] != "customer" else shirt_b,
+                "dicebearSeed": f"char-{char_seed_base}-{scene['character']}",
+            }
+        if scene.get("secondaryCharacter") and scene["secondaryCharacter"] != "none":
+            scene["secondaryOverrides"] = {
+                "shirtColor": shirt_b,
+                "dicebearSeed": f"char-{char_seed_base}-sec",
+            }
+
+        if idx > 1:
+            scene["transition"] = trans_pool[(idx - 2) % len(trans_pool)]
+
         prop_type = scene.get("prop", {}).get("type", "")
         is_punchline = (
-            prop_type in ["punchline_freeze", "fastapi_pillars_swagger"] or
-            "shocked" in str(scene.get("characterPose")) or
-            "হতবাক" in beat or "FastAPI" in beat
+            prop_type in ["punchline_freeze", "fastapi_pillars_swagger"]
+            or "shocked" in str(scene.get("characterPose"))
+            or "হতবাক" in beat
+            or "FastAPI" in beat
         )
 
         if is_punchline:
-            # Dramatic punch-in to 115% for the punchline beat only
             scene["jumpCutZoom"] = "punch_115"
             is_alt_zoom = False
         elif current_bg != prev_bg or idx == 1:
-            # Brand new scene / background resets to clean 100%
             scene["jumpCutZoom"] = "normal"
             is_alt_zoom = True
         else:
-            # Alternate 100% / 107.5% across consecutive jump cuts
             scene["jumpCutZoom"] = "alt_107" if is_alt_zoom else "normal"
             is_alt_zoom = not is_alt_zoom
 
         prev_bg = current_bg
         scenes.append(scene)
+
+    total_duration = round(sum(s["duration"] for s in scenes), 1)
+    is_silent_promo = bool(silent or detected_mode == "promo")
 
     output_data = {
         "title": title,
@@ -455,27 +609,38 @@ def synthesize_script_storyboard(script_path, out_path, orientation="landscape",
         "width": width,
         "height": height,
         "orientation": "landscape" if is_landscape else "vertical",
-        "defaultBackground": "tech_dot_grid",
-        "progressBar": True,
+        "defaultBackground": palette["bgTheme"],
+        "progressBar": {"enabled": True, "color": palette["accent"], "height": 5, "glow": True},
         "cinematicOverlay": True,
-        "autoSfx": True,
-        "mascot": True,
+        "autoSfx": not is_silent_promo,
+        "mascot": not is_silent_promo,
+        "directorMeta": {
+            "seed": seed,
+            "mode": detected_mode,
+            "mood": detected_mood,
+            "palette": palette_name,
+            "recommendedBgmCommand": f"node scripts/bgm-picker.mjs --mood={detected_mood} --duration={int(total_duration + 2)} --out=generated/<name>/audio/bgm.mp3",
+        },
         "scenes": scenes,
     }
+    if bgm_path:
+        output_data["bgm"] = {"src": bgm_path, "volume": 0.84 if is_silent_promo else 0.28, "autoDucking": not is_silent_promo}
 
+    import os
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(output_data, f, ensure_ascii=False, indent=2)
 
-    total_duration = sum(s["duration"] for s in scenes)
-    print(f"==================================================")
-    print(f"✓ Micro-Beat Storyboard Synthesized Successfully!")
+    print("==================================================")
+    print("✓ Micro-Beat Storyboard Synthesized Successfully!")
     print(f"📁 Source Script : {script_path}")
     print(f"🎬 Output JSON   : {out_path}")
+    print(f"🎨 Variety Seed  : {seed} (palette={palette_name}, mode={detected_mode}, mood={detected_mood})")
     print(f"📐 Canvas Ratio  : {width}x{height} ({'16:9 Landscape' if is_landscape else '9:16 Vertical'})")
     print(f"⚡ Total Beats   : {len(scenes)} (Avg {round(total_duration/len(scenes), 1)}s per beat)")
-    print(f"⏱ Total Duration: {round(total_duration, 1)}s ({int(total_duration*30)} frames)")
-    print(f"🤖 Corner Mascot : Enabled (MascotRobot)")
-    print(f"==================================================")
+    print(f"⏱ Total Duration: {total_duration}s ({int(total_duration*30)} frames)")
+    print("==================================================")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Universal AI Video Storyboard Director")
@@ -483,6 +648,21 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, help="Path to output JSON storyboard")
     parser.add_argument("--orientation", default="landscape", choices=["landscape", "vertical"], help="Orientation")
     parser.add_argument("--title", default="Dynamic Explainer Video", help="Video Title")
+    parser.add_argument("--mode", default="auto", choices=["auto", "story", "promo", "web_demo", "tech"], help="Archetype mode")
+    parser.add_argument("--silent", action="store_true", help="Voiceover-free, caption-free Apple-style promo")
+    parser.add_argument("--palette", default="auto", help="Accent palette name or auto")
+    parser.add_argument("--seed", type=int, default=None, help="Optional integer seed for reproducible variation")
+    parser.add_argument("--bgm", default=None, help="Optional BGM path relative to template/public or generated/")
     args = parser.parse_args()
 
-    synthesize_script_storyboard(args.script, args.out, args.orientation, args.title)
+    synthesize_script_storyboard(
+        args.script,
+        args.out,
+        args.orientation,
+        args.title,
+        args.mode,
+        args.silent,
+        args.palette,
+        args.seed,
+        args.bgm,
+    )

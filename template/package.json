@@ -14,13 +14,26 @@
     "tts": "node scripts/tts-engine.mjs"
   },
   "dependencies": {
+    "@dicebear/avataaars": "^9.4.2",
+    "@dicebear/core": "^9.4.3",
+    "@dicebear/micah": "^9.4.2",
+    "@dicebear/notionists": "^9.4.2",
+    "@dicebear/open-peeps": "^9.4.2",
     "@remotion/cli": "4.0.539",
-    "@remotion/google-fonts": "^4.0.539",
+    "@remotion/google-fonts": "4.0.539",
+    "@remotion/lottie": "^4.0.539",
+    "@remotion/media-utils": "^4.0.539",
+    "@remotion/noise": "^4.0.539",
+    "@remotion/paths": "^4.0.539",
+    "@remotion/shapes": "^4.0.539",
+    "@remotion/transitions": "^4.0.539",
+    "lottie-web": "^5.13.0",
     "msedge-tts": "^2.1.1",
     "node-edge-tts": "^1.2.12",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "remotion": "4.0.539"
+    "remotion": "4.0.539",
+    "roughjs": "^4.6.6"
   },
   "devDependencies": {
     "@types/node": "22.15.30",

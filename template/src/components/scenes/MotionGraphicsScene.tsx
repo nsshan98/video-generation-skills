@@ -9,7 +9,22 @@ import {
   staticFile,
 } from "remotion";
 import { MarkerHighlight, TornPaperCard, SubtitlePill, CyberHudOverlay, KineticText } from "../overlays";
-import { AnimatedCursor, CountUpNumber, ParticleBurst, TravelerGuide, ContinuousMorphContainer, DeviceMockup } from "../interactive";
+import {
+  AnimatedCursor,
+  CountUpNumber,
+  ParticleBurst,
+  TravelerGuide,
+  ContinuousMorphContainer,
+  DeviceMockup,
+  ShotcraftCamera,
+  InteractiveEffectsLayer,
+} from "../interactive";
+import {
+  InteractivePhoneShowcase,
+  PlayStoreMorphFinale,
+  InteractiveBentoShowcase,
+} from "./PlayStoreInteractiveScene";
+import { WebBrowserDemoScene } from "./WebBrowserDemoScene";
 
 export type MotionGraphicsType =
   | "comparison"
@@ -17,7 +32,12 @@ export type MotionGraphicsType =
   | "flow"
   | "time"
   | "quote_cta"
-  | "app_demo";
+  | "app_demo"
+  | "apple_hero"
+  | "interactive_phone"
+  | "play_store_morph"
+  | "interactive_bento"
+  | "web_browser_demo";
 
 export interface MotionGraphicsSceneProps {
   type: MotionGraphicsType;
@@ -25,6 +45,9 @@ export interface MotionGraphicsSceneProps {
   subtitle?: string;
   badge?: string;
   imageSrc?: string;
+  logoSrc?: string;
+  ctaLabel?: string;
+  accentColor?: string;
   narration?: string;
   words?: Array<{ word: string; start: number; end: number }>;
   highlightWords?: string[];
@@ -55,6 +78,20 @@ export interface MotionGraphicsSceneProps {
   traveler?: any;
   continuousMorph?: any;
   deviceMockup?: any;
+  shotcraftCamera?: any;
+  audioVisualizer?: any;
+  lottie?: any;
+  pollCard?: any;
+  bentoShowcase?: any;
+  codeShowcase?: any;
+  mapPin?: any;
+  whiteboard?: any;
+  diagram?: any;
+  audiogram?: any;
+  interactivePhone?: any;
+  playStoreMorph?: any;
+  interactiveBento?: any;
+  webBrowserDemo?: any;
 }
 
 export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
@@ -63,6 +100,9 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
   subtitle,
   badge,
   imageSrc,
+  logoSrc,
+  ctaLabel,
+  accentColor = "#25D366",
   narration,
   words,
   highlightWords = [],
@@ -88,6 +128,20 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
   traveler,
   continuousMorph,
   deviceMockup,
+  shotcraftCamera,
+  audioVisualizer,
+  lottie,
+  pollCard,
+  bentoShowcase,
+  codeShowcase,
+  mapPin,
+  whiteboard,
+  diagram,
+  audiogram,
+  interactivePhone,
+  playStoreMorph,
+  interactiveBento,
+  webBrowserDemo,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -103,14 +157,161 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
         background: backgroundGradient,
         backgroundSize: "100% 100%, 36px 36px, 100% 100%",
         overflow: "hidden",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        padding: "100px 44px 80px 44px",
         fontFamily: "'Hind Siliguri', sans-serif",
-        boxSizing: "border-box",
       }}
     >
+      <ShotcraftCamera config={shotcraftCamera}>
+        {/* MODE G: APPLE-STYLE FULL-BLEED HERO / LAUNCH SHOWCASE (Edge-to-Edge) */}
+        {type === "apple_hero" && (() => {
+          const logoSpring = spring({
+            frame: Math.max(0, frame - 4),
+            fps,
+            config: { damping: 14, stiffness: 130 },
+          });
+          const ctaSpring = spring({
+            frame: Math.max(0, frame - 10),
+            fps,
+            config: { damping: 13, stiffness: 150 },
+          });
+          const clickFrame = interactiveCursor?.clickFrame ?? 9999;
+          const isClicked = frame >= clickFrame;
+          const ctaBounce =
+            isClicked && frame < clickFrame + 12
+              ? interpolate(frame - clickFrame, [0, 4, 12], [1, 0.92, 1.06], { extrapolateRight: "clamp" })
+              : isClicked
+              ? 1.04
+              : 1;
+          const bgZoom = interpolate(frame, [0, Math.max(60, fps * 3)], [1.0, 1.06], {
+            extrapolateRight: "clamp",
+          });
+
+          return (
+            <AbsoluteFill style={{ pointerEvents: "none" }}>
+              {imageSrc && (
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    transform: `scale(${bgZoom})`,
+                    transformOrigin: "center center",
+                  }}
+                >
+                  <Img
+                    src={staticFile(imageSrc)}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
+                  />
+                  {(logoSrc || title || ctaLabel || kineticText) && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        background:
+                          "linear-gradient(180deg, rgba(5,10,7,0.72) 0%, rgba(5,10,7,0.3) 48%, rgba(5,10,7,0.82) 100%)",
+                      }}
+                    />
+                  )}
+                </div>
+              )}
+
+              {logoSrc && (
+                <div
+                  style={{
+                    position: "absolute",
+                    top: ctaLabel ? "33%" : "42%",
+                    left: "50%",
+                    transform: `translate(-50%, -50%) scale(${logoSpring})`,
+                    opacity: logoSpring,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: 24,
+                    zIndex: 12,
+                  }}
+                >
+                  <Img
+                    src={staticFile(logoSrc)}
+                    style={{
+                      maxWidth: 640,
+                      maxHeight: 220,
+                      objectFit: "contain",
+                      filter: "drop-shadow(0 10px 30px rgba(0,0,0,0.85))",
+                    }}
+                  />
+                </div>
+              )}
+
+              {ctaLabel && (
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: 340,
+                    left: "50%",
+                    transform: `translateX(-50%) scale(${ctaSpring * ctaBounce})`,
+                    opacity: ctaSpring,
+                    zIndex: 14,
+                    background: isClicked
+                      ? accentColor
+                      : `linear-gradient(135deg, ${accentColor}, #16A34A)`,
+                    color: "#050A07",
+                    padding: "22px 46px",
+                    borderRadius: 999,
+                    fontSize: 32,
+                    fontWeight: 900,
+                    letterSpacing: "0.04em",
+                    whiteSpace: "nowrap",
+                    boxShadow: isClicked
+                      ? `0 0 50px ${accentColor}, 0 18px 40px rgba(0,0,0,0.7)`
+                      : `0 0 28px ${accentColor}88, 0 18px 40px rgba(0,0,0,0.65)`,
+                    border: "3px solid rgba(255,255,255,0.35)",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 14,
+                  }}
+                >
+                  <span>▶</span>
+                  <span>{ctaLabel}</span>
+                </div>
+              )}
+            </AbsoluteFill>
+          );
+        })()}
+
+        {/* MODE H: 3D INTERACTIVE CROPPED PHONE SHOWCASE */}
+        {type === "interactive_phone" && interactivePhone && (
+          <InteractivePhoneShowcase config={interactivePhone} />
+        )}
+
+        {/* MODE I: GOOGLE PLAY ICON -> STORE CARD -> LIVE INSTALL MORPH */}
+        {type === "play_store_morph" && playStoreMorph && (
+          <PlayStoreMorphFinale config={playStoreMorph} />
+        )}
+
+        {/* MODE J: APPLE KEYNOTE INTERACTIVE BENTO WIDGET GRID */}
+        {type === "interactive_bento" && (
+          <InteractiveBentoShowcase config={interactiveBento} />
+        )}
+
+        {/* MODE K: INTERACTIVE WEB BROWSER WALKTHROUGH (DESKTOP & MOBILE) */}
+        {type === "web_browser_demo" && webBrowserDemo && (
+          <WebBrowserDemoScene config={webBrowserDemo} />
+        )}
+
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            padding: "100px 44px 80px 44px",
+            boxSizing: "border-box",
+            position: "relative",
+          }}
+        >
       {/* 1. Top Category Badge */}
       {badge && (
         <div
@@ -132,21 +333,25 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
       )}
 
       {/* 2. Main Title */}
-      <h1
-        style={{
-          color: "#ffffff",
-          fontSize: 44,
-          fontWeight: 800,
-          textAlign: "center",
-          margin: "0 0 16px 0",
-          lineHeight: 1.25,
-          textShadow: "0 4px 12px rgba(0,0,0,0.5)",
-          transform: `scale(${headerSpring})`,
-          maxWidth: 960,
-        }}
-      >
-        {title}
-      </h1>
+      {title && (
+        <h1
+          style={{
+            color: "#ffffff",
+            fontSize: 44,
+            fontWeight: 800,
+            textAlign: "center",
+            margin: "0 0 16px 0",
+            lineHeight: 1.25,
+            textShadow: "0 4px 12px rgba(0,0,0,0.5)",
+            transform: `scale(${headerSpring})`,
+            maxWidth: 960,
+            position: "relative",
+            zIndex: 10,
+          }}
+        >
+          {title}
+        </h1>
+      )}
 
       {/* Subtitle */}
       {subtitle && (
@@ -822,25 +1027,31 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
 
       {/* Kinetic Typography */}
       {kineticText && (
-        <div
-          style={{
-            position: "absolute",
-            top: kineticText.position?.top ?? 220,
-            left: kineticText.position?.left ?? 0,
-            right: kineticText.position?.right ?? 0,
-            bottom: kineticText.position?.bottom,
-            display: "flex",
-            justifyContent: "center",
-            zIndex: 16,
-            pointerEvents: "none",
+        <KineticText
+          config={{
+            ...kineticText,
+            top: kineticText.top ?? kineticText.position?.top ?? 500,
           }}
-        >
-          <KineticText config={kineticText} />
-        </div>
+        />
       )}
 
       {/* Single-Take Continuous Traveler Guide */}
       {traveler && <TravelerGuide config={traveler} />}
+
+      {/* Extended Interactive Suite (Audio Visualizer, Lottie, Poll, Bento, Code, Map Pin, Whiteboard, Diagram, Audiogram) */}
+      <InteractiveEffectsLayer
+        audioVisualizer={audioVisualizer}
+        lottie={lottie}
+        pollCard={pollCard}
+        bentoShowcase={bentoShowcase}
+        codeShowcase={codeShowcase}
+        mapPin={mapPin}
+        whiteboard={whiteboard}
+        diagram={diagram}
+        audiogram={audiogram}
+      />
+        </div>
+      </ShotcraftCamera>
 
       {/* Technical Cyberpunk HUD Overlay */}
       {cyberHud && (

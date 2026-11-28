@@ -1,0 +1,100 @@
+{
+  "title": "Interactive Extensions v5.3 Showcase",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "progressBar": true,
+  "autoSfx": false,
+  "cinematicOverlay": true,
+  "defaultTransition": {
+    "type": "slide",
+    "direction": "from-right",
+    "durationFrames": 12
+  },
+  "scenes": [
+    {
+      "sceneIndex": 1,
+      "type": "motion-graphics-scene",
+      "mgType": "comparison",
+      "duration": 4.0,
+      "title": "নতুন ইন্টারঅ্যাক্টিভ ড্যাশবোর্ড",
+      "subtitle": "রিয়েল-টাইম ডেটা ও স্মার্ট ট্র্যাকিং",
+      "badge": "v5.3 BENTO",
+      "narration": "নতুন বেন্টো গ্রিড ও ২.৫ডি ক্যামেরা দিয়ে আপনার প্রমো হবে আরও জীবন্ত!",
+      "shotcraftCamera": {
+        "preset": "2.5d_tilt",
+        "intensity": 0.9
+      },
+      "bentoShowcase": {
+        "badge": "লাইভ অ্যানালিটিক্স",
+        "cards": [
+          {
+            "title": "মোট সেলস গ্রোথ",
+            "value": "+248%",
+            "delta": "↑ এই মাসে",
+            "chartPoints": [12, 19, 24, 38, 52, 74, 96],
+            "span": 2
+          },
+          {
+            "title": "ফ্রড ব্লকড",
+            "value": "99.2%",
+            "accentColor": "#38BDF8"
+          },
+          {
+            "title": "কনভার্সন",
+            "value": "4.8x",
+            "badge": "TOP"
+          }
+        ]
+      }
+    },
+    {
+      "sceneIndex": 2,
+      "type": "motion-graphics-scene",
+      "mgType": "flow",
+      "duration": 4.0,
+      "title": "লাইভ পোল ও ডেলিভারি রুট",
+      "badge": "INTERACTIVE",
+      "narration": "দর্শকরা লাইভ পোল আর অ্যানিমেটেড ম্যাপ রুট দেখতে পাবে।",
+      "pollCard": {
+        "badge": "কুইজ পোল",
+        "question": "সবচেয়ে দ্রুত ডেলিভারি মেথড কোনটি?",
+        "selectFrame": 20,
+        "options": [
+          { "label": "এক্সপ্রেস রাইডার", "percent": 76, "votes": "2.1K", "isWinner": true },
+          { "label": "সাধারণ কুরিয়ার", "percent": 24, "votes": "660" }
+        ]
+      },
+      "mapPin": {
+        "title": "রুট প্রিভিউ",
+        "fromLabel": "ঢাকা",
+        "toLabel": "সিলেট",
+        "distanceLabel": "240 km",
+        "etaLabel": "5h",
+        "position": { "top": 1060 }
+      }
+    },
+    {
+      "sceneIndex": 3,
+      "type": "motion-graphics-scene",
+      "mgType": "app_demo",
+      "duration": 4.0,
+      "title": "অটোমেটেড টাইপরাইটার কোড প্রিভিউ",
+      "badge": "TECH EXPLAINER",
+      "narration": "ডেভেলপার এক্সপ্লেইনার ভিডিওর জন্য অটো কোড হাইলাইট ও ডিফ!",
+      "codeShowcase": {
+        "title": "pipeline.ts",
+        "language": "ts",
+        "typewriter": true,
+        "highlightLines": [2],
+        "addedLines": [3],
+        "code": [
+          "const scene = buildTimeline(script);",
+          "if (scene.hasTransitions) {",
+          "  renderTransitionSeries(scene);",
+          "}"
+        ]
+      }
+    }
+  ]
+}

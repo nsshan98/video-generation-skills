@@ -295,7 +295,8 @@ export type CameraMotion =
   | "slow_pull"
   | "pan_left"
   | "pan_right"
-  | "dramatic_zoom";
+  | "dramatic_zoom"
+  | "organic_handheld";
 
 export type CameraShot = "wide" | "medium" | "close_up";
 export type EmotionEffect = "none" | "tears" | "sweat" | "sigh" | "shock_lines";

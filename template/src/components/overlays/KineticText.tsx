@@ -1,7 +1,7 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig, spring, interpolate } from "remotion";
 
-export type KineticStyle = "3d_flip" | "stagger_wave" | "blur_snap" | "neon_pulse";
+export type KineticStyle = "3d_flip" | "stagger_wave" | "blur_snap" | "neon_pulse" | "typewriter";
 
 export interface KineticTextConfig {
   text: string;
@@ -12,6 +12,8 @@ export interface KineticTextConfig {
   delayFrames?: number;
   align?: "center" | "left" | "right";
   top?: number;
+  charsPerFrame?: number;
+  highlightCount?: number;
 }
 
 interface KineticTextProps {
@@ -32,6 +34,90 @@ export const KineticText: React.FC<KineticTextProps> = ({ config }) => {
   const fontSize = config.fontSize ?? 48;
   const color = config.color ?? "#ffffff";
   const accent = config.accentColor ?? "#22c55e";
+
+  if (styleType === "typewriter") {
+    const rawText = config.text.trim();
+    const cps = config.charsPerFrame ?? Math.max(0.75, rawText.length / 26);
+    const visibleCount = Math.min(rawText.length, Math.floor(localFrame * cps));
+    const typedSlice = rawText.slice(0, visibleCount);
+    const isTyping = visibleCount < rawText.length || Math.floor(localFrame / 9) % 2 === 0;
+    const totalWords = words.length;
+    const hlTail = config.highlightCount ?? Math.min(2, Math.max(1, Math.floor(totalWords / 2)));
+
+    // Split already-typed text into words while preserving exact typewriter progression
+    let consumed = 0;
+    return (
+      <div
+        style={{
+          position: "absolute",
+          top: `${top}px`,
+          left: "50%",
+          transform: "translateX(-50%)",
+          width: "90%",
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: config.align === "left" ? "flex-start" : config.align === "right" ? "flex-end" : "center",
+          gap: "8px 18px",
+          zIndex: 55,
+          pointerEvents: "none",
+        }}
+      >
+        {words.map((word, idx) => {
+          const wordStart = consumed;
+          consumed += word.length + 1;
+          if (visibleCount <= wordStart) return null;
+          const partialWord = word.slice(0, Math.max(0, visibleCount - wordStart));
+          const isTailHighlight = idx >= totalWords - hlTail;
+          const isCurrentWord = visibleCount <= consumed - 1 || idx === words.length - 1;
+          return (
+            <span
+              key={idx}
+              style={{
+                fontFamily: "'Hind Siliguri', 'Inter', sans-serif",
+                fontSize: `${fontSize}px`,
+                fontWeight: 900,
+                color: isTailHighlight ? accent : color,
+                display: "inline-flex",
+                alignItems: "center",
+                whiteSpace: "nowrap",
+                lineHeight: 1.15,
+                letterSpacing: "-0.01em",
+                textShadow: isTailHighlight
+                  ? `0 0 26px ${accent}55, 0 4px 16px rgba(0,0,0,0.85)`
+                  : "0 4px 16px rgba(0,0,0,0.85)",
+              }}
+            >
+              {partialWord}
+              {isCurrentWord && visibleCount === Math.min(rawText.length, wordStart + partialWord.length) && isTyping && (
+                <span
+                  style={{
+                    display: "inline-block",
+                    width: Math.max(4, Math.round(fontSize * 0.08)),
+                    height: Math.round(fontSize * 0.9),
+                    backgroundColor: accent,
+                    marginLeft: 6,
+                    borderRadius: 2,
+                    boxShadow: `0 0 16px ${accent}`,
+                  }}
+                />
+              )}
+            </span>
+          );
+        })}
+        {typedSlice.length === 0 && isTyping && (
+          <span
+            style={{
+              display: "inline-block",
+              width: 5,
+              height: Math.round(fontSize * 0.9),
+              backgroundColor: accent,
+              boxShadow: `0 0 16px ${accent}`,
+            }}
+          />
+        )}
+      </div>
+    );
+  }
 
   return (
     <div

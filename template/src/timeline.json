@@ -1,1765 +1,2536 @@
 {
-  "width": 1080,
-  "height": 1920,
-  "fps": 30,
-  "durationInFrames": 3976,
-  "title": "GTA 6 Mega Leak: The Fire Stick Hacker Story",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "durationInFrames": 2293,
+  "title": "BUILT NOT BOUGHT",
   "progressBar": true,
   "autoSfx": true,
   "items": [
     {
-      "type": "animated-scene",
-      "sceneIndex": 1,
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-01.mp4",
       "start": 0,
-      "duration": 20.8,
-      "subtitle": "১৮ই সেপ্টেম্বর ২০২২: ইন্টারনেটে GTA 6-এর ৯০টি ভিডিও লিক!",
-      "narration": "আঠারোই সেপ্টেম্বর, দুই হাজার বাইশ। সকালবেলা ঘুম থেকে উঠেই পুরো বিশ্ব এক অবিশ্বাস্য ঘটনার সাক্ষী হলো। ইতিহাসের সবচেয়ে গোপনীয় এবং মোস্ট অ্যাওয়েটেড গেম জিটিএ সিক্স-এর নব্বইটি আনরিলিজড ভিডিও ইন্টারনেটে প্রকাশ্যে ঘুরছে! শতাব্দীর সবচেয়ে বড় গেমিং লিক!",
-      "words": [
-        {
-          "word": "আঠারোই",
-          "start": 0,
-          "end": 0.56
-        },
-        {
-          "word": "সেপ্টেম্বর,",
-          "start": 0.56,
-          "end": 1.64
-        },
-        {
-          "word": "দুই",
-          "start": 1.64,
-          "end": 1.96
-        },
-        {
-          "word": "হাজার",
-          "start": 1.96,
-          "end": 2.44
-        },
-        {
-          "word": "বাইশ।",
-          "start": 2.44,
-          "end": 3.16
-        },
-        {
-          "word": "সকালবেলা",
-          "start": 3.16,
-          "end": 3.88
-        },
-        {
-          "word": "ঘুম",
-          "start": 3.88,
-          "end": 4.2
-        },
-        {
-          "word": "থেকে",
-          "start": 4.2,
-          "end": 4.6
-        },
-        {
-          "word": "উঠেই",
-          "start": 4.6,
-          "end": 5
-        },
-        {
-          "word": "পুরো",
-          "start": 5,
-          "end": 5.4
-        },
-        {
-          "word": "বিশ্ব",
-          "start": 5.4,
-          "end": 5.88
-        },
-        {
-          "word": "এক",
-          "start": 5.88,
-          "end": 6.12
-        },
-        {
-          "word": "অবিশ্বাস্য",
-          "start": 6.12,
-          "end": 7
-        },
-        {
-          "word": "ঘটনার",
-          "start": 7,
-          "end": 7.48
-        },
-        {
-          "word": "সাক্ষী",
-          "start": 7.48,
-          "end": 8.04
-        },
-        {
-          "word": "হলো।",
-          "start": 8.04,
-          "end": 8.68
-        },
-        {
-          "word": "ইতিহাসের",
-          "start": 8.68,
-          "end": 9.4
-        },
-        {
-          "word": "সবচেয়ে",
-          "start": 9.4,
-          "end": 9.96
-        },
-        {
-          "word": "গোপনীয়",
-          "start": 9.96,
-          "end": 10.52
-        },
-        {
-          "word": "এবং",
-          "start": 10.52,
-          "end": 10.84
-        },
-        {
-          "word": "মোস্ট",
-          "start": 10.84,
-          "end": 11.32
-        },
-        {
-          "word": "অ্যাওয়েটেড",
-          "start": 11.32,
-          "end": 12.2
-        },
-        {
-          "word": "গেম",
-          "start": 12.2,
-          "end": 12.52
-        },
-        {
-          "word": "জিটিএ",
-          "start": 12.52,
-          "end": 13
-        },
-        {
-          "word": "সিক্স-এর",
-          "start": 13,
-          "end": 13.84
-        },
-        {
-          "word": "নব্বইটি",
-          "start": 13.84,
-          "end": 14.48
-        },
-        {
-          "word": "আনরিলিজড",
-          "start": 14.48,
-          "end": 15.2
-        },
-        {
-          "word": "ভিডিও",
-          "start": 15.2,
-          "end": 15.68
-        },
-        {
-          "word": "ইন্টারনেটে",
-          "start": 15.68,
-          "end": 16.56
-        },
-        {
-          "word": "প্রকাশ্যে",
-          "start": 16.56,
-          "end": 17.36
-        },
-        {
-          "word": "ঘুরছে!",
-          "start": 17.36,
-          "end": 18.16
-        },
-        {
-          "word": "শতাব্দীর",
-          "start": 18.16,
-          "end": 18.88
-        },
-        {
-          "word": "সবচেয়ে",
-          "start": 18.88,
-          "end": 19.44
-        },
-        {
-          "word": "বড়",
-          "start": 19.44,
-          "end": 19.68
-        },
-        {
-          "word": "গেমিং",
-          "start": 19.68,
-          "end": 20.16
-        },
-        {
-          "word": "লিক!",
-          "start": 20.16,
-          "end": 20.8
-        }
-      ],
-      "highlightWords": [
-        "জিটিএ সিক্স",
-        "নব্বইটি",
-        "গেমিং লিক"
-      ],
-      "character": "none",
-      "characterPose": "standing",
-      "characterPosition": "center",
-      "backgroundTheme": "dark_conflict",
-      "prop": {
-        "type": "leaked_media_grid"
+      "duration": 2.42,
+      "startFrom": 0,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.72,
+      "colorGrade": "teal_orange",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "posterHeadline": {
+        "topLabel": "FITNESS CUT",
+        "mainText": "BUILT NOT BOUGHT",
+        "ghostText": "BUILT",
+        "accentColor": "#ef4444"
       },
-      "screenShake": true,
-      "cameraAngle": "dutch_left",
-      "parallax": true,
-      "cameraMotion": "slow_push",
-      "lightingMood": "tense_red",
-      "brandingBadge": {
-        "logo": "",
-        "brandName": "GRAND THEFT AUTO VI",
-        "subtext": "HISTORIC 90 CLIPS & SOURCE CODE LEAK",
-        "accentColor": "#f43f5e",
-        "start": 0,
-        "duration": 20.8
+      "lightLeak": {
+        "color": "#ef4444",
+        "intensity": 0.45
       },
-      "topPillBadge": {
-        "icon": "🔥",
-        "text": "HISTORIC GTA 6 LEAK",
-        "color": "#f43f5e"
+      "viewfinderHud": {
+        "tag": "RAW",
+        "fpsLabel": "120FPS",
+        "resolution": "4K",
+        "bpm": 124
       },
-      "jumpCutZoom": "normal"
+      "filmGrain": true,
+      "sfxCue": "sub_boom"
     },
     {
-      "type": "animated-scene",
-      "sceneIndex": 2,
-      "start": 20.8,
-      "duration": 15.2,
-      "subtitle": "১০ বছরের গোপনীয়তা শেষ—সোর্স কোড হ্যাকারের কব্জায়!",
-      "narration": "বিলিয়ন ডলারের কোম্পানি রকস্টার গেমসের হেডকোয়ার্টারে তখন চরম হাহাকার। দীর্ঘ এক দশকের কঠোর গোপনীয়তা মাত্র কয়েক ঘণ্টার মধ্যে ধূলিসাৎ! শুধু ভিডিওই নয়, গেমটির আসল সোর্স কোডও তখন হ্যাকারের কব্জায়!",
-      "words": [
-        {
-          "word": "বিলিয়ন",
-          "start": 0,
-          "end": 0.53
-        },
-        {
-          "word": "ডলারের",
-          "start": 0.53,
-          "end": 1.06
-        },
-        {
-          "word": "কোম্পানি",
-          "start": 1.06,
-          "end": 1.73
-        },
-        {
-          "word": "রকস্টার",
-          "start": 1.73,
-          "end": 2.34
-        },
-        {
-          "word": "গেমসের",
-          "start": 2.34,
-          "end": 2.87
-        },
-        {
-          "word": "হেডকোয়ার্টারে",
-          "start": 2.87,
-          "end": 3.92
-        },
-        {
-          "word": "তখন",
-          "start": 3.92,
-          "end": 4.22
-        },
-        {
-          "word": "চরম",
-          "start": 4.22,
-          "end": 4.53
-        },
-        {
-          "word": "হাহাকার।",
-          "start": 4.53,
-          "end": 5.43
-        },
-        {
-          "word": "দীর্ঘ",
-          "start": 5.43,
-          "end": 5.88
-        },
-        {
-          "word": "এক",
-          "start": 5.88,
-          "end": 6.11
-        },
-        {
-          "word": "দশকের",
-          "start": 6.11,
-          "end": 6.56
-        },
-        {
-          "word": "কঠোর",
-          "start": 6.56,
-          "end": 6.94
-        },
-        {
-          "word": "গোপনীয়তা",
-          "start": 6.94,
-          "end": 7.62
-        },
-        {
-          "word": "মাত্র",
-          "start": 7.62,
-          "end": 8.07
-        },
-        {
-          "word": "কয়েক",
-          "start": 8.07,
-          "end": 8.45
-        },
-        {
-          "word": "ঘণ্টার",
-          "start": 8.45,
-          "end": 8.98
-        },
-        {
-          "word": "মধ্যে",
-          "start": 8.98,
-          "end": 9.43
-        },
-        {
-          "word": "ধূলিসাৎ!",
-          "start": 9.43,
-          "end": 10.33
-        },
-        {
-          "word": "শুধু",
-          "start": 10.33,
-          "end": 10.71
-        },
-        {
-          "word": "ভিডিওই",
-          "start": 10.71,
-          "end": 11.24
-        },
-        {
-          "word": "নয়,",
-          "start": 11.24,
-          "end": 11.65
-        },
-        {
-          "word": "গেমটির",
-          "start": 11.65,
-          "end": 12.18
-        },
-        {
-          "word": "আসল",
-          "start": 12.18,
-          "end": 12.48
-        },
-        {
-          "word": "সোর্স",
-          "start": 12.48,
-          "end": 12.94
-        },
-        {
-          "word": "কোডও",
-          "start": 12.94,
-          "end": 13.31
-        },
-        {
-          "word": "তখন",
-          "start": 13.31,
-          "end": 13.62
-        },
-        {
-          "word": "হ্যাকারের",
-          "start": 13.62,
-          "end": 14.37
-        },
-        {
-          "word": "কব্জায়!",
-          "start": 14.37,
-          "end": 15.2
-        }
-      ],
-      "highlightWords": [
-        "রকস্টার গেমস",
-        "চরম হাহাকার",
-        "সোর্স কোড"
-      ],
-      "character": "rafi",
-      "characterPose": "head_in_hands",
-      "characterPosition": "center",
-      "backgroundTheme": "corporate_office",
-      "pinNote": {
-        "text": "CRITICAL ALERT: Internal Slack & Source Code Breached",
-        "theme": "danger",
-        "start": 1.5,
-        "duration": 5.5
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-02.mp4",
+      "start": 2.0867,
+      "duration": 1.94,
+      "startFrom": 0,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1,
+      "speedRamp": {
+        "from": 0.72,
+        "to": 1.65,
+        "segments": 4
       },
-      "prop": {
-        "type": "office_desk_computer"
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "out",
+      "anamorphicFlare": {
+        "color": "#ef4444"
       },
-      "screenShake": true,
-      "cameraAngle": "dutch_left",
-      "parallax": true,
-      "cameraMotion": "dramatic_zoom",
-      "lightingMood": "tense_red",
-      "brandingBadge": {
-        "logo": "",
-        "brandName": "ROCKSTAR GAMES",
-        "subtext": "GLOBAL HEADQUARTERS • NEW YORK",
-        "accentColor": "#f9a01b",
-        "start": 0,
-        "duration": 15
-      },
-      "topPillBadge": {
-        "icon": "🚨",
-        "text": "CRITICAL EMERGENCY",
-        "color": "#f97316"
-      },
-      "jumpCutZoom": "alt_107"
+      "filmGrain": true,
+      "sfxCue": "riser_whoosh",
+      "transition": {
+        "type": "slide",
+        "durationFrames": 8
+      }
     },
     {
-      "type": "animated-scene",
-      "sceneIndex": 3,
-      "start": 36,
-      "duration": 20,
-      "subtitle": "কোনো আন্তর্জাতিক মাফিয়া নয়—মাত্র ১৮ বছরের তরুণ আরিয়ান!",
-      "narration": "কিন্তু প্রশ্ন হলো, বিশ্বের অন্যতম সুরক্ষিত কোম্পানির ডিফেন্স ভেঙে এত বড় সাইবার ডাকাতি কে করল? কোনো আন্তর্জাতিক সাইবার মাফিয়া? নাকি বিদেশি কোনো ইন্টেলিজেন্স এজেন্সি? না! এই পুরো কাণ্ডটি ঘটিয়েছিল আরিয়ান কুর্তাজ নামের মাত্র আঠারো বছর বয়সী এক অটিস্টিক তরুণ!",
-      "words": [
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-03.mp4",
+      "start": 4.0267,
+      "duration": 0.87,
+      "startFrom": 0,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "EVERY REP",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-04.mp4",
+      "start": 4.8967,
+      "duration": 1.16,
+      "startFrom": 0,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-05.mp4",
+      "start": 6.0567,
+      "duration": 0.87,
+      "startFrom": 0,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "UNBROKEN",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-06.mp4",
+      "start": 6.9267,
+      "duration": 1.16,
+      "startFrom": 0,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-07.mp4",
+      "start": 7.7534,
+      "duration": 2.18,
+      "startFrom": 0,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.85,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "splitMode": "pip_bottom_right",
+      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-08.mp4",
+      "secondaryLabel": "FOCUS CAM",
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.65
+      },
+      "lightLeak": {
+        "color": "#38bdf8",
+        "intensity": 0.35
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "countUp": {
+        "from": 0,
+        "to": 124,
+        "suffix": " BPM",
+        "label": "PEAK DRIVE",
+        "position": {
+          "x": 960,
+          "y": 540
+        }
+      },
+      "transition": {
+        "type": "wipe",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-08.mp4",
+      "start": 9.9334,
+      "duration": 2.66,
+      "startFrom": 0,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.68,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-09.mp4",
+      "start": 12.2601,
+      "duration": 1.94,
+      "startFrom": 0,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.75,
+      "colorGrade": "teal_orange",
+      "motion": "pan-left",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "posterHeadline": {
+        "topLabel": "CHAPTER 02",
+        "mainText": "THE DARK HOURS",
+        "ghostText": "GRIND",
+        "accentColor": "#ef4444"
+      },
+      "lightLeak": {
+        "color": "#fb923c",
+        "intensity": 0.4
+      },
+      "viewfinderHud": {
+        "tag": "ACT 02",
+        "fpsLabel": "60FPS",
+        "resolution": "4K",
+        "bpm": 124
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "transition": {
+        "type": "pushCut",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-10.mp4",
+      "start": 13.8668,
+      "duration": 1.94,
+      "startFrom": 0,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1,
+      "speedRamp": {
+        "from": 0.72,
+        "to": 1.65,
+        "segments": 4
+      },
+      "colorGrade": "teal_orange",
+      "motion": "drift",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "out",
+      "anamorphicFlare": {
+        "color": "#ef4444"
+      },
+      "filmGrain": true,
+      "sfxCue": "riser_whoosh",
+      "transition": {
+        "type": "slide",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-11.mp4",
+      "start": 15.8068,
+      "duration": 0.87,
+      "startFrom": 0,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "EARN IT",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-12.mp4",
+      "start": 16.6768,
+      "duration": 1.16,
+      "startFrom": 0,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-01.mp4",
+      "start": 17.8368,
+      "duration": 0.87,
+      "startFrom": 1.74,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "ZERO FEAR",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-02.mp4",
+      "start": 18.7068,
+      "duration": 1.16,
+      "startFrom": 2.3,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-03.mp4",
+      "start": 19.5335,
+      "duration": 2.18,
+      "startFrom": 1.09,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.85,
+      "colorGrade": "teal_orange",
+      "motion": "drift",
+      "letterbox": true,
+      "vignette": true,
+      "splitMode": "pip_bottom_right",
+      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-04.mp4",
+      "secondaryLabel": "FOCUS CAM",
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.65
+      },
+      "lightLeak": {
+        "color": "#38bdf8",
+        "intensity": 0.35
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "countUp": {
+        "from": 0,
+        "to": 380,
+        "suffix": " CAL",
+        "label": "BURN OUTPUT",
+        "position": {
+          "x": 960,
+          "y": 540
+        }
+      },
+      "transition": {
+        "type": "wipe",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-04.mp4",
+      "start": 21.7135,
+      "duration": 2.66,
+      "startFrom": 1.45,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.68,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-05.mp4",
+      "start": 24.0402,
+      "duration": 1.94,
+      "startFrom": 1.09,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.75,
+      "colorGrade": "moody_gym",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "posterHeadline": {
+        "topLabel": "CHAPTER 03",
+        "mainText": "SECOND WIND",
+        "ghostText": "RISE",
+        "accentColor": "#ef4444"
+      },
+      "lightLeak": {
+        "color": "#fb923c",
+        "intensity": 0.4
+      },
+      "viewfinderHud": {
+        "tag": "ACT 03",
+        "fpsLabel": "60FPS",
+        "resolution": "4K",
+        "bpm": 124
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "transition": {
+        "type": "pushCut",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-06.mp4",
+      "start": 25.6469,
+      "duration": 1.94,
+      "startFrom": 1.45,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1,
+      "speedRamp": {
+        "from": 0.72,
+        "to": 1.65,
+        "segments": 4
+      },
+      "colorGrade": "moody_gym",
+      "motion": "zoom-in",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "out",
+      "anamorphicFlare": {
+        "color": "#ef4444"
+      },
+      "filmGrain": true,
+      "sfxCue": "riser_whoosh",
+      "transition": {
+        "type": "slide",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-07.mp4",
+      "start": 27.5869,
+      "duration": 0.87,
+      "startFrom": 1.85,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "moody_gym",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "EVERY REP",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-08.mp4",
+      "start": 28.4569,
+      "duration": 1.16,
+      "startFrom": 1.81,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "moody_gym",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "motion-graphics-scene",
+      "start": 29.2836,
+      "duration": 4,
+      "mgType": "checklist",
+      "title": "3 RULES OF THE GRIND",
+      "subtitle": "",
+      "badge": "ACT II • CODE",
+      "accentColor": "#ef4444",
+      "narration": "",
+      "highlightWords": [],
+      "checklistItems": [
         {
-          "word": "কিন্তু",
-          "start": 0,
-          "end": 0.52
+          "text": "05:00 AM — Show up before excuses wake up",
+          "icon": "⚡",
+          "active": true
         },
         {
-          "word": "প্রশ্ন",
-          "start": 0.52,
-          "end": 1.04
+          "text": "Push past the point comfort begs you to stop",
+          "icon": "🔥",
+          "active": true
         },
         {
-          "word": "হলো,",
-          "start": 1.04,
-          "end": 1.52
-        },
-        {
-          "word": "বিশ্বের",
-          "start": 1.52,
-          "end": 2.11
-        },
-        {
-          "word": "অন্যতম",
-          "start": 2.11,
-          "end": 2.62
-        },
-        {
-          "word": "সুরক্ষিত",
-          "start": 2.62,
-          "end": 3.29
-        },
-        {
-          "word": "কোম্পানির",
-          "start": 3.29,
-          "end": 4.03
-        },
-        {
-          "word": "ডিফেন্স",
-          "start": 4.03,
-          "end": 4.62
-        },
-        {
-          "word": "ভেঙে",
-          "start": 4.62,
-          "end": 4.99
-        },
-        {
-          "word": "এত",
-          "start": 4.99,
-          "end": 5.21
-        },
-        {
-          "word": "বড়",
-          "start": 5.21,
-          "end": 5.43
-        },
-        {
-          "word": "সাইবার",
-          "start": 5.43,
-          "end": 5.95
-        },
-        {
-          "word": "ডাকাতি",
-          "start": 5.95,
-          "end": 6.47
-        },
-        {
-          "word": "কে",
-          "start": 6.47,
-          "end": 6.69
-        },
-        {
-          "word": "করল?",
-          "start": 6.69,
-          "end": 7.28
-        },
-        {
-          "word": "কোনো",
-          "start": 7.28,
-          "end": 7.65
-        },
-        {
-          "word": "আন্তর্জাতিক",
-          "start": 7.65,
-          "end": 8.54
-        },
-        {
-          "word": "সাইবার",
-          "start": 8.54,
-          "end": 9.06
-        },
-        {
-          "word": "মাফিয়া?",
-          "start": 9.06,
-          "end": 9.87
-        },
-        {
-          "word": "নাকি",
-          "start": 9.87,
-          "end": 10.24
-        },
-        {
-          "word": "বিদেশি",
-          "start": 10.24,
-          "end": 10.76
-        },
-        {
-          "word": "কোনো",
-          "start": 10.76,
-          "end": 11.13
-        },
-        {
-          "word": "ইন্টেলিজেন্স",
-          "start": 11.13,
-          "end": 12.09
-        },
-        {
-          "word": "এজেন্সি?",
-          "start": 12.09,
-          "end": 12.98
-        },
-        {
-          "word": "না!",
-          "start": 12.98,
-          "end": 13.49
-        },
-        {
-          "word": "এই",
-          "start": 13.49,
-          "end": 13.72
-        },
-        {
-          "word": "পুরো",
-          "start": 13.72,
-          "end": 14.09
-        },
-        {
-          "word": "কাণ্ডটি",
-          "start": 14.09,
-          "end": 14.68
-        },
-        {
-          "word": "ঘটিয়েছিল",
-          "start": 14.68,
-          "end": 15.34
-        },
-        {
-          "word": "আরিয়ান",
-          "start": 15.34,
-          "end": 15.86
-        },
-        {
-          "word": "কুর্তাজ",
-          "start": 15.86,
-          "end": 16.45
-        },
-        {
-          "word": "নামের",
-          "start": 16.45,
-          "end": 16.89
-        },
-        {
-          "word": "মাত্র",
-          "start": 16.89,
-          "end": 17.34
-        },
-        {
-          "word": "আঠারো",
-          "start": 17.34,
-          "end": 17.78
-        },
-        {
-          "word": "বছর",
-          "start": 17.78,
-          "end": 18.08
-        },
-        {
-          "word": "বয়সী",
-          "start": 18.08,
-          "end": 18.45
-        },
-        {
-          "word": "এক",
-          "start": 18.45,
-          "end": 18.67
-        },
-        {
-          "word": "অটিস্টিক",
-          "start": 18.67,
-          "end": 19.33
-        },
-        {
-          "word": "তরুণ!",
-          "start": 19.33,
-          "end": 20
+          "text": "Respect every single rep when nobody watches",
+          "icon": "🏆",
+          "active": true
         }
       ],
-      "highlightWords": [
-        "সাইবার ডাকাতি",
-        "আরিয়ান কুর্তাজ",
-        "অটিস্টিক তরুণ"
-      ],
-      "character": "none",
-      "characterPose": "standing",
-      "characterPosition": "center",
-      "backgroundTheme": "blue_melancholy",
-      "prop": {
-        "type": "hacker_terminal_live",
-        "terminalTitle": "investigation: suspect_profile_01.sh",
-        "terminalLines": [
-          "scanning cyber-gang: LAPSUS$ CELL",
-          "suspect identified: Arion Kurtaj (age: 18)",
-          "status: High-functioning autism spectrum",
-          "previous targets: Uber, Nvidia, Microsoft",
-          "breach method: Social engineering + Slack token",
-          "rockstar games GTA 6 breach: CONFIRMED"
+      "transition": {
+        "type": "fade",
+        "durationFrames": 8
+      },
+      "shotcraftCamera": {
+        "preset": "hero_reveal",
+        "intensity": 0.9
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-09.mp4",
+      "start": 33.2836,
+      "duration": 0.87,
+      "startFrom": 1.46,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "moody_gym",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "UNBROKEN",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-10.mp4",
+      "start": 34.1536,
+      "duration": 1.16,
+      "startFrom": 2.3,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "moody_gym",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-11.mp4",
+      "start": 34.9803,
+      "duration": 2.18,
+      "startFrom": 1.09,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.85,
+      "colorGrade": "moody_gym",
+      "motion": "zoom-in",
+      "letterbox": true,
+      "vignette": true,
+      "splitMode": "pip_bottom_right",
+      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-12.mp4",
+      "secondaryLabel": "FOCUS CAM",
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.65
+      },
+      "lightLeak": {
+        "color": "#38bdf8",
+        "intensity": 0.35
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "countUp": {
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "label": "PURE DISCIPLINE",
+        "position": {
+          "x": 960,
+          "y": 540
+        }
+      },
+      "transition": {
+        "type": "wipe",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-12.mp4",
+      "start": 37.1603,
+      "duration": 2.66,
+      "startFrom": 1.45,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.68,
+      "colorGrade": "moody_gym",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-01.mp4",
+      "start": 39.487,
+      "duration": 1.94,
+      "startFrom": 2.83,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.75,
+      "colorGrade": "bw_noir",
+      "motion": "drift",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "posterHeadline": {
+        "topLabel": "CHAPTER 04",
+        "mainText": "THE DARK HOURS",
+        "ghostText": "GRIND",
+        "accentColor": "#ef4444"
+      },
+      "lightLeak": {
+        "color": "#fb923c",
+        "intensity": 0.4
+      },
+      "viewfinderHud": {
+        "tag": "ACT 04",
+        "fpsLabel": "60FPS",
+        "resolution": "4K",
+        "bpm": 124
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "transition": {
+        "type": "pushCut",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-02.mp4",
+      "start": 41.0937,
+      "duration": 1.94,
+      "startFrom": 3.75,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1,
+      "speedRamp": {
+        "from": 0.72,
+        "to": 1.65,
+        "segments": 4
+      },
+      "colorGrade": "bw_noir",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "out",
+      "anamorphicFlare": {
+        "color": "#ef4444"
+      },
+      "filmGrain": true,
+      "sfxCue": "riser_whoosh",
+      "transition": {
+        "type": "slide",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-03.mp4",
+      "start": 43.0337,
+      "duration": 0.87,
+      "startFrom": 2.94,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "bw_noir",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "EARN IT",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-04.mp4",
+      "start": 43.9037,
+      "duration": 1.16,
+      "startFrom": 3.26,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "bw_noir",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-05.mp4",
+      "start": 45.0637,
+      "duration": 0.87,
+      "startFrom": 2.54,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "bw_noir",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "ZERO FEAR",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-06.mp4",
+      "start": 45.9337,
+      "duration": 1.16,
+      "startFrom": 3.75,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "bw_noir",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-07.mp4",
+      "start": 46.7604,
+      "duration": 2.18,
+      "startFrom": 2.94,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.85,
+      "colorGrade": "bw_noir",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "splitMode": "pip_bottom_right",
+      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-08.mp4",
+      "secondaryLabel": "FOCUS CAM",
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.65
+      },
+      "lightLeak": {
+        "color": "#38bdf8",
+        "intensity": 0.35
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "countUp": {
+        "from": 0,
+        "to": 124,
+        "suffix": " BPM",
+        "label": "PEAK DRIVE",
+        "position": {
+          "x": 960,
+          "y": 540
+        }
+      },
+      "transition": {
+        "type": "wipe",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-08.mp4",
+      "start": 48.9404,
+      "duration": 2.66,
+      "startFrom": 3.26,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.68,
+      "colorGrade": "bw_noir",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-09.mp4",
+      "start": 51.2671,
+      "duration": 1.94,
+      "startFrom": 2.55,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.75,
+      "colorGrade": "teal_orange",
+      "motion": "zoom-in",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "posterHeadline": {
+        "topLabel": "CHAPTER 05",
+        "mainText": "SECOND WIND",
+        "ghostText": "RISE",
+        "accentColor": "#ef4444"
+      },
+      "lightLeak": {
+        "color": "#fb923c",
+        "intensity": 0.4
+      },
+      "viewfinderHud": {
+        "tag": "ACT 05",
+        "fpsLabel": "60FPS",
+        "resolution": "4K",
+        "bpm": 124
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "transition": {
+        "type": "pushCut",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-10.mp4",
+      "start": 52.8738,
+      "duration": 1.94,
+      "startFrom": 3.75,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1,
+      "speedRamp": {
+        "from": 0.72,
+        "to": 1.65,
+        "segments": 4
+      },
+      "colorGrade": "teal_orange",
+      "motion": "pan-left",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "out",
+      "anamorphicFlare": {
+        "color": "#ef4444"
+      },
+      "filmGrain": true,
+      "sfxCue": "riser_whoosh",
+      "transition": {
+        "type": "slide",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-11.mp4",
+      "start": 54.8138,
+      "duration": 0.87,
+      "startFrom": 2.94,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "EVERY REP",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-12.mp4",
+      "start": 55.6838,
+      "duration": 1.16,
+      "startFrom": 3.26,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-01.mp4",
+      "start": 56.8438,
+      "duration": 0.87,
+      "startFrom": 4.29,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "UNBROKEN",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-02.mp4",
+      "start": 57.7138,
+      "duration": 1.16,
+      "startFrom": 6.05,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-03.mp4",
+      "start": 58.5405,
+      "duration": 2.18,
+      "startFrom": 4.03,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.85,
+      "colorGrade": "teal_orange",
+      "motion": "pan-left",
+      "letterbox": true,
+      "vignette": true,
+      "splitMode": "pip_bottom_right",
+      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-04.mp4",
+      "secondaryLabel": "FOCUS CAM",
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.65
+      },
+      "lightLeak": {
+        "color": "#38bdf8",
+        "intensity": 0.35
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "countUp": {
+        "from": 0,
+        "to": 380,
+        "suffix": " CAL",
+        "label": "BURN OUTPUT",
+        "position": {
+          "x": 960,
+          "y": 540
+        }
+      },
+      "transition": {
+        "type": "wipe",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-04.mp4",
+      "start": 60.7205,
+      "duration": 2.66,
+      "startFrom": 4.71,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.68,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-05.mp4",
+      "start": 63.0472,
+      "duration": 1.94,
+      "startFrom": 3.63,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.75,
+      "colorGrade": "teal_orange",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "posterHeadline": {
+        "topLabel": "CHAPTER 06",
+        "mainText": "THE DARK HOURS",
+        "ghostText": "GRIND",
+        "accentColor": "#ef4444"
+      },
+      "lightLeak": {
+        "color": "#fb923c",
+        "intensity": 0.4
+      },
+      "viewfinderHud": {
+        "tag": "ACT 06",
+        "fpsLabel": "60FPS",
+        "resolution": "4K",
+        "bpm": 124
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "transition": {
+        "type": "pushCut",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "motion-graphics-scene",
+      "start": 64.6539,
+      "duration": 4,
+      "mgType": "comparison",
+      "title": "THE DIFFERENCE",
+      "subtitle": "",
+      "badge": "MINDSET SHIFT",
+      "accentColor": "#ef4444",
+      "narration": "",
+      "highlightWords": [],
+      "comparisonLeft": {
+        "title": "EXCUSES",
+        "badge": "QUIT",
+        "color": "#ef4444",
+        "points": [
+          "Wait for Monday",
+          "Skip when tired",
+          "Quit at first burn"
         ]
       },
-      "screenShake": false,
-      "parallax": true,
-      "cameraMotion": "slow_push",
-      "topPillBadge": {
-        "icon": "🕵️",
-        "text": "LAPSUS$ MASTERMIND",
-        "color": "#38bdf8"
+      "comparisonRight": {
+        "title": "EXECUTION",
+        "badge": "EARN IT",
+        "color": "#22c55e",
+        "points": [
+          "05:00 AM daily",
+          "Push past fatigue",
+          "Own every rep"
+        ]
       },
-      "jumpCutZoom": "normal"
+      "transition": {
+        "type": "slide",
+        "direction": "from-right",
+        "durationFrames": 8
+      },
+      "shotcraftCamera": {
+        "preset": "2.5d_tilt",
+        "intensity": 0.9
+      }
     },
     {
-      "type": "animated-scene",
-      "sceneIndex": 4,
-      "start": 56,
-      "duration": 18.5,
-      "subtitle": "হোটেলে পুলিশি নজরদারিতে বন্দী, সমস্ত কম্পিউটার সিজ!",
-      "narration": "সবচেয়ে পাগলাটে বিষয় কী জানেন? আরিয়ান তখন কোনো হাই-টেক সিক্রেট ল্যাবে ছিল না। আগের একটি সাইবার অপরাধের কারণে সে পুলিশের নজরদারিতে একটি সস্তা ট্রাভলজ হোটেলে গৃহবন্দী ছিল। পুলিশ তার সমস্ত কম্পিউটার, ল্যাপটপ এবং ফোন সিজ করে নিয়েছিল!",
-      "words": [
-        {
-          "word": "সবচেয়ে",
-          "start": 0,
-          "end": 0.6
-        },
-        {
-          "word": "পাগলাটে",
-          "start": 0.6,
-          "end": 1.21
-        },
-        {
-          "word": "বিষয়",
-          "start": 1.21,
-          "end": 1.59
-        },
-        {
-          "word": "কী",
-          "start": 1.59,
-          "end": 1.81
-        },
-        {
-          "word": "জানেন?",
-          "start": 1.81,
-          "end": 2.57
-        },
-        {
-          "word": "আরিয়ান",
-          "start": 2.57,
-          "end": 3.1
-        },
-        {
-          "word": "তখন",
-          "start": 3.1,
-          "end": 3.4
-        },
-        {
-          "word": "কোনো",
-          "start": 3.4,
-          "end": 3.78
-        },
-        {
-          "word": "হাই-টেক",
-          "start": 3.78,
-          "end": 4.49
-        },
-        {
-          "word": "সিক্রেট",
-          "start": 4.49,
-          "end": 5.1
-        },
-        {
-          "word": "ল্যাবে",
-          "start": 5.1,
-          "end": 5.63
-        },
-        {
-          "word": "ছিল",
-          "start": 5.63,
-          "end": 5.93
-        },
-        {
-          "word": "না।",
-          "start": 5.93,
-          "end": 6.46
-        },
-        {
-          "word": "আগের",
-          "start": 6.46,
-          "end": 6.83
-        },
-        {
-          "word": "একটি",
-          "start": 6.83,
-          "end": 7.21
-        },
-        {
-          "word": "সাইবার",
-          "start": 7.21,
-          "end": 7.74
-        },
-        {
-          "word": "অপরাধের",
-          "start": 7.74,
-          "end": 8.34
-        },
-        {
-          "word": "কারণে",
-          "start": 8.34,
-          "end": 8.8
-        },
-        {
-          "word": "সে",
-          "start": 8.8,
-          "end": 9.02
-        },
-        {
-          "word": "পুলিশের",
-          "start": 9.02,
-          "end": 9.63
-        },
-        {
-          "word": "নজরদারিতে",
-          "start": 9.63,
-          "end": 10.38
-        },
-        {
-          "word": "একটি",
-          "start": 10.38,
-          "end": 10.76
-        },
-        {
-          "word": "সস্তা",
-          "start": 10.76,
-          "end": 11.21
-        },
-        {
-          "word": "ট্রাভলজ",
-          "start": 11.21,
-          "end": 11.82
-        },
-        {
-          "word": "হোটেলে",
-          "start": 11.82,
-          "end": 12.35
-        },
-        {
-          "word": "গৃহবন্দী",
-          "start": 12.35,
-          "end": 13.03
-        },
-        {
-          "word": "ছিল।",
-          "start": 13.03,
-          "end": 13.63
-        },
-        {
-          "word": "পুলিশ",
-          "start": 13.63,
-          "end": 14.08
-        },
-        {
-          "word": "তার",
-          "start": 14.08,
-          "end": 14.38
-        },
-        {
-          "word": "সমস্ত",
-          "start": 14.38,
-          "end": 14.84
-        },
-        {
-          "word": "কম্পিউটার,",
-          "start": 14.84,
-          "end": 15.78
-        },
-        {
-          "word": "ল্যাপটপ",
-          "start": 15.78,
-          "end": 16.39
-        },
-        {
-          "word": "এবং",
-          "start": 16.39,
-          "end": 16.69
-        },
-        {
-          "word": "ফোন",
-          "start": 16.69,
-          "end": 16.99
-        },
-        {
-          "word": "সিজ",
-          "start": 16.99,
-          "end": 17.29
-        },
-        {
-          "word": "করে",
-          "start": 17.29,
-          "end": 17.59
-        },
-        {
-          "word": "নিয়েছিল!",
-          "start": 17.59,
-          "end": 18.5
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-06.mp4",
+      "start": 68.3206,
+      "duration": 1.94,
+      "startFrom": 5.2,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1,
+      "speedRamp": {
+        "from": 0.72,
+        "to": 1.65,
+        "segments": 4
+      },
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "out",
+      "anamorphicFlare": {
+        "color": "#ef4444"
+      },
+      "filmGrain": true,
+      "sfxCue": "riser_whoosh",
+      "transition": {
+        "type": "slide",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-07.mp4",
+      "start": 70.2606,
+      "duration": 0.87,
+      "startFrom": 4.79,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "EARN IT",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-08.mp4",
+      "start": 71.1306,
+      "duration": 1.16,
+      "startFrom": 5.07,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-09.mp4",
+      "start": 72.2906,
+      "duration": 0.87,
+      "startFrom": 4,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "ZERO FEAR",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-10.mp4",
+      "start": 73.1606,
+      "duration": 1.16,
+      "startFrom": 6.05,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-11.mp4",
+      "start": 73.9873,
+      "duration": 2.18,
+      "startFrom": 4.03,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.85,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "splitMode": "pip_bottom_right",
+      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-12.mp4",
+      "secondaryLabel": "FOCUS CAM",
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.65
+      },
+      "lightLeak": {
+        "color": "#38bdf8",
+        "intensity": 0.35
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "countUp": {
+        "from": 0,
+        "to": 100,
+        "suffix": "%",
+        "label": "PURE DISCIPLINE",
+        "position": {
+          "x": 960,
+          "y": 540
         }
-      ],
-      "highlightWords": [
-        "ট্রাভলজ হোটেল",
-        "গৃহবন্দী",
-        "ল্যাপটপ সিজ"
-      ],
-      "character": "customer",
-      "characterPose": "arms_crossed",
-      "characterPosition": "right",
-      "backgroundTheme": "living_room",
-      "prop": {
-        "type": "police_raid_hotel"
       },
-      "screenShake": false,
-      "parallax": true,
-      "cameraMotion": "slow_pull",
-      "lightingMood": "melancholy_night",
-      "topPillBadge": {
-        "icon": "🏨",
-        "text": "TRAVELODGE ISOLATION",
-        "color": "#a855f7"
-      },
-      "jumpCutZoom": "alt_107"
+      "transition": {
+        "type": "wipe",
+        "durationFrames": 8
+      }
     },
     {
-      "type": "animated-scene",
-      "sceneIndex": 5,
-      "start": 74.5,
-      "duration": 21,
-      "subtitle": "একটি ফায়ার টিভি স্টিক আর স্মার্টফোন দিয়ে সিস্টেম ব্রেক!",
-      "narration": "কোনো কম্পিউটার ছাড়া একজন মানুষ কীভাবে রকস্টারকে হ্যাক করবে? আরিয়ান হোটেলের টিভির পেছনে গুঁজে দেয় মাত্র কয়েক ডলার দামের একটি অ্যামাজন ফায়ার টিভি স্টিক! সাথে যুক্ত করে একটি পুরোনো স্মার্টফোন আর কিবোর্ড। ব্যস, এই সামান্য সেটআপ দিয়েই সে ক্লাউড কম্পিউটিংয়ের মাধ্যমে সিস্টেম ব্রেক করে ফেলে!",
-      "words": [
-        {
-          "word": "কোনো",
-          "start": 0,
-          "end": 0.35
-        },
-        {
-          "word": "কম্পিউটার",
-          "start": 0.35,
-          "end": 1.06
-        },
-        {
-          "word": "ছাড়া",
-          "start": 1.06,
-          "end": 1.41
-        },
-        {
-          "word": "একজন",
-          "start": 1.41,
-          "end": 1.76
-        },
-        {
-          "word": "মানুষ",
-          "start": 1.76,
-          "end": 2.18
-        },
-        {
-          "word": "কীভাবে",
-          "start": 2.18,
-          "end": 2.67
-        },
-        {
-          "word": "রকস্টারকে",
-          "start": 2.67,
-          "end": 3.38
-        },
-        {
-          "word": "হ্যাক",
-          "start": 3.38,
-          "end": 3.8
-        },
-        {
-          "word": "করবে?",
-          "start": 3.8,
-          "end": 4.43
-        },
-        {
-          "word": "আরিয়ান",
-          "start": 4.43,
-          "end": 4.92
-        },
-        {
-          "word": "হোটেলের",
-          "start": 4.92,
-          "end": 5.49
-        },
-        {
-          "word": "টিভির",
-          "start": 5.49,
-          "end": 5.91
-        },
-        {
-          "word": "পেছনে",
-          "start": 5.91,
-          "end": 6.33
-        },
-        {
-          "word": "গুঁজে",
-          "start": 6.33,
-          "end": 6.75
-        },
-        {
-          "word": "দেয়",
-          "start": 6.75,
-          "end": 7.04
-        },
-        {
-          "word": "মাত্র",
-          "start": 7.04,
-          "end": 7.46
-        },
-        {
-          "word": "কয়েক",
-          "start": 7.46,
-          "end": 7.81
-        },
-        {
-          "word": "ডলার",
-          "start": 7.81,
-          "end": 8.16
-        },
-        {
-          "word": "দামের",
-          "start": 8.16,
-          "end": 8.58
-        },
-        {
-          "word": "একটি",
-          "start": 8.58,
-          "end": 8.93
-        },
-        {
-          "word": "অ্যামাজন",
-          "start": 8.93,
-          "end": 9.57
-        },
-        {
-          "word": "ফায়ার",
-          "start": 9.57,
-          "end": 9.99
-        },
-        {
-          "word": "টিভি",
-          "start": 9.99,
-          "end": 10.34
-        },
-        {
-          "word": "স্টিক!",
-          "start": 10.34,
-          "end": 11.05
-        },
-        {
-          "word": "সাথে",
-          "start": 11.05,
-          "end": 11.4
-        },
-        {
-          "word": "যুক্ত",
-          "start": 11.4,
-          "end": 11.82
-        },
-        {
-          "word": "করে",
-          "start": 11.82,
-          "end": 12.1
-        },
-        {
-          "word": "একটি",
-          "start": 12.1,
-          "end": 12.45
-        },
-        {
-          "word": "পুরোনো",
-          "start": 12.45,
-          "end": 12.94
-        },
-        {
-          "word": "স্মার্টফোন",
-          "start": 12.94,
-          "end": 13.72
-        },
-        {
-          "word": "আর",
-          "start": 13.72,
-          "end": 13.93
-        },
-        {
-          "word": "কিবোর্ড।",
-          "start": 13.93,
-          "end": 14.77
-        },
-        {
-          "word": "ব্যস,",
-          "start": 14.77,
-          "end": 15.3
-        },
-        {
-          "word": "এই",
-          "start": 15.3,
-          "end": 15.51
-        },
-        {
-          "word": "সামান্য",
-          "start": 15.51,
-          "end": 16.08
-        },
-        {
-          "word": "সেটআপ",
-          "start": 16.08,
-          "end": 16.5
-        },
-        {
-          "word": "দিয়েই",
-          "start": 16.5,
-          "end": 16.92
-        },
-        {
-          "word": "সে",
-          "start": 16.92,
-          "end": 17.13
-        },
-        {
-          "word": "ক্লাউড",
-          "start": 17.13,
-          "end": 17.62
-        },
-        {
-          "word": "কম্পিউটিংয়ের",
-          "start": 17.62,
-          "end": 18.54
-        },
-        {
-          "word": "মাধ্যমে",
-          "start": 18.54,
-          "end": 19.1
-        },
-        {
-          "word": "সিস্টেম",
-          "start": 19.1,
-          "end": 19.66
-        },
-        {
-          "word": "ব্রেক",
-          "start": 19.66,
-          "end": 20.09
-        },
-        {
-          "word": "করে",
-          "start": 20.09,
-          "end": 20.37
-        },
-        {
-          "word": "ফেলে!",
-          "start": 20.37,
-          "end": 21
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-12.mp4",
+      "start": 76.1673,
+      "duration": 2.66,
+      "startFrom": 4.71,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.68,
+      "colorGrade": "teal_orange",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-01.mp4",
+      "start": 78.494,
+      "duration": 1.94,
+      "startFrom": 5.38,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.75,
+      "colorGrade": "moody_gym",
+      "motion": "pan-left",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "posterHeadline": {
+        "topLabel": "CHAPTER 07",
+        "mainText": "SECOND WIND",
+        "ghostText": "RISE",
+        "accentColor": "#ef4444"
+      },
+      "lightLeak": {
+        "color": "#fb923c",
+        "intensity": 0.4
+      },
+      "viewfinderHud": {
+        "tag": "ACT 07",
+        "fpsLabel": "60FPS",
+        "resolution": "4K",
+        "bpm": 124
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "transition": {
+        "type": "pushCut",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-02.mp4",
+      "start": 80.1007,
+      "duration": 1.94,
+      "startFrom": 7.5,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1,
+      "speedRamp": {
+        "from": 0.72,
+        "to": 1.65,
+        "segments": 4
+      },
+      "colorGrade": "moody_gym",
+      "motion": "drift",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "out",
+      "anamorphicFlare": {
+        "color": "#ef4444"
+      },
+      "filmGrain": true,
+      "sfxCue": "riser_whoosh",
+      "transition": {
+        "type": "slide",
+        "durationFrames": 8
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-03.mp4",
+      "start": 82.0407,
+      "duration": 0.87,
+      "startFrom": 5.88,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "moody_gym",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "EVERY REP",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-04.mp4",
+      "start": 82.9107,
+      "duration": 1.16,
+      "startFrom": 6.52,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "moody_gym",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-05.mp4",
+      "start": 84.0707,
+      "duration": 0.87,
+      "startFrom": 5.08,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "moody_gym",
+      "motion": "punch_115",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "kineticText": {
+        "text": "UNBROKEN",
+        "style": "3d_flip",
+        "fontSize": 72,
+        "color": "#ffffff",
+        "accentColor": "#ef4444",
+        "top": 454
+      },
+      "whipZoom": "in",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": true,
+      "filmGrain": true,
+      "sfxCue": "glitch_hit"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-06.mp4",
+      "start": 84.9407,
+      "duration": 1.16,
+      "startFrom": 7.5,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1.25,
+      "colorGrade": "moody_gym",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
+      },
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
+      },
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
+    },
+    {
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-07.mp4",
+      "start": 85.7674,
+      "duration": 2.18,
+      "startFrom": 5.88,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.85,
+      "colorGrade": "moody_gym",
+      "motion": "drift",
+      "letterbox": true,
+      "vignette": true,
+      "splitMode": "pip_bottom_right",
+      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-08.mp4",
+      "secondaryLabel": "FOCUS CAM",
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.65
+      },
+      "lightLeak": {
+        "color": "#38bdf8",
+        "intensity": 0.35
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "countUp": {
+        "from": 0,
+        "to": 124,
+        "suffix": " BPM",
+        "label": "PEAK DRIVE",
+        "position": {
+          "x": 960,
+          "y": 540
         }
-      ],
-      "highlightWords": [
-        "অ্যামাজন ফায়ার টিভি স্টিক",
-        "স্মার্টফোন",
-        "ক্লাউড কম্পিউটিং"
-      ],
-      "character": "none",
-      "characterPose": "standing",
-      "characterPosition": "center",
-      "backgroundTheme": "home_study",
-      "prop": {
-        "type": "tv_firestick_setup"
       },
-      "screenShake": false,
-      "parallax": true,
-      "cameraMotion": "slow_push",
-      "lightingMood": "warm_golden",
-      "topPillBadge": {
-        "icon": "⚡",
-        "text": "FIRE STICK HARDWARE HACK",
-        "color": "#f59e0b"
-      },
-      "jumpCutZoom": "normal"
+      "transition": {
+        "type": "wipe",
+        "durationFrames": 8
+      }
     },
     {
-      "type": "animated-scene",
-      "sceneIndex": 6,
-      "start": 95.5,
-      "duration": 17,
-      "subtitle": "স্ল্যাক চ্যানেলে ঢুকে সোর্স কোড নিয়ে রকস্টারকে হুমকি!",
-      "narration": "রকস্টারের ইন্টারনাল স্ল্যাক চ্যানেলে কর্মচারীর ছদ্মবেশে ঢুকে সে ডাউনলোড করে নেয় জিটিএ সিক্স-এর সম্পূর্ণ ডেটা। এরপর পাবলিক ফোরামে ভিডিও পোস্ট করে সরাসরি হুমকি দেয়— আমার সাথে চব্বিশ ঘণ্টার মধ্যে যোগাযোগ করো, নয়তো পুরো সোর্স কোড রিলিজ করে দেব!",
-      "words": [
-        {
-          "word": "রকস্টারের",
-          "start": 0,
-          "end": 0.68
-        },
-        {
-          "word": "ইন্টারনাল",
-          "start": 0.68,
-          "end": 1.35
-        },
-        {
-          "word": "স্ল্যাক",
-          "start": 1.35,
-          "end": 1.89
-        },
-        {
-          "word": "চ্যানেলে",
-          "start": 1.89,
-          "end": 2.5
-        },
-        {
-          "word": "কর্মচারীর",
-          "start": 2.5,
-          "end": 3.18
-        },
-        {
-          "word": "ছদ্মবেশে",
-          "start": 3.18,
-          "end": 3.79
-        },
-        {
-          "word": "ঢুকে",
-          "start": 3.79,
-          "end": 4.12
-        },
-        {
-          "word": "সে",
-          "start": 4.12,
-          "end": 4.33
-        },
-        {
-          "word": "ডাউনলোড",
-          "start": 4.33,
-          "end": 4.87
-        },
-        {
-          "word": "করে",
-          "start": 4.87,
-          "end": 5.14
-        },
-        {
-          "word": "নেয়",
-          "start": 5.14,
-          "end": 5.41
-        },
-        {
-          "word": "জিটিএ",
-          "start": 5.41,
-          "end": 5.81
-        },
-        {
-          "word": "সিক্স-এর",
-          "start": 5.81,
-          "end": 6.52
-        },
-        {
-          "word": "সম্পূর্ণ",
-          "start": 6.52,
-          "end": 7.13
-        },
-        {
-          "word": "ডেটা।",
-          "start": 7.13,
-          "end": 7.74
-        },
-        {
-          "word": "এরপর",
-          "start": 7.74,
-          "end": 8.08
-        },
-        {
-          "word": "পাবলিক",
-          "start": 8.08,
-          "end": 8.55
-        },
-        {
-          "word": "ফোরামে",
-          "start": 8.55,
-          "end": 9.02
-        },
-        {
-          "word": "ভিডিও",
-          "start": 9.02,
-          "end": 9.43
-        },
-        {
-          "word": "পোস্ট",
-          "start": 9.43,
-          "end": 9.83
-        },
-        {
-          "word": "করে",
-          "start": 9.83,
-          "end": 10.11
-        },
-        {
-          "word": "সরাসরি",
-          "start": 10.11,
-          "end": 10.58
-        },
-        {
-          "word": "হুমকি",
-          "start": 10.58,
-          "end": 10.98
-        },
-        {
-          "word": "দেয়—",
-          "start": 10.98,
-          "end": 11.42
-        },
-        {
-          "word": "আমার",
-          "start": 11.42,
-          "end": 11.76
-        },
-        {
-          "word": "সাথে",
-          "start": 11.76,
-          "end": 12.1
-        },
-        {
-          "word": "চব্বিশ",
-          "start": 12.1,
-          "end": 12.57
-        },
-        {
-          "word": "ঘণ্টার",
-          "start": 12.57,
-          "end": 13.05
-        },
-        {
-          "word": "মধ্যে",
-          "start": 13.05,
-          "end": 13.45
-        },
-        {
-          "word": "যোগাযোগ",
-          "start": 13.45,
-          "end": 13.99
-        },
-        {
-          "word": "করো,",
-          "start": 13.99,
-          "end": 14.43
-        },
-        {
-          "word": "নয়তো",
-          "start": 14.43,
-          "end": 14.77
-        },
-        {
-          "word": "পুরো",
-          "start": 14.77,
-          "end": 15.11
-        },
-        {
-          "word": "সোর্স",
-          "start": 15.11,
-          "end": 15.51
-        },
-        {
-          "word": "কোড",
-          "start": 15.51,
-          "end": 15.78
-        },
-        {
-          "word": "রিলিজ",
-          "start": 15.78,
-          "end": 16.19
-        },
-        {
-          "word": "করে",
-          "start": 16.19,
-          "end": 16.46
-        },
-        {
-          "word": "দেব!",
-          "start": 16.46,
-          "end": 17
-        }
-      ],
-      "highlightWords": [
-        "স্ল্যাক চ্যানেল",
-        "চব্বিশ ঘণ্টা",
-        "সোর্স কোড"
-      ],
-      "character": "none",
-      "characterPose": "standing",
-      "characterPosition": "center",
-      "backgroundTheme": "dark_conflict",
-      "prop": {
-        "type": "chat_app_threat",
-        "slackChannel": "#rockstar-games-announcements 🔒",
-        "slackUser": "TeaPotUberHacker",
-        "slackMessage": "I have downloaded 90 clips and GTA 6 source code. Contact me on Telegram within 24 hours, or the full source code drops publicly!"
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-08.mp4",
+      "start": 87.9474,
+      "duration": 2.23,
+      "startFrom": 6.52,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.68,
+      "colorGrade": "moody_gym",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "bounce",
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.72
       },
-      "screenShake": false,
-      "parallax": true,
-      "cameraMotion": "slow_push",
-      "lightingMood": "tense_red",
-      "topPillBadge": {
-        "icon": "💬",
-        "text": "24H EXTORTION ULTIMATUM",
-        "color": "#06b6d4"
+      "impactShake": {
+        "intensity": 15,
+        "decayFrames": 9
       },
-      "jumpCutZoom": "alt_107"
+      "glitchBurst": false,
+      "filmGrain": true,
+      "sfxCue": "shutter_snap"
     },
     {
-      "type": "animated-scene",
-      "sceneIndex": 7,
-      "start": 112.5,
-      "duration": 9.9,
-      "subtitle": "আদালতের রায়: অনির্দিষ্টকালের সাইকিয়াট্রিক বন্দিদশা।",
-      "narration": "অবশ্য এই ঘটনার মাত্র কয়েক দিনের মধ্যেই পুলিশ তাকে আবারও গ্রেপ্তার করে। আর আদালতের বিচারে তাকে অনির্দিষ্টকালের জন্য সাইকিয়াট্রিক হাসপাতালে বন্দি রাখার নির্দেশ দেওয়া হয়।",
-      "words": [
-        {
-          "word": "অবশ্য",
-          "start": 0,
-          "end": 0.34
-        },
-        {
-          "word": "এই",
-          "start": 0.34,
-          "end": 0.51
-        },
-        {
-          "word": "ঘটনার",
-          "start": 0.51,
-          "end": 0.85
-        },
-        {
-          "word": "মাত্র",
-          "start": 0.85,
-          "end": 1.19
-        },
-        {
-          "word": "কয়েক",
-          "start": 1.19,
-          "end": 1.48
-        },
-        {
-          "word": "দিনের",
-          "start": 1.48,
-          "end": 1.82
-        },
-        {
-          "word": "মধ্যেই",
-          "start": 1.82,
-          "end": 2.22
-        },
-        {
-          "word": "পুলিশ",
-          "start": 2.22,
-          "end": 2.56
-        },
-        {
-          "word": "তাকে",
-          "start": 2.56,
-          "end": 2.84
-        },
-        {
-          "word": "আবারও",
-          "start": 2.84,
-          "end": 3.19
-        },
-        {
-          "word": "গ্রেপ্তার",
-          "start": 3.19,
-          "end": 3.76
-        },
-        {
-          "word": "করে।",
-          "start": 3.76,
-          "end": 4.21
-        },
-        {
-          "word": "আর",
-          "start": 4.21,
-          "end": 4.38
-        },
-        {
-          "word": "আদালতের",
-          "start": 4.38,
-          "end": 4.84
-        },
-        {
-          "word": "বিচারে",
-          "start": 4.84,
-          "end": 5.23
-        },
-        {
-          "word": "তাকে",
-          "start": 5.23,
-          "end": 5.52
-        },
-        {
-          "word": "অনির্দিষ্টকালের",
-          "start": 5.52,
-          "end": 6.43
-        },
-        {
-          "word": "জন্য",
-          "start": 6.43,
-          "end": 6.71
-        },
-        {
-          "word": "সাইকিয়াট্রিক",
-          "start": 6.71,
-          "end": 7.45
-        },
-        {
-          "word": "হাসপাতালে",
-          "start": 7.45,
-          "end": 8.02
-        },
-        {
-          "word": "বন্দি",
-          "start": 8.02,
-          "end": 8.36
-        },
-        {
-          "word": "রাখার",
-          "start": 8.36,
-          "end": 8.71
-        },
-        {
-          "word": "নির্দেশ",
-          "start": 8.71,
-          "end": 9.16
-        },
-        {
-          "word": "দেওয়া",
-          "start": 9.16,
-          "end": 9.5
-        },
-        {
-          "word": "হয়।",
-          "start": 9.5,
-          "end": 9.9
-        }
-      ],
-      "highlightWords": [
-        "আবারও গ্রেপ্তার",
-        "আদালতের বিচার",
-        "সাইকিয়াট্রিক হাসপাতাল"
-      ],
-      "character": "customer",
-      "characterPose": "sad",
-      "characterPosition": "right",
-      "secondaryCharacter": "kamal",
-      "secondaryPose": "pointing",
-      "secondaryPosition": "left",
-      "backgroundTheme": "police_station",
-      "prop": {
-        "type": "gavel_strike_court",
-        "verdictText": "অনির্দিষ্টকালের সাইকিয়াট্রিক হাসপাতাল বন্দিদশা"
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-09.mp4",
+      "start": 89.8441,
+      "duration": 1.76,
+      "startFrom": 5.09,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.75,
+      "colorGrade": "bw_noir",
+      "motion": "handheld",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "posterHeadline": {
+        "topLabel": "CHAPTER 08",
+        "mainText": "THE DARK HOURS",
+        "ghostText": "GRIND",
+        "accentColor": "#ef4444"
       },
-      "screenShake": false,
-      "parallax": true,
-      "lightingMood": "tense_red",
-      "topPillBadge": {
-        "icon": "⚖️",
-        "text": "COURT CONVICTION",
-        "color": "#ec4899"
+      "lightLeak": {
+        "color": "#fb923c",
+        "intensity": 0.4
       },
-      "jumpCutZoom": "normal"
+      "viewfinderHud": {
+        "tag": "ACT 08",
+        "fpsLabel": "60FPS",
+        "resolution": "4K",
+        "bpm": 124
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "transition": {
+        "type": "pushCut",
+        "durationFrames": 8
+      }
     },
     {
-      "type": "animated-scene",
-      "sceneIndex": 8,
-      "start": 122.4,
-      "duration": 10.12,
-      "subtitle": "টিভি রিমোট দিয়ে বিলিয়ন ডলার হ্যাক—গেমিং ইতিহাসের অমর অধ্যায়!",
-      "narration": "কিন্তু কোটি কোটি ডলারের সিকিউরিটি দেয়ালকে একটি সাধারণ টিভি রিমোট দিয়ে চূর্ণ করার এই ঘটনা— গেমিং ইতিহাসের সবচেয়ে দুঃসাহসিক হ্যাক হিসেবে আজীবন লেখা থাকবে!",
-      "words": [
-        {
-          "word": "কিন্তু",
-          "start": 0,
-          "end": 0.45
-        },
-        {
-          "word": "কোটি",
-          "start": 0.45,
-          "end": 0.77
-        },
-        {
-          "word": "কোটি",
-          "start": 0.77,
-          "end": 1.09
-        },
-        {
-          "word": "ডলারের",
-          "start": 1.09,
-          "end": 1.54
-        },
-        {
-          "word": "সিকিউরিটি",
-          "start": 1.54,
-          "end": 2.18
-        },
-        {
-          "word": "দেয়ালকে",
-          "start": 2.18,
-          "end": 2.7
-        },
-        {
-          "word": "একটি",
-          "start": 2.7,
-          "end": 3.02
-        },
-        {
-          "word": "সাধারণ",
-          "start": 3.02,
-          "end": 3.47
-        },
-        {
-          "word": "টিভি",
-          "start": 3.47,
-          "end": 3.79
-        },
-        {
-          "word": "রিমোট",
-          "start": 3.79,
-          "end": 4.18
-        },
-        {
-          "word": "দিয়ে",
-          "start": 4.18,
-          "end": 4.5
-        },
-        {
-          "word": "চূর্ণ",
-          "start": 4.5,
-          "end": 4.88
-        },
-        {
-          "word": "করার",
-          "start": 4.88,
-          "end": 5.2
-        },
-        {
-          "word": "এই",
-          "start": 5.2,
-          "end": 5.4
-        },
-        {
-          "word": "ঘটনা—",
-          "start": 5.4,
-          "end": 5.88
-        },
-        {
-          "word": "গেমিং",
-          "start": 5.88,
-          "end": 6.26
-        },
-        {
-          "word": "ইতিহাসের",
-          "start": 6.26,
-          "end": 6.84
-        },
-        {
-          "word": "সবচেয়ে",
-          "start": 6.84,
-          "end": 7.29
-        },
-        {
-          "word": "দুঃসাহসিক",
-          "start": 7.29,
-          "end": 7.94
-        },
-        {
-          "word": "হ্যাক",
-          "start": 7.94,
-          "end": 8.32
-        },
-        {
-          "word": "হিসেবে",
-          "start": 8.32,
-          "end": 8.77
-        },
-        {
-          "word": "আজীবন",
-          "start": 8.77,
-          "end": 9.16
-        },
-        {
-          "word": "লেখা",
-          "start": 9.16,
-          "end": 9.48
-        },
-        {
-          "word": "থাকবে!",
-          "start": 9.48,
-          "end": 10.12
-        }
-      ],
-      "highlightWords": [
-        "টিভি রিমোট",
-        "দুঃসাহসিক হ্যাক",
-        "গেমিং ইতিহাস"
-      ],
-      "character": "customer",
-      "characterPose": "presenting",
-      "characterPosition": "center",
-      "backgroundTheme": "golden_sunrise",
-      "prop": {
-        "type": "trophy_pedestal",
-        "trophyBadge": "★ গেমিং ইতিহাসের কিংবদন্তি হ্যাক ★",
-        "trophyTitle": "একটি টিভি রিমোট ও ২ বিলিয়ন ডলারের হ্যাক!",
-        "trophySubtext": "এমন জিনিয়াসের কি এই পরিণতি প্রাপ্য ছিল? কমেন্টে জানান! 👇"
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-10.mp4",
+      "start": 91.2708,
+      "duration": 1.94,
+      "startFrom": 7.5,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 1,
+      "speedRamp": {
+        "from": 0.72,
+        "to": 1.65,
+        "segments": 4
       },
-      "screenShake": false,
-      "parallax": true,
-      "cameraMotion": "slow_push",
-      "lightingMood": "warm_golden",
-      "topPillBadge": {
-        "icon": "🏆",
-        "text": "LEGENDARY HACK",
-        "color": "#eab308"
+      "colorGrade": "bw_noir",
+      "motion": "zoom-in",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "whipZoom": "out",
+      "anamorphicFlare": {
+        "color": "#ef4444"
       },
-      "jumpCutZoom": "punch_115"
+      "filmGrain": true,
+      "sfxCue": "riser_whoosh",
+      "transition": {
+        "type": "slide",
+        "durationFrames": 8
+      }
     },
     {
-      "type": "audio",
-      "src": "media/voice.wav",
-      "start": 0,
-      "duration": 132.52,
-      "volume": 1
+      "type": "video",
+      "src": "generated/cinematic-film-long/clips/clip-11.mp4",
+      "start": 92.8775,
+      "duration": 2.66,
+      "startFrom": 5.88,
+      "volume": 0,
+      "muted": true,
+      "playbackRate": 0.65,
+      "colorGrade": "bw_noir",
+      "motion": "pan-left",
+      "letterbox": true,
+      "vignette": true,
+      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "posterHeadline": {
+        "topLabel": "DAY 01 TO PRO",
+        "mainText": "OWN EVERY REP",
+        "ghostText": "UNBROKEN",
+        "accentColor": "#ef4444"
+      },
+      "anamorphicFlare": {
+        "color": "#ef4444"
+      },
+      "viewfinderHud": {
+        "tag": "MASTER",
+        "fpsLabel": "60FPS",
+        "resolution": "4K",
+        "bpm": 124
+      },
+      "filmGrain": true,
+      "sfxCue": "sub_boom",
+      "transition": {
+        "type": "wipe",
+        "durationFrames": 8
+      }
     }
   ],
   "soundEffects": [
     {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 0,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/riser_whoosh.wav",
+      "frame": 50,
+      "durationInFrames": 26,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 97,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 118,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 145,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 166,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 186,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/cash.wav",
+      "frame": 191,
+      "durationInFrames": 10,
+      "volume": 0.28
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 238,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 294,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/riser_whoosh.wav",
+      "frame": 333,
+      "durationInFrames": 26,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 379,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 400,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 428,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 449,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 469,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/cash.wav",
+      "frame": 474,
+      "durationInFrames": 10,
+      "volume": 0.28
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 521,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 577,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/riser_whoosh.wav",
+      "frame": 616,
+      "durationInFrames": 26,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 662,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 683,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
       "src": "media/sfx/whoosh.wav",
-      "frame": 624,
-      "durationInFrames": 11,
+      "frame": 703,
+      "durationInFrames": 8,
       "volume": 0.18
     },
     {
-      "src": "media/sfx/ding.wav",
-      "frame": 632,
-      "durationInFrames": 21,
-      "volume": 0.22
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 799,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 820,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 840,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/cash.wav",
+      "frame": 845,
+      "durationInFrames": 10,
+      "volume": 0.28
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 892,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 948,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/riser_whoosh.wav",
+      "frame": 986,
+      "durationInFrames": 26,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 1033,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 1054,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 1082,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 1102,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 1122,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/cash.wav",
+      "frame": 1127,
+      "durationInFrames": 10,
+      "volume": 0.28
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 1175,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 1230,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/riser_whoosh.wav",
+      "frame": 1269,
+      "durationInFrames": 26,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 1316,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 1336,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 1364,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 1385,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 1405,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/cash.wav",
+      "frame": 1410,
+      "durationInFrames": 10,
+      "volume": 0.28
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 1457,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 1513,
+      "durationInFrames": 26,
+      "volume": 0.55
     },
     {
       "src": "media/sfx/whoosh.wav",
-      "frame": 1080,
-      "durationInFrames": 11,
+      "frame": 1552,
+      "durationInFrames": 8,
       "volume": 0.18
     },
     {
-      "src": "media/sfx/whoosh.wav",
-      "frame": 1680,
-      "durationInFrames": 11,
-      "volume": 0.18
+      "src": "media/sfx/riser_whoosh.wav",
+      "frame": 1640,
+      "durationInFrames": 26,
+      "volume": 0.38
     },
     {
-      "src": "media/sfx/whoosh.wav",
-      "frame": 2235,
-      "durationInFrames": 11,
-      "volume": 0.18
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 1686,
+      "durationInFrames": 8,
+      "volume": 0.38
     },
     {
-      "src": "media/sfx/whoosh.wav",
-      "frame": 2865,
-      "durationInFrames": 11,
-      "volume": 0.18
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 1707,
+      "durationInFrames": 8,
+      "volume": 0.38
     },
     {
-      "src": "media/sfx/whoosh.wav",
-      "frame": 3375,
-      "durationInFrames": 11,
-      "volume": 0.18
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 1735,
+      "durationInFrames": 8,
+      "volume": 0.38
     },
     {
-      "src": "media/sfx/whoosh.wav",
-      "frame": 3672,
-      "durationInFrames": 11,
-      "volume": 0.18
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 1756,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 1776,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/cash.wav",
+      "frame": 1781,
+      "durationInFrames": 10,
+      "volume": 0.28
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 1828,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 1884,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/riser_whoosh.wav",
+      "frame": 1922,
+      "durationInFrames": 26,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 1969,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 1990,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 2018,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 2039,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 2058,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/cash.wav",
+      "frame": 2063,
+      "durationInFrames": 10,
+      "volume": 0.28
+    },
+    {
+      "src": "media/sfx/shutter_snap.wav",
+      "frame": 2111,
+      "durationInFrames": 8,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 2156,
+      "durationInFrames": 26,
+      "volume": 0.55
+    },
+    {
+      "src": "media/sfx/riser_whoosh.wav",
+      "frame": 2190,
+      "durationInFrames": 26,
+      "volume": 0.38
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 2229,
+      "durationInFrames": 26,
+      "volume": 0.55
     }
   ],
-  "voiceIntervals": [
-    {
-      "startFrame": 0,
-      "endFrame": 624
-    },
-    {
-      "startFrame": 624,
-      "endFrame": 1080
-    },
-    {
-      "startFrame": 1080,
-      "endFrame": 1680
-    },
-    {
-      "startFrame": 1680,
-      "endFrame": 2235
-    },
-    {
-      "startFrame": 2235,
-      "endFrame": 2865
-    },
-    {
-      "startFrame": 2865,
-      "endFrame": 3375
-    },
-    {
-      "startFrame": 3375,
-      "endFrame": 3672
-    },
-    {
-      "startFrame": 3672,
-      "endFrame": 3976
-    }
-  ],
-  "cinematicOverlay": true
+  "bgm": {
+    "src": "generated/cinematic-film-long/audio/bgm.mp3",
+    "volume": 0.45,
+    "duckedVolume": 0.1,
+    "autoDucking": false
+  },
+  "voiceIntervals": [],
+  "cinematicOverlay": false,
+  "bpm": 124,
+  "audioVisualizer": {
+    "audioSrc": "generated/cinematic-film-long/audio/bgm.mp3",
+    "style": "bars",
+    "color": "#ef4444",
+    "barCount": 32,
+    "position": "bottom",
+    "bottom": 28
+  }
 }

@@ -6,6 +6,8 @@ package-lock.json
 # Remotion build and render output
 out/
 template/out/
+generated/
+template/public/generated
 *.mp4
 *.mkv
 *.webm

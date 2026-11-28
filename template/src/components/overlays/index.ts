@@ -11,3 +11,4 @@ export * from "./TornPaperQuoteBanner";
 export * from "./StickyHookBanner";
 export * from "./CyberHudOverlay";
 export * from "./KineticText";
+export * from "./CinemaVfxLayer";

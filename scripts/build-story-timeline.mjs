@@ -52,6 +52,17 @@ const args = parseArgs();
 const inputPath = args.input || "scripts/story-input.json";
 const outputPath = args.out || "template/src/timeline.json";
 
+// Ensure template/public/generated -> ../../generated symlink when generated/ folder is used
+const generatedDir = path.resolve("generated");
+const publicGeneratedLink = path.resolve("template/public/generated");
+if (fs.existsSync(generatedDir)) {
+  try {
+    fs.lstatSync(publicGeneratedLink);
+  } catch {
+    fs.symlinkSync("../../generated", publicGeneratedLink);
+  }
+}
+
 if (!fs.existsSync(inputPath)) {
   console.error(`❌ Input file not found: ${inputPath}`);
   console.log(`\nUsage: node scripts/build-story-timeline.mjs --input=<path-to-story-input.json>`);
@@ -74,12 +85,22 @@ const items = [];
 const soundEffects = [];
 const voiceIntervals = [];
 const enableAutoSfx = rawData.autoSfx !== false;
+const defaultTransition = rawData.defaultTransition;
 let currentCursorTime = 0;
 
 for (let i = 0; i < scenes.length; i++) {
   const s = scenes[i];
   const sceneDuration = s.duration || s.sceneDuration || 5.0;
-  const sceneStart = s.start !== undefined ? s.start : currentCursorTime;
+  const incomingTransition = i > 0 ? (s.transition || defaultTransition) : undefined;
+  const transitionFrames =
+    incomingTransition && incomingTransition.type && incomingTransition.type !== "none"
+      ? (incomingTransition.durationFrames || 12)
+      : 0;
+  const overlapSec = transitionFrames > 0 ? transitionFrames / fps : 0;
+  const sceneStart =
+    s.start !== undefined
+      ? s.start
+      : Math.max(0, Number((currentCursorTime - overlapSec).toFixed(4)));
   const isMG = s.type === "motion-graphics-scene";
 
   const rawNarration = s.narration || s.subtitle || "";
@@ -96,6 +117,9 @@ for (let i = 0; i < scenes.length; i++) {
       subtitle: s.subtitle || "",
       badge: s.badge,
       imageSrc: s.imageSrc,
+      logoSrc: s.logoSrc,
+      ctaLabel: s.ctaLabel,
+      accentColor: s.accentColor,
       narration: narrationText,
       words: words,
       highlightWords: s.highlightWords || [],
@@ -122,6 +146,77 @@ for (let i = 0; i < scenes.length; i++) {
       continuousMorph: s.continuousMorph,
       deviceMockup: s.deviceMockup,
       bpm: s.bpm,
+      transition: s.transition,
+      shotcraftCamera: s.shotcraftCamera,
+      audioVisualizer: s.audioVisualizer,
+      lottie: s.lottie,
+      pollCard: s.pollCard,
+      bentoShowcase: s.bentoShowcase,
+      codeShowcase: s.codeShowcase,
+      mapPin: s.mapPin,
+      whiteboard: s.whiteboard,
+      diagram: s.diagram,
+      audiogram: s.audiogram,
+      interactivePhone: s.interactivePhone,
+      playStoreMorph: s.playStoreMorph,
+      interactiveBento: s.interactiveBento,
+      webBrowserDemo: s.webBrowserDemo,
+    });
+  } else if (s.type === "video") {
+    items.push({
+      type: "video",
+      src: s.src || s.videoSrc,
+      start: sceneStart,
+      duration: sceneDuration,
+      startFrom: s.startFrom,
+      volume: s.volume,
+      muted: s.muted,
+      fit: s.fit,
+      fadeIn: s.fadeIn,
+      fadeOut: s.fadeOut,
+      playbackRate: s.playbackRate,
+      speedRamp: s.speedRamp,
+      colorGrade: s.colorGrade,
+      motion: s.motion,
+      zoomFrom: s.zoomFrom,
+      zoomTo: s.zoomTo,
+      panXFrom: s.panXFrom,
+      panXTo: s.panXTo,
+      panYFrom: s.panYFrom,
+      panYTo: s.panYTo,
+      letterbox: s.letterbox,
+      vignette: s.vignette,
+      splitMode: s.splitMode,
+      secondaryVideoSrc: s.secondaryVideoSrc,
+      secondaryImageSrc: s.secondaryImageSrc,
+      secondaryStartFrom: s.secondaryStartFrom,
+      secondaryPlaybackRate: s.secondaryPlaybackRate,
+      secondaryLabel: s.secondaryLabel,
+      badge: s.badge,
+      topPillBadge: s.topPillBadge,
+      accentColor: s.accentColor,
+      narration: narrationText || undefined,
+      subtitle: s.subtitle || undefined,
+      words: words,
+      highlightWords: s.highlightWords || [],
+      kineticText: s.kineticText,
+      posterHeadline: s.posterHeadline,
+      whipZoom: s.whipZoom,
+      flashIn: s.flashIn,
+      impactShake: s.impactShake,
+      glitchBurst: s.glitchBurst,
+      lightLeak: s.lightLeak,
+      anamorphicFlare: s.anamorphicFlare,
+      viewfinderHud: s.viewfinderHud,
+      filmGrain: s.filmGrain,
+      sfxCue: s.sfxCue,
+      shotcraftCamera: s.shotcraftCamera,
+      interactiveCursor: s.interactiveCursor,
+      countUp: s.countUp,
+      particleBurst: s.particleBurst,
+      markerHighlight: typeof s.markerHighlight === "string" ? { text: s.markerHighlight } : s.markerHighlight,
+      audioVisualizer: s.audioVisualizer,
+      transition: s.transition,
     });
   } else {
     items.push({
@@ -134,15 +229,23 @@ for (let i = 0; i < scenes.length; i++) {
       words: words || [],
       highlightWords: s.highlightWords || [],
       highlightWords: s.highlightWords || [],
-      character: s.character || rawData.defaultCharacter || "rashed",
+      character:
+        s.character ||
+        rawData.defaultCharacter ||
+        (rawData.title
+          ? `auto_${rawData.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 14) || "lead"}`
+          : "rashed"),
+      characterOverrides: s.characterOverrides || rawData.characterOverrides || undefined,
       characterPose: s.characterPose || "standing",
       characterPoses: s.characterPoses || undefined,
       characterPosition: s.characterPosition || (s.secondaryCharacter ? "right" : "center"),
       secondaryCharacter: s.secondaryCharacter || undefined,
+      secondaryOverrides: s.secondaryOverrides || rawData.secondaryOverrides || undefined,
       secondaryPose: s.secondaryPose || (s.secondaryCharacter ? "standing" : undefined),
       secondaryPoses: s.secondaryPoses || undefined,
       secondaryPosition: s.secondaryPosition || (s.secondaryCharacter ? "left" : undefined),
       tertiaryCharacter: s.tertiaryCharacter || undefined,
+      tertiaryOverrides: s.tertiaryOverrides || rawData.tertiaryOverrides || undefined,
       tertiaryPose: s.tertiaryPose || (s.tertiaryCharacter ? "standing" : undefined),
       tertiaryPoses: s.tertiaryPoses || undefined,
       tertiaryPosition: s.tertiaryPosition || (s.tertiaryCharacter ? "center" : undefined),
@@ -189,6 +292,21 @@ for (let i = 0; i < scenes.length; i++) {
       continuousMorph: s.continuousMorph,
       deviceMockup: s.deviceMockup,
       bpm: s.bpm,
+      transition: s.transition,
+      shotcraftCamera: s.shotcraftCamera,
+      audioVisualizer: s.audioVisualizer,
+      lottie: s.lottie,
+      pollCard: s.pollCard,
+      bentoShowcase: s.bentoShowcase,
+      codeShowcase: s.codeShowcase,
+      mapPin: s.mapPin,
+      whiteboard: s.whiteboard,
+      diagram: s.diagram,
+      audiogram: s.audiogram,
+      interactivePhone: s.interactivePhone,
+      playStoreMorph: s.playStoreMorph,
+      interactiveBento: s.interactiveBento,
+      webBrowserDemo: s.webBrowserDemo,
     });
   }
 
@@ -200,10 +318,22 @@ for (let i = 0; i < scenes.length; i++) {
     });
   }
 
+  // Explicit Pro NLE Trailer SFX Cue (sub_boom, riser_whoosh, glitch_hit, shutter_snap, etc.)
+  if (s.sfxCue) {
+    const cueName = String(s.sfxCue).replace(/\.wav$/i, "");
+    const cueDur = cueName === "sub_boom" || cueName === "riser_whoosh" ? 1.1 : 0.35;
+    soundEffects.push({
+      src: `media/sfx/${cueName}.wav`,
+      frame: Math.max(0, Math.round(sceneStart * fps) + (s.sfxDelayFrames || 0)),
+      durationInFrames: Math.round(fps * cueDur),
+      volume: s.sfxVolume ?? (cueName === "sub_boom" ? 0.55 : 0.38),
+    });
+  }
+
   // Automated Frame-Accurate SFX Scheduling (AbubakrChan/product-launch-motion)
   if (enableAutoSfx) {
-    // Whoosh on scene transition (scene 2 onwards)
-    if (i > 0) {
+    // Skip auto whoosh when an explicit sfxCue already handles this cut's audio hit
+    if (i > 0 && !s.sfxCue) {
       soundEffects.push({
         src: "media/sfx/whoosh.wav",
         frame: Math.round(sceneStart * fps),
@@ -303,6 +433,8 @@ const finalTimeline = {
   cyberHud: rawData.cyberHud,
   bpm: rawData.bpm,
   isTransparent: rawData.isTransparent,
+  defaultTransition: rawData.defaultTransition,
+  audioVisualizer: rawData.audioVisualizer,
 };
 
 fs.writeFileSync(outputPath, JSON.stringify(finalTimeline, null, 2), "utf8");

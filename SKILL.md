@@ -35,6 +35,7 @@ The user installs and invokes a single unified skill. The director automatically
 | **Mode 1: Character Storytelling Engine** | `story`, `cartoon`, `drama`, `character`, `golpo`, `গল্প`, `কার্টুন` | Dialogue-driven stories, emotional conflict, educational parables, podcast narratives | Procedural 2D flat avatars, lip-sync, speech bubbles, full-screen room backgrounds |
 | **Mode 2: Kinetic Motion Graphics & Promo Engine** | `promo`, `ad`, `commercial`, `saas`, `kinetic`, `explainer`, `gym`, `ecommerce`, `বিজ্ঞাপন`, `প্রমো` | Product launches, event openings, business strategies, e-commerce offers, brand commercials | **Strictly NO cartoon characters.** Dot-grid floating canvas, sticky hook banner, phone mockups, torn paper cards, countUp tickers, data charts, neon green subtitles |
 | **Mode 3: Micro-Beat Tech & Explainer Engine** | `tech`, `tutorial`, `api`, `code`, `system`, `architecture`, `database` | Software engineering, coding tutorials, AI/ML concepts, SaaS workflows | 2.5s–5.0s sentence beats, interactive terminal, API analogy diagrams, progressive flow charts, swagger docs, floating robot mascot |
+| **Mode 4: Cinematic Raw-Clip NLE Editor** | `cinematic`, `edit`, `reel`, `montage`, `vlog`, `clips`, `color grade`, `footage` | Raw camera/phone MP4/MOV footage needing auto-cuts, color grading, speed ramps, split-screen, or BGM | GPU CSS color grades (`teal_orange`, `moody_gym`, `apple_clean`, `warm_film`, `cyber_neon`, `bw_noir`), speed ramping, 2.39:1 cinema letterbox, punch-in/handheld motion, B-roll PiP/split-screen |
 
 > [!IMPORTANT]
 > If the user explicitly asks for a promo, ad, gym, opening, or e-commerce video—or says *"no cartoon characters"*—**Mode 2 (Kinetic Promo)** must be selected immediately. Never render 2D cartoon avatars in commercial or promo videos.
@@ -44,39 +45,44 @@ The user installs and invokes a single unified skill. The director automatically
 ## 2. ⚠️ Universal Data-Driven Pipeline (Golden Architecture Rule)
 
 > [!CAUTION]
-> **Never create ad-hoc React components, one-off `.mjs` scripts, or separate project directories for new scripts!**
-> This is a universal, production-grade engine designed to run any topic purely through JSON configuration. All script-specific configurations (character looks, attire, background themes, dialogues, action beats, infographics, charts, and cards) **must be declared solely within a single input JSON file** (`scripts/<name>-input.json`).
+> **Never create ad-hoc React components, one-off `.mjs` scripts, or separate Remotion projects for new scripts!**
+> This is a universal, production-grade engine designed to run any topic purely through JSON configuration.
+> **Disposable Workspace Rule (`generated/<name>/`)**: Store **all** per-video assets (script, `input.json`, TTS `audio/`, prepped `media/`, preview `stills/`, and final `<name>.mp4`) exclusively inside **`generated/<name>/`** so the user can delete the entire project in one folder delete without touching `scripts/` or `template/public/media/sfx/`.
 
 ### Standard 4-Step Execution Pipeline:
-1. **Analyze Script & Generate Input JSON**:
-   Analyze script clauses, metaphors, emotional beats, and props:
+1. **Capture Real Product Assets (Optional Web/App Flows)**:
+   For website/SaaS walkthroughs (public or dev/staging sites), capture crisp Desktop/Mobile screenshots cleanly into `generated/<name>/media/`:
    ```bash
-   python3 scripts/analyze-script-director.py --script=scripts/<name>.txt --out=scripts/<name>-input.json
+   node scripts/capture-web-flow.mjs --url=<dev-or-prod-url> --project=<name> --login-url=/sign-in --phone=<phone> --otp=<otp> --routes=/dashboard,/schedule
    ```
-   Or craft `scripts/<name>-input.json` following `examples/sample-story-input.json`.
+   > Display the user's preferred public URL (e.g., `https://brand.app`) visually inside the browser bar even when capturing from a staging/dev URL.
 
-2. **Synthesize Audio & Frame Timing (Universal TTS Engine)**:
+2. **Analyze Script & Generate Input JSON (`generated/<name>/input.json`)**:
+   Analyze script clauses, metaphors, mood, and apply the **Combinatorial Variety Engine** (`--seed` randomized by default so every video gets a unique palette, fast transition order, kinetic style rotation, and DiceBear character seed):
    ```bash
-   node scripts/tts-engine.mjs --input=scripts/<name>-input.json --provider=edge
+   mkdir -p generated/<name>
+   python3 scripts/analyze-script-director.py --script=generated/<name>/script.txt --out=generated/<name>/input.json [--mode=auto|story|promo|web_demo|tech] [--silent] [--orientation=landscape|vertical]
    ```
-   Auto-detects language (Bengali or English), generates voiceover with Edge/ElevenLabs/Cartesia, normalizes loudness (-16 LUFS), probes audio duration with internal `ffprobe`, and writes exact frame timings directly to the JSON.
+   Or craft `generated/<name>/input.json` following `examples/sample-story-input.json`.
 
-3. **Compile Timeline JSON**:
-   ```bash
-   node scripts/build-story-timeline.mjs --input=scripts/<name>-input.json
-   ```
-   Generates `template/src/timeline.json` for Remotion.
+3. **Synthesize Voiceover & Pick Fresh Anti-Repeat BGM**:
+   - **With Voiceover:** Run TTS Engine (writes to `generated/<name>/audio/vo-*.mp3`, `-16 LUFS`, updates exact frame timings):
+     ```bash
+     node scripts/tts-engine.mjs --input=generated/<name>/input.json --provider=edge
+     ```
+   - **Smart Mood-Matched Royalty-Free BGM (Never Repeat Same Track Twice):**
+     ```bash
+     node scripts/bgm-picker.mjs --prompt="<video concept>" --duration=40 --out=generated/<name>/audio/bgm.mp3
+     ```
+     Reads `generated/.bgm-history.json` to avoid repeating recently used tracks across consecutive videos, normalizes to `-14 LUFS`, applies smooth fade-out, and falls back to `scripts/bgm-synth.mjs` offline.
+   - **Silent Apple-Style Kinetic Promos (`--silent`):** Omit narration & `subtitle` completely so ZERO bottom caption bars render; let `kineticText` headlines, `AudioVisualizer`, and SFX carry the pacing (`3.6s–4.2s` minimum per interactive step).
 
-4. **Validate Stills & Full Render**:
+4. **Compile Timeline JSON, Verify Stills & Render MP4 (inside `generated/<name>/`)**:
    ```bash
+   node scripts/build-story-timeline.mjs --input=generated/<name>/input.json
    cd template
-   # Self-check keyframes:
-   npx remotion still src/index.ts Main ../out/scene1.png --frame 60
-   # Full render:
-   npx remotion render src/index.ts Main ../out/<name>.mp4 --concurrency=4
-   # Copy deliverable to user-accessible folders:
-   cp ../out/<name>.mp4 /home/sakib/Downloads/<name>.mp4
-   cp ../out/<name>.mp4 /home/sakib/Desktop/<name>.mp4
+   npx remotion still src/index.ts Main ../generated/<name>/stills/scene1.png --frame 60
+   npx remotion render src/index.ts Main ../generated/<name>/<name>.mp4 --concurrency=4
    ```
 
 ---
@@ -108,7 +114,10 @@ The skill handles both **Bengali** and **English** (and other languages) nativel
 ## 4. Mode 1: Character Storytelling Engine Guidelines
 
 1. **Dynamic Character Casting & Staging**:
-   - **Cast Count**: Stage 1, 2, or 3 characters with distinct visual identities.
+   - **Dynamic Character Casting & Diversity**:
+     - Stage 1, 2, or 3 characters with distinct visual identities (`headShape`, `bodyBuild`, `eyeStyle`, `noseStyle`, 14 hairstyles, `headwear`, `accessory`).
+     - Pass `characterOverrides` / `secondaryOverrides` / `tertiaryOverrides` in JSON to customize any character, or use `"dicebear:<micah|notionists|avataaars|open-peeps>:<seed>"` / `"image:<path>"` (see [interactive-extensions-guide.md](references/interactive-extensions-guide.md)).
+     - Avoid omitting `character` unless auto-seeding from `title`; never reuse identical traits across co-stars.
    - **No Cloned Face Syndrome**: When multiple characters share the screen, never clone the same face or hairstyle. Differentiate age, clothing, and facial hair.
    - **Eyeglasses Rule**: Restrict glasses to elderly characters, scholars, or specific professions. Never force circular glasses on young employees or casual customers.
    - **Solid Hairline Cap**: Head scalps must be fully covered with a solid cap geometry (no transparent crescent hairline gaps).
@@ -194,6 +203,14 @@ When crafting commercials, product promos, gym launches, SaaS explainers, or bra
    - *Dark Emerald Forest*: `#072B20` background, `#27D050` radiant green, `#F0FDF4` mint white.
    - *Luxury Gold & Amber*: `#0B0F19` background, `#F59E0B` gold accents, `#FDE047` yellow badges.
 
+4. **Mode 2B: Apple-Style Kinetic Launch & Interactive Web Walkthroughs**:
+   - **Full-Bleed Brand Hero (`mgType: "apple_hero"`)**: Supports `logoSrc`, `ctaLabel`, `accentColor`, `imageSrc` without browser chrome wrapping, plus `AudioVisualizer` bars & cursor CTA click.
+   - **3D Interactive Cropped Phone (`mgType: "interactive_phone"`)**: Crops baked marketing headers cleanly via `cropTop`/`cropLeft`, renders the real app UI inside a 3D tilting frame with specular glare, live `typedOverlay`, `scanBeam`, `tapRipple`, and contextual `floatingChips`.
+   - **Live Keynote Bento Ecosystem (`mgType: "interactive_bento"`)**: Animated 4-tile feature dashboard (live 1RM counter + Bezier area curve + split toggle, biometric fingerprint laser scan $\to$ unlocked pulse, spinning disc + live queue vote, and digital pass shimmer + countdown ring).
+   - **Play Store Launch Morph Finale (`mgType: "play_store_morph"`)**: 4-color Google Play Prism icon spins in $\to$ smoothly morphs into the full Google Play Store listing card $\to$ cursor clicks `Install` $\to$ circular progress ring + `Installing... 0%–100%` $\to$ `✓ INSTALLED • OPEN APP` + confetti.
+   - **Interactive Web Browser Walkthrough (`mgType: "web_browser_demo"`)**: Responsive for both `1920×1080` Desktop and `1080×1920` Mobile (`aspect-ratio matched`). Supports `"heroBlankEntry": true` (clean blank screen with ONLY a centered glowing URL bar that types `https://brand.app` and smoothly unfolds into the full loaded browser & website), vertical scroll-to-section, screen swap, live `typedInput` (`text` & 6-box `otp6`), and `tapRipple`.
+   - **Variety & Zero-Fake Claims Rule**: Vary palettes, transitions (`slide`, `wipe`, `flip`, `crossZoom`, `fade`), kinetic text styles (`typewriter`, `blur_snap`, `3d_flip`, `stagger_wave`), and BGM tracks across every project; strictly depict only verified product/app features without inventing nonexistent perks.
+
 ---
 
 ## 6. Mode 3: Micro-Beat Tech & Explainer Engine Guidelines
@@ -223,19 +240,20 @@ Follow this strict priority order when handling voiceover:
 2. **Priority 2: Cloud TTS API Key**:
    - If user provides an API key for ElevenLabs, Cartesia, OpenAI, or Gemini, synthesize with high-fidelity emotional voices:
      ```bash
-     node scripts/tts-engine.mjs --input=scripts/<name>-input.json --provider=cartesia --apiKey=<key>
+     node scripts/tts-engine.mjs --input=generated/<name>/input.json --provider=cartesia --apiKey=<key>
      ```
 
 3. **Priority 3: Built-In Edge Neural Engine (Default Free Fallback)**:
    - If no audio file or external API key is provided, use the built-in Microsoft Edge Neural TTS engine:
      ```bash
-     node scripts/tts-engine.mjs --input=scripts/<name>-input.json --provider=edge
+     node scripts/tts-engine.mjs --input=generated/<name>/input.json --provider=edge
      ```
    - Includes automatic language detection, retry backoff on 429 rate limits, and zero external costs.
 
-4. **Broadcast Audio Standards**:
-   - **Loudness Normalization**: All generated or imported voice tracks are normalized to ITU-R BS.1770-4 standards (`-16 LUFS`, `-2.0 dBTP`).
-   - **Auto BGM Ducking**: Background music automatically drops to `-14 dB` during speech (`duckedVolume: 0.08`) and smoothly rises to `0.32` during transitions (1.2s envelope).
+4. **Mood-Aware Random BGM Selection (Mandatory Across Projects)**:
+   - Never reuse the same default track on every video or settle for flat sine-wave audio when studio royalty-free tracks are appropriate.
+   - Run `node scripts/bgm-picker.mjs --prompt="<topic/mood>" --duration=<sec> --out=generated/<name>/audio/bgm.mp3` to pick a fresh track matching the video mood (`apple_launch`, `web_demo`, `fitness`, `funk`, `explainer`, `story`, `cinematic`) while avoiding recent IDs in `generated/.bgm-history.json`. Falls back automatically to `scripts/bgm-synth.mjs` offline.
+   - Normalize BGM to `-14 LUFS` with smooth `1.8s` fade-out when standalone (music-only promo), or use auto-ducking (`-14 dB`) during narration.
 
 ---
 
@@ -259,11 +277,22 @@ Follow this strict priority order when handling voiceover:
 | :--- | :--- | :--- |
 | **Mathematical Beat-Syncing** | `"bpm": 120` (in timeline or scene) | Quantizes scene cuts, card reveals, and text pops to music BPM via `snapToBeat` and `calculateBeatTiming`. Prevents visual drift across 60s timelines. |
 | **Cyberpunk HUD Overlay** | `"cyberHud": { showTimecode, showWaveform, showCrosshair, title }` | Technical corner reticles, REC status indicator, SMPTE frame-accurate timecode (`HH:MM:SS:FF`), and dynamic audio visualizer waveform bars. |
-| **Kinetic 3D Typography** | `"kineticText": { text, animation, bpm }` | 4 procedural text animations: `3d_flip` (perspective flip on X-axis), `stagger_wave` (letter-by-letter vertical wave), `blur_snap` (instant snap from gaussian blur), and `neon_pulse` (BPM-pulsing outer glow). |
+| **Kinetic Typography** | `"kineticText": { text, style \| animation, bpm }` | 5 procedural text animations: `typewriter` (live character typing + glowing caret), `3d_flip` (perspective flip on X-axis), `stagger_wave` (letter-by-letter vertical wave), `blur_snap` (instant snap from gaussian blur), and `neon_pulse` (BPM-pulsing outer glow). |
 | **Single-Take Traveler Guide** | `"traveler": { waypoints: [{ frame, x, y, label }] }` | Glowing navigational guide orb that travels smoothly between waypoints with glowing trailing rings and breadcrumb labels, guiding viewer eyes across complex screens. |
 | **Continuous Morphing Shape** | `"continuousMorph": { stages: [{ frame, shape: "pill" \| "card" \| "panel", title }] }` | Spring-based morphing container seamlessly interpolating between Pill $\to$ Card $\to$ Panel shapes without jarring cuts. |
 | **Pure CSS Device Mockups** | `"deviceMockup": { type: "iphone" \| "browser" \| "pos_terminal", title, screenshotSrc }` | Vector-rendered hardware mockups: iPhone with Dynamic Island & home indicator, macOS/Chrome browser window with URL pill & controls, and retail POS cash terminal. |
 | **Transparent Alpha Video** | `npm run render:alpha` / `npm run render:alpha-prores` | Renders composition with transparent background (`AlphaOverlay`) into WebM VP9 with alpha channel or ProRes 4444 for drag-and-drop B-roll overlays in CapCut, Premiere, and DaVinci. |
+
+### C. Fast Interactive & Transitions Suite (v5.3 — Zero-Overhead When Unused)
+Details & JSON schemas in [interactive-extensions-guide.md](references/interactive-extensions-guide.md):
+| Component / Feature | JSON Key | Capabilities & Performance Design |
+| :--- | :--- | :--- |
+| **Scene Transitions** (`@remotion/transitions`) | `"defaultTransition"` / `"transition"` | `fade`, `slide`, `wipe`, `flip`, `clockWipe`, `pushCut`, `blurSlide` via `<TransitionSeries>` (standard `<Sequence>` fast-path when omitted). |
+| **Shotcraft 2.5D/3D Camera** | `"shotcraftCamera": { preset, intensity }` | Pure CSS GPU perspective (`2.5d_tilt`, `3d_orbit`, `dolly_zoom`, `hero_reveal`, `card_flip`, `float_perspective`) with zero WebGL overhead. |
+| **Audio-Reactive Visualizer** (`@remotion/media-utils`) | `"audioVisualizer": { audioSrc, style }` | Real frequency/waveform visualizers (`bars`, `wave`, `pulse_ring`, `orb`) locked to voiceover or BGM. |
+| **Lazy Lottie Player** (`@remotion/lottie`) | `"lottie": { src \| animationData }` | `React.lazy`-loaded Lottie player synced to `useCurrentFrame()` (zero parse cost when unused). |
+| **Interactive Poll / Bento / Code / Map** | `"pollCard"`, `"bentoShowcase"`, `"codeShowcase"`, `"mapPin"` | Remocn/Shotcraft-inspired live polls, SaaS Bento metric grids with sparklines, syntax-highlighted code/diff cards, and `@remotion/shapes` vector route maps. |
+| **Whiteboard / Diagram / Audiogram** | `"whiteboard"`, `"diagram"`, `"audiogram"`, `"organic_handheld"` | Rough.js + `@remotion/paths` hand-drawn whiteboard & flow diagrams, podcast audiograms, `@remotion/noise` camera drift, plus `sfx-synth.mjs` & `smart-video-prep.mjs`. |
 
 ---
 
@@ -340,11 +369,32 @@ Follow this strict priority order when handling voiceover:
    - **Approval Gate 1**: Present the structured Scene Plan table to the user. **Do not begin rendering until the user approves.**
 
 2. **Step 2 (Synthesize & Validate)**:
-   - Generate `scripts/<name>-input.json`, run TTS, and compile `timeline.json`.
-   - **Step 2.5 (Validate)**: Render stills for key scenes via `npx remotion still` and inspect them using `read_file` to verify text alignment and zero element collisions.
+   - Generate `generated/<name>/input.json`, run TTS (writes to `generated/<name>/audio/`), and compile `timeline.json`.
+   - **Step 2.5 (Validate)**: Render stills for key scenes into `generated/<name>/stills/` via `npx remotion still` and inspect them using `read_file` to verify text alignment and zero element collisions.
    - **Approval Gate 2**: Present preview stills to the user. Ask: *"Ready to render full video?"*
 
 3. **Step 3 (Execute & Deliver)**:
-   - Render full MP4: `npx remotion render src/index.ts Main ../out/<name>.mp4 --concurrency=4`.
-   - Copy to `~/Downloads/<name>.mp4` and `~/Desktop/<name>.mp4`.
-   - Provide clickable file links (`file:///...`) in the final chat response.
+   - Render full MP4 into `generated/<name>/<name>.mp4`: `npx remotion render src/index.ts Main ../generated/<name>/<name>.mp4 --concurrency=4`.
+   - Provide clickable file links (`file:///...`) in the final chat response (copy to `~/Downloads` or `~/Desktop` only if requested).
+
+---
+
+## 12. Mode 4: Zero-API Cinematic Raw-Clip NLE Editor (`auto-video-edit.mjs` & `CinematicVideoScene`)
+
+Turn raw phone/DSLR `.mp4`/`.mov` footage into a color-graded, beat-synced, speed-ramped edit with zero cloud APIs:
+
+```bash
+node scripts/auto-video-edit.mjs --clips=clip1.mp4,clip2.mp4 --project=my-edit --mood=cinematic --bpm=120 --speed-ramp --letterbox --split
+node scripts/build-story-timeline.mjs --input=generated/my-edit/input.json
+cd template && npx remotion render src/index.ts Main ../generated/my-edit/my-edit.mp4 --concurrency=4
+```
+
+- **Auto-Cutter (`scripts/auto-video-edit.mjs` + `scripts/sfx-synth.mjs`)**: Probes clips via Remotion bundled `ffprobe`, stages fast-keyframe MP4s (`-g 15`), skips dead-air when `--keep-audio` is set (`silencedetect`), applies dynamic **`--style=trailer`** curves (slow-mo opener → tension `speedRamp` riser → `0.6s–0.8s` beat-drop strobe montage → split-screen peak → slow-mo climax), triggers synthesized Premiere/CapCut trailer SFX (`sub_boom.wav`, `riser_whoosh.wav`, `glitch_hit.wav`, `shutter_snap.wav`), and picks mood-matched `-14 LUFS` normalized BGM via `scripts/bgm-picker.mjs`.
+- **Supported `type: "video"` Scene Features (`CinematicVideoScene.tsx` + `CinemaVfxLayer.tsx`)**:
+  - `colorGrade`: `"none" | "teal_orange" | "apple_clean" | "moody_gym" | "warm_film" | "cyber_neon" | "bw_noir"`
+  - `playbackRate` (`0.25`–`4.0`) and `speedRamp`: `{ from: number, to: number, segments?: number }`
+  - `motion`: `"zoom-in" | "zoom-out" | "pan-left" | "pan-right" | "drift" | "punch_115" | "handheld" | "static"` (plus `shotcraftCamera`)
+  - **Premiere / CapCut Pro VFX**: `whipZoom` (`"in" | "out" | "bounce"`), `flashIn` strobe, `impactShake`, `glitchBurst` RGB scan split, `lightLeak`, `anamorphicFlare`, `viewfinderHud` (`● REC` + timecode + BPM), `filmGrain`, `posterHeadline` (stroke-outline ghost + masked slide-up), and `sfxCue`.
+  - `letterbox`: `true` (animated `2.39:1` cinema matte bars) & `vignette`
+  - `splitMode`: `"split_horizontal" | "split_vertical" | "pip_bottom_right" | "pip_top_right" | "pip_bottom_left" | "pip_top_left"` with `secondaryVideoSrc` / `secondaryImageSrc` & `secondaryLabel`
+  - `topPillBadge`, `badge`, `kineticText`, `markerHighlight`, `countUp`, `particleBurst`, `interactiveCursor`, `audioVisualizer`, and `SubtitlePill` (`subtitle` / `narration`)

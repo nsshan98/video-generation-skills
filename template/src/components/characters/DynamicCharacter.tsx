@@ -1,10 +1,18 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { Img, staticFile, useCurrentFrame } from "remotion";
 import {
+  BodyBuild,
+  CharacterAccessory,
   CharacterConfig,
   CharacterPose,
+  EyeStyle,
+  HeadShape,
+  Headwear,
+  NoseStyle,
+  SkinPalette,
   getCharacterConfig,
 } from "./characterPresets";
+import { DiceBearAvatar } from "./DiceBearAvatar";
 
 export interface DynamicCharacterProps {
   /**
@@ -122,7 +130,76 @@ export const DynamicCharacter: React.FC<DynamicCharacterProps> = ({
     gamchaColor = accentColor,
     hasTupi,
     tupiColor = "#ffffff",
+    headShape = "oval",
+    bodyBuild = "regular",
+    eyeStyle = "cartoon_round",
+    noseStyle = "curved",
+    headwear = "none",
+    headwearColor,
+    accessory = "none",
+    ageLines = false,
+    avatarEngine = "procedural",
+    dicebearCollection = "micah",
+    dicebearSeed,
+    dicebearBg,
+    imageSrc,
   } = config;
+
+  // Alternative Engine 1: Open-Source DiceBear SVG Avatar (lazy-loaded)
+  if (avatarEngine === "dicebear") {
+    return (
+      <DiceBearAvatar
+        collection={dicebearCollection}
+        seed={dicebearSeed || config.name || "avatar"}
+        bg={dicebearBg}
+        scale={scale}
+        flip={flip}
+        isSpeaking={shouldSpeak}
+        isSeated={isCharacterSeated}
+        displayName={config.displayName}
+      />
+    );
+  }
+
+  // Alternative Engine 2: Custom Transparent Sprite / Image Character
+  if (avatarEngine === "image" && imageSrc) {
+    const resolvedSrc =
+      imageSrc.startsWith("http://") || imageSrc.startsWith("https://") || imageSrc.startsWith("data:")
+        ? imageSrc
+        : staticFile(imageSrc);
+    const speakPulse = shouldSpeak ? 1 + Math.abs(Math.sin(frame * 0.45)) * 0.025 : 1;
+    return (
+      <div
+        style={{
+          transform: `scale(${scale * speakPulse}) ${flip ? "scaleX(-1)" : ""} translateY(${breathY}px) translateX(${trembleX}px)`,
+          transformOrigin: "bottom center",
+          width: 320,
+          height: 520,
+          display: "flex",
+          alignItems: "flex-end",
+          justifyContent: "center",
+          position: "relative",
+          filter: rackFocus ? "blur(10px) brightness(0.85)" : undefined,
+        }}
+      >
+        <Img
+          src={resolvedSrc}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+            filter: shouldSpeak ? "drop-shadow(0 0 18px rgba(34, 197, 94, 0.45))" : "drop-shadow(0 12px 24px rgba(0,0,0,0.45))",
+          }}
+        />
+      </div>
+    );
+  }
+
+  const bodyScaleX =
+    bodyBuild === "slim" ? 0.88 : bodyBuild === "broad" ? 1.12 : bodyBuild === "stocky" ? 1.16 : 1.0;
+  const bodyScaleY = bodyBuild === "stocky" ? 0.96 : 1.0;
+
+  const safeShadowId = `shadowGrad-${(config.name || "char").replace(/[^a-zA-Z0-9_-]/g, "_")}${flip ? "-f" : ""}`;
 
   return (
     <div
@@ -142,7 +219,7 @@ export const DynamicCharacter: React.FC<DynamicCharacterProps> = ({
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <radialGradient id={`shadowGrad-${config.name}`} cx="50%" cy="50%" r="50%">
+          <radialGradient id={safeShadowId} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#000000" stopOpacity="0.25" />
             <stop offset="100%" stopColor="#000000" stopOpacity="0" />
           </radialGradient>
@@ -188,7 +265,7 @@ export const DynamicCharacter: React.FC<DynamicCharacterProps> = ({
         )}
 
         {/* 1. Ground Shadow */}
-        <ellipse cx="160" cy="580" rx="95" ry="16" fill={`url(#shadowGrad-${config.name})`} />
+        <ellipse cx="160" cy="580" rx="95" ry="16" fill={`url(#${safeShadowId})`} />
 
         {/* 1.1 Seated Ergonomic Office Chair Back (Behind character when at desk) */}
         {(isSeated || pose === "using_computer" || pose === "sitting_desk") && (
@@ -232,22 +309,21 @@ export const DynamicCharacter: React.FC<DynamicCharacterProps> = ({
           </g>
         )}
 
-        {/* 2. Lower Body (Legs & Shoes / Lungi) */}
-        {renderLowerBody(outfit, pantsColor, shoesColor, pose, frame)}
-
-        {/* 3. Upper Body / Torso (Outfit) */}
-        {renderTorso(outfit, primaryColor, secondaryColor, accentColor, hasShawl, shawlColor, hasGamcha, gamchaColor)}
-
-        {/* 4. Arms according to pose & action activities */}
-        {renderArms(pose, outfit, primaryColor, secondaryColor, skin.base, frame)}
+        {/* 2-4. Body Build Group (Lower Body, Torso, Body Accessories, Arms) */}
+        <g transform={`translate(160, 390) scale(${bodyScaleX}, ${bodyScaleY}) translate(-160, -390)`}>
+          {renderLowerBody(outfit, pantsColor, shoesColor, pose, frame)}
+          {renderTorso(outfit, primaryColor, secondaryColor, accentColor, hasShawl, shawlColor, hasGamcha, gamchaColor)}
+          {renderBodyAccessory(accessory, accentColor)}
+          {renderArms(pose, outfit, primaryColor, secondaryColor, skin.base, frame)}
+        </g>
 
         {/* 5. Neck */}
         <rect x="146" y="215" width="28" height="36" rx="6" fill={skin.base} />
         {/* Neck shadow */}
         <path d="M 146 242 Q 160 252 174 242 L 174 250 L 146 250 Z" fill={skin.shadow} opacity="0.6" />
 
-        {/* 6. Head base */}
-        <ellipse cx="160" cy="165" rx="52" ry="62" fill={skin.base} />
+        {/* 6. Head base (Morphological Head Shape) */}
+        {renderHeadBase(headShape, skin, ageLines)}
 
         {/* 7. Ears & optional earrings */}
         <ellipse cx="108" cy="170" rx="9" ry="14" fill={skin.base} stroke={skin.shadow} strokeWidth="1.5" />
@@ -267,25 +343,17 @@ export const DynamicCharacter: React.FC<DynamicCharacterProps> = ({
           <g>
             <ellipse cx="160" cy="118" rx="46" ry="18" fill={tupiColor} stroke="#cbd5e0" strokeWidth="2" />
             <path d="M 116 118 Q 160 100 204 118" stroke="#94a3b8" strokeWidth="1.5" fill="none" />
-            {/* Subtle embroidery pattern */}
             <circle cx="160" cy="112" r="3" fill="#cbd5e0" />
             <circle cx="145" cy="114" r="2.5" fill="#cbd5e0" />
             <circle cx="175" cy="114" r="2.5" fill="#cbd5e0" />
           </g>
         )}
 
-        {/* 9. Eyes (with blinking & pupils reacting to action) */}
-        <g transform={`scale(1, ${eyeScaleY})`} style={{ transformOrigin: "160px 165px" }}>
-          {/* Left Eye */}
-          <ellipse cx="140" cy="165" rx="10.5" ry="12.5" fill="#ffffff" stroke="#2d3748" strokeWidth="1.8" />
-          <circle cx={140 + pupilXOffset} cy={pupilY} r="5.5" fill="#1a202c" />
-          <circle cx={142 + pupilXOffset} cy={pupilY - 2} r="2" fill="#ffffff" />
+        {/* 8.2 Additional Headwear (Cap, Helmet, Headset, Beanie) */}
+        {renderHeadwear(headwear, headwearColor || accentColor)}
 
-          {/* Right Eye */}
-          <ellipse cx="180" cy="165" rx="10.5" ry="12.5" fill="#ffffff" stroke="#2d3748" strokeWidth="1.8" />
-          <circle cx={180 + pupilXOffset} cy={pupilY} r="5.5" fill="#1a202c" />
-          <circle cx={182 + pupilXOffset} cy={pupilY - 2} r="2" fill="#ffffff" />
-        </g>
+        {/* 9. Eyes (with blinking, styles & pupils reacting to action) */}
+        {renderEyes(eyeStyle, pupilXOffset, pupilY, eyeScaleY)}
 
         {/* 10. Eyebrows (Mood & Action reactive) */}
         {renderEyebrows(isSad, isThinking, isSearching, hairColor)}
@@ -294,7 +362,7 @@ export const DynamicCharacter: React.FC<DynamicCharacterProps> = ({
         {renderEyewear(eyewear)}
 
         {/* 12. Nose */}
-        <path d="M 160 165 Q 164 175 158 178 L 163 178" stroke={skin.shadow} strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        {renderNose(noseStyle, skin.shadow)}
 
         {/* 13. Facial Hair (Mustache / Beard / Stubble) */}
         {renderFacialHair(facialHair, facialHairColor, skin.shadow)}
@@ -409,7 +477,6 @@ function renderEmotionEffects(
       return null;
   }
 }
-
 function renderLowerBody(
   outfit: string,
   pantsColor: string,
@@ -747,10 +814,10 @@ function renderArms(
 ) {
   const sleeveColor =
     outfit === "smart_blazer" ||
-    outfit === "formal_suit" ||
-    outfit === "casual_hoodie" ||
-    outfit === "polo_shirt" ||
-    outfit === "sweater_vest"
+      outfit === "formal_suit" ||
+      outfit === "casual_hoodie" ||
+      outfit === "polo_shirt" ||
+      outfit === "sweater_vest"
       ? primaryColor
       : secondaryColor;
 
@@ -1312,6 +1379,82 @@ function renderHair(hairStyle: string, hairColor: string, outfitColor: string) {
     case "bald":
       return null;
 
+    case "pompadour": // Stylish lifted pompadour
+      return (
+        <g>
+          <path
+            d="M 102 162 C 96 76 165 56 218 106 C 224 128 220 152 216 162 C 206 138 178 122 145 126 C 122 128 108 142 102 162 Z"
+            fill={hairColor}
+            stroke="#0f172a"
+            strokeWidth="2.5"
+          />
+          <path d="M 122 100 Q 165 82 204 114" stroke="#334155" strokeWidth="2.5" fill="none" opacity="0.65" />
+        </g>
+      );
+
+    case "fade_undercut": // Sharp modern flat-top / undercut
+      return (
+        <g>
+          <path
+            d="M 106 158 L 110 98 Q 160 88 210 98 L 214 158 C 206 138 186 128 160 128 C 134 128 114 138 106 158 Z"
+            fill={hairColor}
+            stroke="#0f172a"
+            strokeWidth="2.5"
+          />
+          <rect x="106" y="138" width="8" height="22" rx="3" fill="#0f172a" opacity="0.35" />
+          <rect x="206" y="138" width="8" height="22" rx="3" fill="#0f172a" opacity="0.35" />
+        </g>
+      );
+
+    case "spiky": // Energetic youth spiky hair
+      return (
+        <path
+          d="M 102 160 L 106 122 L 122 95 L 140 112 L 160 80 L 180 110 L 198 92 L 214 122 L 218 160 C 205 135 182 126 160 128 C 138 126 115 135 102 160 Z"
+          fill={hairColor}
+          stroke="#0f172a"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+      );
+
+    case "afro_curls": // Textured voluminous curls
+      return (
+        <g>
+          <circle cx="122" cy="116" r="24" fill={hairColor} />
+          <circle cx="160" cy="100" r="28" fill={hairColor} />
+          <circle cx="198" cy="116" r="24" fill={hairColor} />
+          <circle cx="106" cy="142" r="18" fill={hairColor} />
+          <circle cx="214" cy="142" r="18" fill={hairColor} />
+          <path
+            d="M 104 156 C 115 128 205 128 216 156 C 200 132 120 132 104 156 Z"
+            fill={hairColor}
+          />
+        </g>
+      );
+
+    case "bob": // Clean shoulder-chin bob cut
+      return (
+        <path
+          d="M 98 168 C 94 74 226 74 222 168 L 228 222 Q 208 230 202 208 L 204 142 Q 160 122 116 142 L 118 208 Q 112 230 92 222 Z"
+          fill={hairColor}
+          stroke="#1a202c"
+          strokeWidth="2.5"
+        />
+      );
+
+    case "bun": // Tied-up bun hairstyle
+      return (
+        <g>
+          <circle cx="160" cy="84" r="22" fill={hairColor} stroke="#1a202c" strokeWidth="2.5" />
+          <path
+            d="M 102 164 C 98 82 222 82 218 164 C 206 135 182 124 160 126 C 138 124 114 135 102 164 Z"
+            fill={hairColor}
+            stroke="#1a202c"
+            strokeWidth="2.5"
+          />
+        </g>
+      );
+
     case "sidepart": // Mature businessman comb-over sidepart (Jamal)
     default:
       return (
@@ -1439,7 +1582,6 @@ function renderEyewear(eyewear: string) {
       return null;
   }
 }
-
 function renderFacialHair(facialHair: string, facialHairColor: string, shadowColor: string) {
   switch (facialHair) {
     case "stubble": // Nabil's stylish jawline stubble
@@ -1477,6 +1619,192 @@ function renderFacialHair(facialHair: string, facialHairColor: string, shadowCol
         />
       );
 
+    case "none":
+    default:
+      return null;
+  }
+}
+
+function renderHeadBase(headShape: HeadShape, skin: SkinPalette, ageLines: boolean) {
+  let baseNode: React.ReactNode;
+  switch (headShape) {
+    case "square_jaw":
+      baseNode = (
+        <path
+          d="M 108 152 C 108 106 212 106 212 152 L 209 198 Q 204 224 160 227 Q 116 224 111 198 Z"
+          fill={skin.base}
+        />
+      );
+      break;
+    case "round":
+      baseNode = <ellipse cx="160" cy="166" rx="56" ry="59" fill={skin.base} />;
+      break;
+    case "slim":
+      baseNode = <ellipse cx="160" cy="166" rx="46" ry="63" fill={skin.base} />;
+      break;
+    case "oval":
+    default:
+      baseNode = <ellipse cx="160" cy="165" rx="52" ry="62" fill={skin.base} />;
+      break;
+  }
+
+  return (
+    <g>
+      {baseNode}
+      {ageLines && (
+        <g stroke={skin.shadow} strokeWidth="1.6" fill="none" opacity="0.55" strokeLinecap="round">
+          <path d="M 136 132 Q 160 128 184 132" />
+          <path d="M 128 184 Q 134 192 138 198" />
+          <path d="M 192 184 Q 186 192 182 198" />
+        </g>
+      )}
+    </g>
+  );
+}
+
+function renderEyes(eyeStyle: EyeStyle, pupilXOffset: number, pupilY: number, eyeScaleY: number) {
+  switch (eyeStyle) {
+    case "almond_sharp":
+      return (
+        <g transform={`scale(1, ${eyeScaleY})`} style={{ transformOrigin: "160px 165px" }}>
+          <path d="M 127 166 Q 140 153 153 166 Q 140 176 127 166 Z" fill="#ffffff" stroke="#1e293b" strokeWidth="1.8" />
+          <circle cx={140 + pupilXOffset} cy={pupilY} r="4.8" fill="#0f172a" />
+          <circle cx={142 + pupilXOffset} cy={pupilY - 1.5} r="1.6" fill="#ffffff" />
+          <path d="M 167 166 Q 180 153 193 166 Q 180 176 167 166 Z" fill="#ffffff" stroke="#1e293b" strokeWidth="1.8" />
+          <circle cx={180 + pupilXOffset} cy={pupilY} r="4.8" fill="#0f172a" />
+          <circle cx={182 + pupilXOffset} cy={pupilY - 1.5} r="1.6" fill="#ffffff" />
+        </g>
+      );
+    case "focused":
+      return (
+        <g transform={`scale(1, ${eyeScaleY})`} style={{ transformOrigin: "160px 165px" }}>
+          <rect x="129" y="156" width="22" height="17" rx="6" fill="#ffffff" stroke="#1e293b" strokeWidth="1.8" />
+          <circle cx={140 + pupilXOffset} cy={pupilY} r="5" fill="#0f172a" />
+          <circle cx={142 + pupilXOffset} cy={pupilY - 1.8} r="1.8" fill="#ffffff" />
+          <rect x="169" y="156" width="22" height="17" rx="6" fill="#ffffff" stroke="#1e293b" strokeWidth="1.8" />
+          <circle cx={180 + pupilXOffset} cy={pupilY} r="5" fill="#0f172a" />
+          <circle cx={182 + pupilXOffset} cy={pupilY - 1.8} r="1.8" fill="#ffffff" />
+        </g>
+      );
+    case "cheerful":
+      return (
+        <g transform={`scale(1, ${eyeScaleY})`} style={{ transformOrigin: "160px 165px" }}>
+          <ellipse cx="140" cy="164" rx="10.5" ry="11.5" fill="#ffffff" stroke="#2d3748" strokeWidth="1.8" />
+          <circle cx={140 + pupilXOffset} cy={pupilY - 1} r="6" fill="#1a202c" />
+          <circle cx={142 + pupilXOffset} cy={pupilY - 3} r="2.2" fill="#ffffff" />
+          <ellipse cx="180" cy="164" rx="10.5" ry="11.5" fill="#ffffff" stroke="#2d3748" strokeWidth="1.8" />
+          <circle cx={180 + pupilXOffset} cy={pupilY - 1} r="6" fill="#1a202c" />
+          <circle cx={182 + pupilXOffset} cy={pupilY - 3} r="2.2" fill="#ffffff" />
+        </g>
+      );
+    case "cartoon_round":
+    default:
+      return (
+        <g transform={`scale(1, ${eyeScaleY})`} style={{ transformOrigin: "160px 165px" }}>
+          <ellipse cx="140" cy="165" rx="10.5" ry="12.5" fill="#ffffff" stroke="#2d3748" strokeWidth="1.8" />
+          <circle cx={140 + pupilXOffset} cy={pupilY} r="5.5" fill="#1a202c" />
+          <circle cx={142 + pupilXOffset} cy={pupilY - 2} r="2" fill="#ffffff" />
+          <ellipse cx="180" cy="165" rx="10.5" ry="12.5" fill="#ffffff" stroke="#2d3748" strokeWidth="1.8" />
+          <circle cx={180 + pupilXOffset} cy={pupilY} r="5.5" fill="#1a202c" />
+          <circle cx={182 + pupilXOffset} cy={pupilY - 2} r="2" fill="#ffffff" />
+        </g>
+      );
+  }
+}
+
+function renderNose(noseStyle: NoseStyle, shadowColor: string) {
+  switch (noseStyle) {
+    case "sharp":
+      return <path d="M 160 162 L 165 177 L 157 179" stroke={shadowColor} strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+    case "broad":
+      return <path d="M 156 175 Q 160 181 164 175" stroke={shadowColor} strokeWidth="3" fill="none" strokeLinecap="round" />;
+    case "button":
+      return <circle cx="160" cy="176" r="3.2" fill={shadowColor} opacity="0.65" />;
+    case "curved":
+    default:
+      return <path d="M 160 165 Q 164 175 158 178 L 163 178" stroke={shadowColor} strokeWidth="2.5" fill="none" strokeLinecap="round" />;
+  }
+}
+
+function renderHeadwear(headwear: Headwear, color: string) {
+  switch (headwear) {
+    case "baseball_cap":
+      return (
+        <g>
+          <path d="M 106 135 C 106 86 214 86 214 135 Z" fill={color} stroke="#0f172a" strokeWidth="2.5" />
+          <path d="M 104 135 Q 165 124 236 142 Q 192 150 104 135 Z" fill={color} stroke="#0f172a" strokeWidth="2.2" />
+        </g>
+      );
+    case "delivery_helmet":
+      return (
+        <g>
+          <path d="M 100 148 C 96 76 224 76 220 148 Q 160 132 100 148 Z" fill={color} stroke="#0f172a" strokeWidth="2.8" />
+          <path d="M 118 136 Q 160 124 202 136 L 196 150 Q 160 140 124 150 Z" fill="rgba(56, 189, 248, 0.35)" stroke="#0f172a" strokeWidth="2" />
+        </g>
+      );
+    case "headset":
+      return (
+        <g>
+          <path d="M 102 162 C 100 84 220 84 218 162" stroke="#1e293b" strokeWidth="6" fill="none" strokeLinecap="round" />
+          <rect x="95" y="152" width="14" height="32" rx="6" fill={color} stroke="#0f172a" strokeWidth="2" />
+          <rect x="211" y="152" width="14" height="32" rx="6" fill={color} stroke="#0f172a" strokeWidth="2" />
+          <path d="M 104 176 Q 124 198 148 198" stroke="#0f172a" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <circle cx="149" cy="198" r="4" fill={color} stroke="#0f172a" strokeWidth="1.5" />
+        </g>
+      );
+    case "beanie":
+      return (
+        <g>
+          <path d="M 104 136 C 104 82 216 82 216 136 Z" fill={color} stroke="#0f172a" strokeWidth="2.5" />
+          <rect x="101" y="124" width="118" height="18" rx="8" fill={color} stroke="#0f172a" strokeWidth="2.2" />
+        </g>
+      );
+    case "none":
+    default:
+      return null;
+  }
+}
+
+function renderBodyAccessory(accessory: CharacterAccessory, accentColor: string) {
+  switch (accessory) {
+    case "id_badge":
+      return (
+        <g>
+          <path d="M 138 240 L 154 295 L 166 295 L 182 240" stroke={accentColor} strokeWidth="3.5" fill="none" />
+          <rect x="145" y="294" width="30" height="22" rx="4" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+          <rect x="150" y="299" width="12" height="12" rx="2" fill={accentColor} />
+          <line x1="165" y1="302" x2="171" y2="302" stroke="#334155" strokeWidth="2" />
+          <line x1="165" y1="308" x2="171" y2="308" stroke="#94a3b8" strokeWidth="2" />
+        </g>
+      );
+    case "apron":
+      return (
+        <g>
+          <path d="M 122 252 L 198 252 L 206 420 L 114 420 Z" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2.5" />
+          <line x1="130" y1="240" x2="130" y2="256" stroke="#f8fafc" strokeWidth="4" />
+          <line x1="190" y1="240" x2="190" y2="256" stroke="#f8fafc" strokeWidth="4" />
+          <rect x="138" y="325" width="44" height="32" rx="4" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="1.5" />
+        </g>
+      );
+    case "backpack_straps":
+      return (
+        <g>
+          <path d="M 116 240 Q 112 315 118 390" stroke="#0f172a" strokeWidth="10" strokeLinecap="round" fill="none" />
+          <path d="M 204 240 Q 208 315 202 390" stroke="#0f172a" strokeWidth="10" strokeLinecap="round" fill="none" />
+          <line x1="115" y1="322" x2="205" y2="322" stroke="#334155" strokeWidth="4" />
+          <rect x="153" y="317" width="14" height="10" rx="2" fill={accentColor} />
+        </g>
+      );
+    case "stethoscope":
+      return (
+        <g>
+          <path d="M 134 240 Q 130 296 160 302 Q 190 296 186 240" stroke="#334155" strokeWidth="4.5" fill="none" strokeLinecap="round" />
+          <line x1="160" y1="302" x2="160" y2="332" stroke="#334155" strokeWidth="4" />
+          <circle cx="160" cy="338" r="9" fill="#cbd5e1" stroke="#334155" strokeWidth="2.5" />
+        </g>
+      );
+    case "wristwatch":
+      return <rect x="211" y="352" width="14" height="8" rx="2" fill={accentColor} stroke="#0f172a" strokeWidth="1.5" />;
     case "none":
     default:
       return null;

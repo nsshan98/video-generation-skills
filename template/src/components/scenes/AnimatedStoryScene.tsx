@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { noise2D } from "@remotion/noise";
 import {
   PushpinNote,
   AngledSticker,
@@ -22,6 +23,8 @@ import {
   TravelerGuide,
   ContinuousMorphContainer,
   DeviceMockup,
+  ShotcraftCamera,
+  InteractiveEffectsLayer,
 } from "../interactive";
 import { DynamicCharacter, MascotRobot } from "../characters";
 import { SceneBackground } from "./SceneBackground";
@@ -50,6 +53,7 @@ export interface AnimatedStorySceneProps {
   durationInFrames?: number;
   highlightWords?: string[];
   character?: string;
+  characterOverrides?: Record<string, any>;
   characterPose?: CharacterPose;
   characterPoses?: Array<{
     pose: CharacterPose;
@@ -60,6 +64,7 @@ export interface AnimatedStorySceneProps {
   }>;
   characterPosition?: "center" | "left" | "right";
   secondaryCharacter?: string;
+  secondaryOverrides?: Record<string, any>;
   secondaryPose?: CharacterPose;
   secondaryPoses?: Array<{
     pose: CharacterPose;
@@ -70,6 +75,7 @@ export interface AnimatedStorySceneProps {
   }>;
   secondaryPosition?: "center" | "left" | "right";
   tertiaryCharacter?: string;
+  tertiaryOverrides?: Record<string, any>;
   tertiaryPose?: CharacterPose;
   tertiaryPoses?: Array<{
     pose: CharacterPose;
@@ -164,6 +170,16 @@ export interface AnimatedStorySceneProps {
   continuousMorph?: any;
   deviceMockup?: any;
   bpm?: number;
+  shotcraftCamera?: any;
+  audioVisualizer?: any;
+  lottie?: any;
+  pollCard?: any;
+  bentoShowcase?: any;
+  codeShowcase?: any;
+  mapPin?: any;
+  whiteboard?: any;
+  diagram?: any;
+  audiogram?: any;
 }
 
 export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => {
@@ -319,6 +335,11 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
     cinematicPanX = interpolate(frame, [0, totalFrames], [-45, 45], {
       extrapolateRight: "clamp",
     });
+  } else if (props.cameraMotion === "organic_handheld") {
+    const t = frame / fps;
+    motionZoom = 1.03;
+    cinematicPanX = noise2D("camX", t * 0.45, 0) * 18;
+    cinematicPanY = noise2D("camY", 0, t * 0.45) * 14;
   }
 
   // Camera Shot Framing (wide / medium / close_up)
@@ -447,20 +468,22 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
 
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#0f172a" }}>
-      {/* 1. Camera wrapper for environment & characters (Full Screen Edge-to-Edge) */}
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          transform: `scale(${cameraScale}) rotate(${cameraRotation}deg) translate(${shakeX + oneTakeX + parallaxDrift + cinematicPanX}px, ${shakeY + oneTakeY + cameraAngleOffsetY + shotOffsetY + cinematicPanY}px)`,
-          transformOrigin: "center center",
-          position: "relative",
-        }}
-      >
-        {props.backgroundTheme
-          ? renderDynamicScene(props, frame, fps, activeBubble, activePrimaryPose, activeSecondaryPose, activeTertiaryPose, isLandscape, walkXOffset)
-          : renderPresetScene(props, frame, fps)}
-      </div>
+      <ShotcraftCamera config={props.shotcraftCamera}>
+        {/* 1. Camera wrapper for environment & characters (Full Screen Edge-to-Edge) */}
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            transform: `scale(${cameraScale}) rotate(${cameraRotation}deg) translate(${shakeX + oneTakeX + parallaxDrift + cinematicPanX}px, ${shakeY + oneTakeY + cameraAngleOffsetY + shotOffsetY + cinematicPanY}px)`,
+            transformOrigin: "center center",
+            position: "relative",
+          }}
+        >
+          {props.backgroundTheme
+            ? renderDynamicScene(props, frame, fps, activeBubble, activePrimaryPose, activeSecondaryPose, activeTertiaryPose, isLandscape, walkXOffset)
+            : renderPresetScene(props, frame, fps)}
+        </div>
+      </ShotcraftCamera>
 
       {/* 2. Floating Speech Callout Bubble or Cinematic Torn Paper Quote (Zero Duplicate Card Rule) */}
       {activeTornQuote ? (
@@ -751,6 +774,19 @@ export const AnimatedStoryScene: React.FC<AnimatedStorySceneProps> = (props) => 
         <TravelerGuide config={props.traveler} />
       )}
 
+      {/* Extended Interactive Suite (Audio Visualizer, Lottie, Poll, Bento, Code, Map Pin, Whiteboard, Diagram, Audiogram) */}
+      <InteractiveEffectsLayer
+        audioVisualizer={props.audioVisualizer}
+        lottie={props.lottie}
+        pollCard={props.pollCard}
+        bentoShowcase={props.bentoShowcase}
+        codeShowcase={props.codeShowcase}
+        mapPin={props.mapPin}
+        whiteboard={props.whiteboard}
+        diagram={props.diagram}
+        audiogram={props.audiogram}
+      />
+
       {/* Technical Cyberpunk HUD Overlay (Crosshairs, Frame Timecode, Audio Waveform) */}
       {props.cyberHud && (
         <CyberHudOverlay
@@ -1034,6 +1070,7 @@ function renderDynamicScene(
           >
             <DynamicCharacter
               character={secondaryCharacter}
+              overrides={props.secondaryOverrides}
               pose={activeSecondaryPose}
               scale={isLandscape ? 1.05 : 1.55}
               flip={secondaryPosition === "right"}
@@ -1066,6 +1103,7 @@ function renderDynamicScene(
           >
             <DynamicCharacter
               character={tertiaryCharacter}
+              overrides={props.tertiaryOverrides}
               pose={activeTertiaryPose}
               scale={isLandscape ? 1.05 : 1.55}
               flip={tertiaryPosition === "right"}
@@ -1096,6 +1134,7 @@ function renderDynamicScene(
           >
             <DynamicCharacter
               character={character}
+              overrides={props.characterOverrides}
               pose={activePrimaryPose}
               scale={isLandscape ? 1.05 : 1.55}
               flip={characterPosition === "right"}
@@ -1158,6 +1197,7 @@ function renderDynamicScene(
               >
                 <DynamicCharacter
                   character={secondaryCharacter}
+                  overrides={props.secondaryOverrides}
                   pose={activeSecondaryPose}
                   scale={charScale}
                   flip={secondaryPosition === "right"}
@@ -1204,6 +1244,7 @@ function renderDynamicScene(
               >
                 <DynamicCharacter
                   character={character}
+                  overrides={props.characterOverrides}
                   pose={activePrimaryPose}
                   scale={charScale}
                   flip={characterPosition === "right"}
@@ -1304,6 +1345,7 @@ function renderDynamicScene(
             >
               <DynamicCharacter
                 character={character}
+                overrides={props.characterOverrides}
                 pose={activePrimaryPose}
                 scale={scale}
                 flip={effectivePos === "right" && hasLeftProp ? true : effectivePos === "right"}

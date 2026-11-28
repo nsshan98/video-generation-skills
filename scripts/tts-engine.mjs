@@ -24,7 +24,7 @@
  */
 
 import fs from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync, symlinkSync, lstatSync } from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -155,9 +155,9 @@ async function ttsEdge(text, outputPath, voice, lang) {
       await new Promise((r) => setTimeout(r, 1200));
       return;
     } catch (err) {
-      if (attempts < 5 && (err.message?.includes("429") || String(err).includes("429"))) {
-        console.warn(`    ⚠ Edge TTS rate limited (429), waiting 3s before retry (${attempts}/5)...`);
-        await new Promise((r) => setTimeout(r, 3000));
+      if (attempts < 5) {
+        console.warn(`    ⚠ Edge TTS transient error (${err?.message || err || "socket closed"}), retrying (${attempts}/5)...`);
+        await new Promise((r) => setTimeout(r, 2000 * attempts));
         continue;
       }
       throw err;
@@ -280,12 +280,34 @@ function probeDuration(filePath) {
   }
 }
 
+function ensureGeneratedBridge() {
+  const genDir = path.join(ROOT_DIR, "generated");
+  const linkPath = path.join(TEMPLATE_DIR, "public", "generated");
+  mkdirSync(genDir, { recursive: true });
+  try {
+    const stat = lstatSync(linkPath);
+    if (!stat.isSymbolicLink()) return;
+  } catch {
+    symlinkSync("../../generated", linkPath);
+  }
+}
+
+function resolveProjectSlug(inputPath, projectArg) {
+  if (projectArg) return String(projectArg).replace(/[^a-zA-Z0-9_-]/g, "-");
+  const rel = path.relative(path.join(ROOT_DIR, "generated"), inputPath);
+  if (rel && !rel.startsWith("..") && !path.isAbsolute(rel)) {
+    const first = rel.split(path.sep)[0];
+    if (first) return first;
+  }
+  return null;
+}
+
 // ─── Main ─────────────────────────────────────────────────────────────────────
 async function main() {
   const args = parseArgs();
 
   if (!args.input) {
-    console.error("❌ Usage: node scripts/tts-engine.mjs --input=scripts/my-story-input.json");
+    console.error("❌ Usage: node scripts/tts-engine.mjs --input=generated/<project>/input.json");
     process.exit(1);
   }
 
@@ -302,6 +324,9 @@ async function main() {
     process.exit(1);
   }
 
+  const projectSlug = resolveProjectSlug(inputPath, args.project);
+  if (projectSlug) ensureGeneratedBridge();
+
   // Auto-derive file prefix from input filename: "scripts/jamal-story-input.json" → "vo-jamal"
   const baseName = path.basename(inputPath, ".json").replace(/-story-input$/, "").replace(/-input$/, "");
   const prefix = args.prefix || `vo-${baseName}`;
@@ -317,6 +342,7 @@ async function main() {
 
   console.log(`\n🎙 TTS Engine — ${provider.toUpperCase()}`);
   console.log(`📋 Input  : ${args.input}`);
+  if (projectSlug) console.log(`📁 Project: generated/${projectSlug}/`);
   console.log(`🔖 Prefix : ${prefix}`);
   console.log(`📦 Scenes : ${scenes.length}\n`);
 
@@ -330,8 +356,12 @@ async function main() {
       continue;
     }
 
-    const filename = `media/${prefix}-${i + 1}.mp3`;
-    const fullOut = path.join(TEMPLATE_DIR, "public", filename);
+    const filename = projectSlug
+      ? `generated/${projectSlug}/audio/vo-${i + 1}.mp3`
+      : `media/${prefix}-${i + 1}.mp3`;
+    const fullOut = projectSlug
+      ? path.join(ROOT_DIR, filename)
+      : path.join(TEMPLATE_DIR, "public", filename);
     const shortText = narration.slice(0, 45).replace(/\n/g, " ");
 
     const alreadyExists = existsSync(fullOut) && (await fs.stat(fullOut)).size > 1000;
@@ -363,16 +393,24 @@ async function main() {
 
     const audioDuration = probeDuration(fullOut);
     const sceneDuration = parseFloat((audioDuration + padding).toFixed(2));
+    const fps = storyData.fps || 30;
+    const incomingTransition = i > 0 ? (scene.transition || storyData.defaultTransition) : undefined;
+    const transitionFrames =
+      incomingTransition && incomingTransition.type && incomingTransition.type !== "none"
+        ? (incomingTransition.durationFrames || 12)
+        : 0;
+    const overlapSec = transitionFrames > 0 ? transitionFrames / fps : 0;
+    const sceneStart = Math.max(0, parseFloat((currentTime - overlapSec).toFixed(2)));
 
     // Write timing back into the scene
     scene.audioSrc = filename;
-    scene.start = parseFloat(currentTime.toFixed(2));
+    scene.start = sceneStart;
     scene.duration = sceneDuration;
     scene.audioDuration = parseFloat(audioDuration.toFixed(3));
-    scene.durationInFrames = Math.round(sceneDuration * (storyData.fps || 30));
+    scene.durationInFrames = Math.round(sceneDuration * fps);
 
-    console.log(`     ✓ ${filename} — ${audioDuration.toFixed(2)}s audio → ${sceneDuration.toFixed(2)}s scene`);
-    currentTime += sceneDuration;
+    console.log(`     ✓ ${filename} — ${audioDuration.toFixed(2)}s audio → ${sceneDuration.toFixed(2)}s scene (start: ${sceneStart.toFixed(2)}s)`);
+    currentTime = sceneStart + sceneDuration;
   }
 
   const totalDuration = parseFloat(currentTime.toFixed(2));
