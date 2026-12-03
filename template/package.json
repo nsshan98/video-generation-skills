@@ -11,7 +11,9 @@
     "render:alpha": "remotion render src/index.ts AlphaOverlay ../out/overlay_alpha.webm --codec=vp9 --image-format=png",
     "render:alpha-prores": "remotion render src/index.ts AlphaOverlay ../out/overlay_alpha.mov --codec=prores --prores-profile=4444",
     "still": "remotion still src/index.ts Main",
-    "tts": "node scripts/tts-engine.mjs"
+    "tts": "node scripts/tts-engine.mjs",
+    "preview:web": "vite --config player/vite.config.ts",
+    "build:player": "vite build --config player/vite.config.ts"
   },
   "dependencies": {
     "@dicebear/avataaars": "^9.4.2",
@@ -21,6 +23,7 @@
     "@dicebear/open-peeps": "^9.4.2",
     "@imgly/background-removal-node": "^1.4.5",
     "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
     "@react-three/rapier": "^2.2.0",
     "@remotion/captions": "^4.0.539",
     "@remotion/cli": "4.0.539",
@@ -40,6 +43,7 @@
     "mafs": "^0.21.0",
     "msedge-tts": "^2.1.1",
     "node-edge-tts": "^1.2.12",
+    "postprocessing": "^6.39.6",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "remotion": "4.0.539",
@@ -52,6 +56,10 @@
     "@types/node": "22.15.30",
     "@types/react": "19.1.8",
     "@types/three": "^0.187.0",
-    "typescript": "5.8.3"
+    "@vitejs/plugin-react": "^4.7.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "typescript": "5.8.3",
+    "vite": "^5.4.21"
   }
 }

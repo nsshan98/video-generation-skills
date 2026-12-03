@@ -1,643 +1,244 @@
 {
-  "width": 1920,
-  "height": 1080,
+  "width": 1080,
+  "height": 1920,
   "fps": 30,
-  "durationInFrames": 1183,
-  "title": "APEX — 1-Minute Cinematic Supercar Cut",
-  "progressBar": false,
-  "autoSfx": true,
+  "durationInFrames": 720,
+  "title": "Dynamic Explainer Video",
+  "progressBar": {
+    "enabled": true,
+    "color": "#38BDF8",
+    "height": 5,
+    "glow": true
+  },
+  "autoSfx": false,
   "items": [
     {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c1_full.mp4",
+      "type": "motion-graphics-scene",
       "start": 0,
-      "duration": 4.2,
-      "startFrom": 0,
-      "muted": true,
-      "colorGrade": "kodak_2383",
-      "motion": "zoom-in",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": true
-      },
-      "vignette": true,
+      "duration": 3.5,
+      "mgType": "apple_hero",
+      "title": "",
+      "subtitle": "",
+      "accentColor": "#38BDF8",
+      "narration": "",
       "highlightWords": [],
-      "halation": {
-        "color": "#ef4444",
-        "intensity": 0.25
+      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
+      "kineticText": {
+        "text": "নতুন স্মার্ট অডিও বাডস এখন",
+        "style": "typewriter",
+        "fontSize": 64,
+        "color": "#FFFFFF",
+        "accentColor": "#38BDF8",
+        "top": 780
       },
-      "textMaskIntro": {
-        "text": "APEX",
-        "zoomThrough": true,
-        "holdSec": 1,
-        "zoomSec": 1.1
-      },
-      "sfxCue": "riser_whoosh"
-    },
-    {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c4_full.mp4",
-      "start": 3.9333,
-      "duration": 2.25,
-      "startFrom": 0,
-      "muted": true,
-      "colorGrade": "fuji_eterna",
-      "motion": "drift",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
-      "highlightWords": [],
-      "halation": {
-        "color": "#f59e0b",
-        "intensity": 0.28
-      },
-      "blurTransition": {
-        "frames": 10,
-        "maxBlur": 18,
-        "zoom": 1.15
-      },
-      "transition": {
-        "type": "fade",
-        "durationFrames": 8
+      "shotcraftCamera": {
+        "preset": "2.5d_tilt",
+        "intensity": 0.65
       }
     },
     {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c2_full.mp4",
-      "start": 5.9833,
-      "duration": 2.2,
-      "startFrom": 0,
-      "muted": true,
-      "colorGrade": "moody_gym",
-      "motion": "zoom-in",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
+      "type": "motion-graphics-scene",
+      "start": 3.1,
+      "duration": 3.5,
+      "mgType": "apple_hero",
+      "title": "",
+      "subtitle": "",
+      "accentColor": "#38BDF8",
+      "narration": "",
       "highlightWords": [],
-      "viewfinderHud": {
-        "tag": "TRACK",
-        "fpsLabel": "120FPS",
-        "resolution": "4K",
-        "bpm": 140
+      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
+      "kineticText": {
+        "text": "৪০ শতাংশ ছাড়ে পাওয়া যাচ্ছে।",
+        "style": "3d_flip",
+        "fontSize": 64,
+        "color": "#FFFFFF",
+        "accentColor": "#38BDF8",
+        "top": 780
       },
-      "whipPan": "left",
-      "sfxCue": "sub_boom",
       "transition": {
         "type": "fade",
-        "durationFrames": 6
+        "durationFrames": 12
+      },
+      "shotcraftCamera": {
+        "preset": "dolly_zoom",
+        "intensity": 0.65
       }
     },
     {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c3_full.mp4",
-      "start": 8.05,
-      "duration": 2.6,
-      "startFrom": 0,
-      "muted": true,
-      "colorGrade": "kodak_2383",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
+      "type": "motion-graphics-scene",
+      "start": 6.2,
+      "duration": 3,
+      "mgType": "apple_hero",
+      "title": "",
+      "subtitle": "",
+      "accentColor": "#38BDF8",
+      "narration": "",
       "highlightWords": [],
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 5,
-        "peakOpacity": 0.65
+      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
+      "kineticText": {
+        "text": "আগের মডেলের তুলনায় এর",
+        "style": "blur_snap",
+        "fontSize": 64,
+        "color": "#FFFFFF",
+        "accentColor": "#38BDF8",
+        "top": 780
       },
-      "impactShake": {
-        "intensity": 11,
-        "decayFrames": 7
-      },
-      "bassPulse": {
-        "audioSrc": "generated/multi-car-pro/audio/bgm_60s.mp3",
-        "intensity": 0.06
-      },
-      "chromaticSplit": {
-        "px": 24,
-        "frames": 8
-      },
-      "sfxCue": "glitch_hit",
       "transition": {
-        "type": "fade",
-        "durationFrames": 4
+        "type": "wipe",
+        "direction": "from-left",
+        "durationFrames": 12
+      },
+      "shotcraftCamera": {
+        "preset": "float_perspective",
+        "intensity": 0.65
       }
     },
     {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c6_full.mp4",
-      "start": 10.5167,
-      "duration": 2.45,
-      "startFrom": 0,
-      "muted": true,
-      "speedRamp": {
-        "from": 1.5,
-        "to": 0.7,
-        "segments": 4
-      },
-      "colorGrade": "teal_orange",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
+      "type": "motion-graphics-scene",
+      "start": 8.8,
+      "duration": 3,
+      "mgType": "apple_hero",
+      "title": "",
+      "subtitle": "",
+      "accentColor": "#38BDF8",
+      "narration": "",
       "highlightWords": [],
-      "halation": {
-        "color": "#fb923c",
-        "intensity": 0.25
+      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
+      "kineticText": {
+        "text": "ব্যাটারি চলে দ্বিগুণ সময়।",
+        "style": "stagger_wave",
+        "fontSize": 64,
+        "color": "#FFFFFF",
+        "accentColor": "#38BDF8",
+        "top": 780
       },
-      "whipPan": "right",
-      "chromaticSplit": {
-        "px": 22,
-        "frames": 8
-      },
-      "sfxCue": "riser_whoosh",
       "transition": {
-        "type": "fade",
-        "durationFrames": 4
+        "type": "flip",
+        "direction": "from-right",
+        "durationFrames": 12
+      },
+      "shotcraftCamera": {
+        "preset": "hero_reveal",
+        "intensity": 0.65
       }
     },
     {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c5_full.mp4",
-      "start": 12.8334,
-      "duration": 2.2,
-      "startFrom": 0,
-      "muted": true,
-      "colorGrade": "moody_gym",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
+      "type": "motion-graphics-scene",
+      "start": 11.4,
+      "duration": 3.9,
+      "mgType": "apple_hero",
+      "title": "",
+      "subtitle": "",
+      "accentColor": "#38BDF8",
+      "narration": "",
       "highlightWords": [],
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 5,
-        "peakOpacity": 0.6
+      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
+      "kineticText": {
+        "text": "প্রথমে আপনার পছন্দের রঙ বেছে নিন,",
+        "style": "typewriter",
+        "fontSize": 64,
+        "color": "#FFFFFF",
+        "accentColor": "#38BDF8",
+        "top": 780
       },
-      "bassPulse": {
-        "audioSrc": "generated/multi-car-pro/audio/bgm_60s.mp3",
-        "intensity": 0.06
-      },
-      "spinBlur": {
-        "degrees": 16,
-        "frames": 10
-      },
-      "chromaticSplit": {
-        "px": 24,
-        "frames": 8
-      },
-      "sfxCue": "sub_boom",
       "transition": {
-        "type": "fade",
-        "durationFrames": 4
+        "type": "wipe",
+        "direction": "from-bottom",
+        "durationFrames": 12
+      },
+      "shotcraftCamera": {
+        "preset": "2.5d_tilt",
+        "intensity": 0.65
       }
     },
     {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c2_full.mp4",
-      "start": 14.9001,
-      "duration": 2.45,
-      "startFrom": 4.5,
-      "muted": true,
-      "speedRamp": {
-        "from": 1.6,
-        "to": 0.7,
-        "segments": 4
-      },
-      "colorGrade": "kodak_2383",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
+      "type": "motion-graphics-scene",
+      "start": 14.9,
+      "duration": 3.9,
+      "mgType": "apple_hero",
+      "title": "",
+      "subtitle": "",
+      "accentColor": "#38BDF8",
+      "narration": "",
       "highlightWords": [],
-      "whipPan": "up",
-      "sfxCue": "shutter_snap",
+      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
+      "kineticText": {
+        "text": "তারপর ফ্রি হোম ডেলিভারি উপভোগ করুন।",
+        "style": "3d_flip",
+        "fontSize": 64,
+        "color": "#FFFFFF",
+        "accentColor": "#38BDF8",
+        "top": 780
+      },
       "transition": {
-        "type": "fade",
-        "durationFrames": 4
+        "type": "slide",
+        "direction": "from-right",
+        "durationFrames": 12
+      },
+      "shotcraftCamera": {
+        "preset": "dolly_zoom",
+        "intensity": 0.65
       }
     },
     {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c1_full.mp4",
-      "start": 17.2168,
-      "duration": 2.2,
-      "startFrom": 3.5,
-      "muted": true,
-      "colorGrade": "teal_orange",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
+      "type": "motion-graphics-scene",
+      "start": 18.4,
+      "duration": 3,
+      "mgType": "apple_hero",
+      "title": "",
+      "subtitle": "",
+      "accentColor": "#38BDF8",
+      "narration": "",
       "highlightWords": [],
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.55
-      },
-      "bassPulse": {
-        "audioSrc": "generated/multi-car-pro/audio/bgm_60s.mp3",
-        "intensity": 0.06
-      },
-      "chromaticSplit": {
-        "px": 22,
-        "frames": 8
+      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
+      "kineticText": {
+        "text": "মাত্র ৯৯৯ টাকায় প্রিমিয়াম",
+        "style": "blur_snap",
+        "fontSize": 64,
+        "color": "#FFFFFF",
+        "accentColor": "#38BDF8",
+        "top": 780
       },
       "transition": {
-        "type": "fade",
-        "durationFrames": 4
+        "type": "slide",
+        "direction": "from-left",
+        "durationFrames": 12
+      },
+      "shotcraftCamera": {
+        "preset": "float_perspective",
+        "intensity": 0.65
       }
     },
     {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c3_full.mp4",
-      "start": 19.2835,
-      "duration": 2,
-      "startFrom": 3.2,
-      "muted": true,
-      "speedRamp": {
-        "from": 1.4,
-        "to": 0.75,
-        "segments": 4
-      },
-      "colorGrade": "fuji_eterna",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
+      "type": "motion-graphics-scene",
+      "start": 21,
+      "duration": 3,
+      "mgType": "apple_hero",
+      "title": "",
+      "subtitle": "",
+      "accentColor": "#38BDF8",
+      "narration": "",
       "highlightWords": [],
-      "halation": {
-        "color": "#ef4444",
-        "intensity": 0.25
-      },
-      "whipPan": "left",
-      "sfxCue": "riser_whoosh",
-      "transition": {
-        "type": "fade",
-        "durationFrames": 4
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c4_full.mp4",
-      "start": 21.0835,
-      "duration": 2.85,
-      "startFrom": 4.8,
-      "muted": true,
-      "colorGrade": "kodak_2383",
-      "motion": "pan-left",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
-      "highlightWords": [],
-      "halation": {
-        "color": "#f59e0b",
-        "intensity": 0.28
-      },
-      "blurTransition": {
-        "frames": 10,
-        "maxBlur": 18,
-        "zoom": 1.15
+      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
+      "kineticText": {
+        "text": "সাউন্ড এখন আপনার হাতে।",
+        "style": "stagger_wave",
+        "fontSize": 64,
+        "color": "#FFFFFF",
+        "accentColor": "#38BDF8",
+        "top": 780
       },
       "transition": {
         "type": "fade",
-        "durationFrames": 6
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c6_full.mp4",
-      "start": 23.8002,
-      "duration": 2.45,
-      "startFrom": 3.2,
-      "muted": true,
-      "colorGrade": "moody_gym",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
+        "durationFrames": 12
       },
-      "vignette": true,
-      "highlightWords": [],
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 5,
-        "peakOpacity": 0.65
-      },
-      "impactShake": {
-        "intensity": 12,
-        "decayFrames": 7
-      },
-      "chromaticSplit": {
-        "px": 26,
-        "frames": 8
-      },
-      "sfxCue": "sub_boom",
-      "transition": {
-        "type": "fade",
-        "durationFrames": 4
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c5_full.mp4",
-      "start": 26.1169,
-      "duration": 2.2,
-      "startFrom": 3.2,
-      "muted": true,
-      "colorGrade": "teal_orange",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
-      "highlightWords": [],
-      "bassPulse": {
-        "audioSrc": "generated/multi-car-pro/audio/bgm_60s.mp3",
-        "intensity": 0.07
-      },
-      "spinBlur": {
-        "degrees": 16,
-        "frames": 10
-      },
-      "chromaticSplit": {
-        "px": 24,
-        "frames": 8
-      },
-      "sfxCue": "glitch_hit",
-      "transition": {
-        "type": "fade",
-        "durationFrames": 4
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c2_full.mp4",
-      "start": 28.1836,
-      "duration": 2.4,
-      "startFrom": 9,
-      "muted": true,
-      "speedRamp": {
-        "from": 1.6,
-        "to": 0.65,
-        "segments": 4
-      },
-      "colorGrade": "kodak_2383",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
-      "highlightWords": [],
-      "whipPan": "right",
-      "sfxCue": "shutter_snap",
-      "transition": {
-        "type": "fade",
-        "durationFrames": 4
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c3_full.mp4",
-      "start": 30.4503,
-      "duration": 2.2,
-      "startFrom": 7,
-      "muted": true,
-      "colorGrade": "moody_gym",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
-      "highlightWords": [],
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 5,
-        "peakOpacity": 0.65
-      },
-      "bassPulse": {
-        "audioSrc": "generated/multi-car-pro/audio/bgm_60s.mp3",
-        "intensity": 0.07
-      },
-      "chromaticSplit": {
-        "px": 24,
-        "frames": 8
-      },
-      "sfxCue": "sub_boom",
-      "transition": {
-        "type": "fade",
-        "durationFrames": 4
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c5_full.mp4",
-      "start": 32.517,
-      "duration": 2.2,
-      "startFrom": 6.2,
-      "muted": true,
-      "speedRamp": {
-        "from": 1.5,
-        "to": 0.7,
-        "segments": 4
-      },
-      "colorGrade": "teal_orange",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
-      "highlightWords": [],
-      "halation": {
-        "color": "#ef4444",
-        "intensity": 0.28
-      },
-      "whipPan": "left",
-      "sfxCue": "riser_whoosh",
-      "transition": {
-        "type": "fade",
-        "durationFrames": 4
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c6_full.mp4",
-      "start": 34.5837,
-      "duration": 2.65,
-      "startFrom": 5.4,
-      "muted": true,
-      "colorGrade": "kodak_2383",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
-      "highlightWords": [],
-      "spinBlur": {
-        "degrees": 14,
-        "frames": 9
-      },
-      "chromaticSplit": {
-        "px": 22,
-        "frames": 8
-      },
-      "sfxCue": "glitch_hit",
-      "transition": {
-        "type": "fade",
-        "durationFrames": 4
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/multi-car-pro/media/c4_full.mp4",
-      "start": 36.967,
-      "duration": 2.45,
-      "startFrom": 7.5,
-      "muted": true,
-      "fadeOut": 1,
-      "playbackRate": 0.72,
-      "colorGrade": "fuji_eterna",
-      "letterbox": {
-        "ratio": 2.39,
-        "animate": false
-      },
-      "vignette": true,
-      "highlightWords": [],
-      "halation": {
-        "color": "#f59e0b",
-        "intensity": 0.34
-      },
-      "blurTransition": {
-        "frames": 14,
-        "maxBlur": 22,
-        "zoom": 1.2
-      },
-      "sfxCue": "sub_boom",
-      "transition": {
-        "type": "fade",
-        "durationFrames": 8
+      "shotcraftCamera": {
+        "preset": "hero_reveal",
+        "intensity": 0.65
       }
     }
   ],
-  "soundEffects": [
-    {
-      "src": "media/sfx/riser_whoosh.wav",
-      "frame": 0,
-      "durationInFrames": 33,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/whoosh.wav",
-      "frame": 118,
-      "durationInFrames": 11,
-      "volume": 0.18
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 179,
-      "durationInFrames": 33,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 242,
-      "durationInFrames": 11,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/riser_whoosh.wav",
-      "frame": 316,
-      "durationInFrames": 33,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 385,
-      "durationInFrames": 33,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 447,
-      "durationInFrames": 11,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/whoosh.wav",
-      "frame": 517,
-      "durationInFrames": 11,
-      "volume": 0.18
-    },
-    {
-      "src": "media/sfx/riser_whoosh.wav",
-      "frame": 579,
-      "durationInFrames": 33,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/whoosh.wav",
-      "frame": 633,
-      "durationInFrames": 11,
-      "volume": 0.18
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 714,
-      "durationInFrames": 33,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 784,
-      "durationInFrames": 11,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 846,
-      "durationInFrames": 11,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 914,
-      "durationInFrames": 33,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/riser_whoosh.wav",
-      "frame": 976,
-      "durationInFrames": 33,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 1038,
-      "durationInFrames": 11,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 1109,
-      "durationInFrames": 33,
-      "volume": 0.55
-    }
-  ],
-  "bgm": {
-    "src": "generated/multi-car-pro/audio/bgm_60s.mp3",
-    "volume": 0.65
-  },
+  "soundEffects": [],
   "voiceIntervals": [],
   "cinematicOverlay": true
 }

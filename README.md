@@ -108,3 +108,8 @@ npx remotion still src/index.ts Main out/check1.png --frame 100
 # 3. Render final video (after user approval)
 npx remotion render src/index.ts Main ./out/final.mp4
 ```
+
+## Interactive Web Preview & MP4 Export
+- **Interactive Web Player (dev):** `cd template && npm run preview:web` (play/pause, scrubber, chapter jump buttons, 1x/1.5x/2x speed)
+- **Build Static Player:** `cd template && npm run build:player` (outputs to `generated/latest/player/`)
+- **Export MP4:** `cd template && npx remotion render src/index.ts Main ../out/video.mp4`

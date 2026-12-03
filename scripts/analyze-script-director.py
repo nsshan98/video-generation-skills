@@ -383,34 +383,95 @@ def detect_dialogue_or_thought(sentence):
         
     return None
 
-def analyze_beat_to_scene(sentence, index, orientation="landscape"):
+def detect_script_language(text):
+    return "bn" if re.search(r"[\u0980-\u09FF]", text) else "en"
+
+
+def select_content_aware_scene(sentence, index, mode="tech", lang="en"):
+    """Selects a visual prop from sentence structure rather than hard-coded keywords."""
+    t = sentence.lower()
+    has_number = bool(re.search(r"(\d+%|\$\d+|\d+\.\d+|\d{2,})", sentence))
+    has_sequence = any(k in t for k in ["then", "first", "next", "finally", "step", "তারপর", "প্রথম", "এরপর", "শেষে", "ধাপ"])
+    has_comparison = any(k in t for k in [" vs ", "versus", "before", "after", "compared", "বনাম", "তুলনায়", "আগে", "পরে"])
+    has_quote = any(k in sentence for k in ['"', "“", "”", "‘", "’"]) or "বলেছেন" in t
+
+    if has_comparison:
+        return {
+            "prop": {
+                "type": "animated_data_chart",
+                "title": "তুলনামূলক বিশ্লেষণ" if lang == "bn" else "Comparison",
+                "chartType": "bar",
+                "data": [{"label": "Before", "value": 35}, {"label": "After", "value": 92}],
+            },
+            "bg": "tech_dot_grid",
+        }
+    if has_number:
+        return {
+            "prop": {
+                "type": "animated_data_chart",
+                "title": "মূল পরিসংখ্যান" if lang == "bn" else "Key Metric",
+                "chartType": "line",
+                "data": [{"label": "T1", "value": 25}, {"label": "T2", "value": 58}, {"label": "T3", "value": 94}],
+            },
+            "bg": "tech_dot_grid",
+        }
+    if has_sequence:
+        return {
+            "prop": {
+                "type": "progressive_flow_diagram",
+                "title": "প্রক্রিয়া" if lang == "bn" else "Process Flow",
+                "steps": [
+                    {"label": "Input", "status": "done"},
+                    {"label": "Process", "status": "active"},
+                    {"label": "Output", "status": "pending"},
+                ],
+            },
+            "bg": "tech_dot_grid",
+        }
+    if has_quote:
+        return {
+            "prop": {
+                "type": "torn_paper_card",
+                "quote": sentence,
+                "author": "Quote" if lang == "en" else "উক্তি",
+            },
+            "bg": "minimal_gradient",
+        }
+    # Default for definitions/claims: kineticText + diagram
+    return {
+        "prop": {
+            "type": "animated_diagram",
+            "title": "মূল ধারণা" if lang == "bn" else "Core Concept",
+            "nodes": [
+                {"id": "n1", "label": "Concept" if lang == "en" else "ধারণা"},
+                {"id": "n2", "label": "Impact" if lang == "en" else "প্রভাব"},
+            ],
+        },
+        "bg": "tech_dot_grid",
+    }
+
+
+def analyze_beat_to_scene(sentence, index, orientation="landscape", mode="tech", legacy_presets=False, use_mascot=False):
     """
     Translates a single micro-beat sentence into a full animated scene config.
     """
     t = sentence.lower()
     words = sentence.split()
+    lang = detect_script_language(sentence)
     
     # Target speech rate: ~2.4 words per second
     calc_duration = max(2.6, min(5.0, round(len(words) / 2.3, 1)))
     
-    # Check for metaphor pattern match
+    # Check for legacy metaphor pattern match ONLY if --legacy-presets is enabled
     matched = None
-    for keywords, conf in METAPHOR_PATTERNS:
-        if any(k in t for k in keywords):
-            matched = conf
-            break
+    if legacy_presets:
+        for keywords, conf in METAPHOR_PATTERNS:
+            if any(k in t for k in keywords):
+                matched = conf
+                break
             
     if not matched:
-        # Contextual procedural fallback
-        has_dialogue = bool(detect_dialogue_or_thought(sentence))
-        matched = {
-            "prop": {"type": "dynamic_action", "actionTitle": f"স্টেপ #{index}", "actionDesc": sentence},
-            "character": "rafi" if index % 2 == 1 else "customer",
-            "characterBadge": "রাফি" if index % 2 == 1 else "সাকিব",
-            "characterPose": "speaking" if has_dialogue else "thinking",
-            "characterPosition": "left" if index % 2 == 1 else "right",
-            "bg": "tech_dot_grid",
-        }
+        matched = select_content_aware_scene(sentence, index, mode=mode, lang=lang)
 
     # Clean subtitle
     subtitle = " ".join(words[:11]) + ("..." if len(words) > 11 else "")
@@ -436,12 +497,13 @@ def analyze_beat_to_scene(sentence, index, orientation="landscape"):
         "narration": sentence,
         "subtitle": subtitle,
         "highlightWords": highlight,
-        "character": matched.get("character", "rafi"),
-        "characterPose": matched.get("characterPose", "standing"),
-        "characterPosition": matched.get("characterPosition", "center"),
         "backgroundTheme": matched.get("bg", "tech_dot_grid"),
-        "mascot": True,
+        "mascot": bool(use_mascot),
     }
+    if mode == "story":
+        scene["character"] = matched.get("character", "speaker_a" if index % 2 == 1 else "speaker_b")
+        scene["characterPose"] = matched.get("characterPose", "standing")
+        scene["characterPosition"] = matched.get("characterPosition", "center")
 
     # Badges
     if "characterBadge" in matched:
@@ -653,6 +715,8 @@ if __name__ == "__main__":
     parser.add_argument("--palette", default="auto", help="Accent palette name or auto")
     parser.add_argument("--seed", type=int, default=None, help="Optional integer seed for reproducible variation")
     parser.add_argument("--bgm", default=None, help="Optional BGM path relative to template/public or generated/")
+    parser.add_argument("--legacy-presets", action="store_true", help="Enable legacy keyword metaphor presets")
+    parser.add_argument("--mascot", action="store_true", help="Enable floating robot mascot")
     args = parser.parse_args()
 
     synthesize_script_storyboard(

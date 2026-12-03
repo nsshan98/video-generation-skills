@@ -1,14 +1,42 @@
 import React from "react";
+import { interpolate, useCurrentFrame } from "remotion";
 import { BackgroundTheme } from "./sceneTypes";
 
 export interface SceneBackgroundProps {
   theme?: BackgroundTheme;
+  ambient?: boolean;
+  frame?: number;
 }
+
+const AmbientBackgroundLayer: React.FC<{ frame: number }> = ({ frame }) => {
+  const sweepX = interpolate(frame % 180, [0, 180], [-40, 140]);
+  const driftY = Math.sin(frame * 0.04) * 18;
+  return (
+    <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
+      <div
+        style={{
+          position: "absolute",
+          top: "-20%",
+          left: `${sweepX}%`,
+          width: "35%",
+          height: "140%",
+          background: "linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.10), transparent)",
+          transform: `rotate(18deg) translateY(${driftY}px)`,
+        }}
+      />
+    </div>
+  );
+};
 
 export const SceneBackground: React.FC<SceneBackgroundProps> = ({
   theme = "corporate_office",
+  ambient = true,
+  frame: frameProp,
 }) => {
-  switch (theme) {
+  const currentFrame = useCurrentFrame();
+  const activeFrame = frameProp ?? currentFrame;
+  const renderTheme = () => {
+    switch (theme) {
     case "tech_dot_grid":
       return (
         <div style={{ position: "absolute", inset: 0, backgroundColor: "#0b0f19", overflow: "hidden" }}>
@@ -2711,4 +2739,12 @@ export const SceneBackground: React.FC<SceneBackgroundProps> = ({
       );
     }
   }
+  };
+
+  return (
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+      {renderTheme()}
+      {ambient !== false && <AmbientBackgroundLayer frame={activeFrame} />}
+    </div>
+  );
 };

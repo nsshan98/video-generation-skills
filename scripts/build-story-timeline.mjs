@@ -81,6 +81,29 @@ if (scenes.length === 0) {
   process.exit(1);
 }
 
+// Validate prop.type against template/src/knownTypes.json
+const knownTypesPath = path.resolve(process.cwd(), "template/src/knownTypes.json");
+if (fs.existsSync(knownTypesPath)) {
+  const { propTypes = [] } = JSON.parse(fs.readFileSync(knownTypesPath, "utf8"));
+  const knownSet = new Set(propTypes);
+  const lev = (a, b) => {
+    const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+    for (let i = 1; i <= a.length; i++)
+      for (let j = 1; j <= b.length; j++)
+        dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] !== b[j - 1] ? 1 : 0));
+    return dp[a.length][b.length];
+  };
+  for (let i = 0; i < scenes.length; i++) {
+    const pType = scenes[i]?.prop?.type;
+    if (pType && !knownSet.has(pType)) {
+      const best = [...propTypes].sort((x, y) => lev(pType, x) - lev(pType, y))[0];
+      console.error(`❌ Unknown prop.type "${pType}" in scene #${i + 1}. Did you mean "${best}"?`);
+      process.exit(1);
+    }
+  }
+}
+
 const items = [];
 const soundEffects = [];
 const voiceIntervals = [];
