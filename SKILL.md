@@ -40,6 +40,23 @@ The user installs and invokes a single unified skill. The director automatically
 > [!IMPORTANT]
 > If the user explicitly asks for a promo, ad, gym, opening, or e-commerce video—or says *"no cartoon characters"*—**Mode 2 (Kinetic Promo)** must be selected immediately. Never render 2D cartoon avatars in commercial or promo videos.
 
+### 1.1 2-Axis Decoupled Selection (`topic` × `editStyle`) & Single-Step Intake
+
+Never lock a topic to a single editing look. Combine **Content (`topic`)** and **Editing Grammar (`editStyle`)** independently:
+
+| Axis 1: `topic` (What to show) | Axis 2: `editStyle` (How to edit & pace) | Resulting Treatment |
+| :--- | :--- | :--- |
+| `saas` (Web/App UI, Bento, Device Mockups) | `kinetic_clean` | Dot-grid canvas, crisp browser/3D mockups, smooth `spring()`, zero letterbox/grain |
+| `saas` | `cinematic` | SaaS UI/App captures + `2.39:1` letterbox, `teal_orange`/`apple_clean` grade, `whipZoom`, `motionBlur`, trailer SFX |
+| `gym` / `fitness` (Clips, PRs, Plans) | `kinetic_clean` | Bright/clean promo, `bentoShowcase`, `ThreeDShowcase`, zero VHS/letterbox |
+| `gym` / `fitness` | `hype_viral` | `speedRamp`, `bassPulse`, `rotoOverlaySrc` (Text-Behind-Subject), `workoutHud`, `flashIn`, neon captions |
+| `tech` (Code, Terminal, KaTeX Math) | `minimal_explainer` | Calm pacing, progressive diagrams, `MathFormulaOverlay`, soft BGM |
+| `story` (2D Characters, Dialogue) | `kinetic_clean` / `cinematic` | Character storytelling with optional cinematic grading/letterbox |
+
+**Single-Step Intake Rule:**
+- If the user's prompt already specifies **both** `topic` and `editStyle` (e.g., *"SaaS cinematic video"* or *"Gym kinetic clean promo"*), skip intake questions and go straight to **Approval Gate 1 (Scene Plan)**.
+- If either is ambiguous, ask **both in one single `ask_question` call** (never across two separate turns), putting the best auto-detected match first as `(Recommended)`.
+
 ---
 
 ## 2. ⚠️ Universal Data-Driven Pipeline (Golden Architecture Rule)
@@ -391,10 +408,84 @@ cd template && npx remotion render src/index.ts Main ../generated/my-edit/my-edi
 
 - **Auto-Cutter (`scripts/auto-video-edit.mjs` + `scripts/sfx-synth.mjs`)**: Probes clips via Remotion bundled `ffprobe`, stages fast-keyframe MP4s (`-g 15`), skips dead-air when `--keep-audio` is set (`silencedetect`), applies dynamic **`--style=trailer`** curves (slow-mo opener → tension `speedRamp` riser → `0.6s–0.8s` beat-drop strobe montage → split-screen peak → slow-mo climax), triggers synthesized Premiere/CapCut trailer SFX (`sub_boom.wav`, `riser_whoosh.wav`, `glitch_hit.wav`, `shutter_snap.wav`), and picks mood-matched `-14 LUFS` normalized BGM via `scripts/bgm-picker.mjs`.
 - **Supported `type: "video"` Scene Features (`CinematicVideoScene.tsx` + `CinemaVfxLayer.tsx`)**:
-  - `colorGrade`: `"none" | "teal_orange" | "apple_clean" | "moody_gym" | "warm_film" | "cyber_neon" | "bw_noir"`
+  - `colorGrade`: `"none" | "teal_orange" | "apple_clean" | "moody_gym" | "warm_film" | "cyber_neon" | "bw_noir" | "kodak_2383" | "fuji_eterna" | "vintage_matte"` (plus `--hdr-to-sdr` in `scripts/smart-video-prep.mjs` for iPhone/DSLR HDR-to-SDR tone mapping, and automatic BGM ducking during voiceover in `Video.tsx`).
   - `playbackRate` (`0.25`–`4.0`) and `speedRamp`: `{ from: number, to: number, segments?: number }`
   - `motion`: `"zoom-in" | "zoom-out" | "pan-left" | "pan-right" | "drift" | "punch_115" | "handheld" | "static"` (plus `shotcraftCamera`)
-  - **Premiere / CapCut Pro VFX**: `whipZoom` (`"in" | "out" | "bounce"`), `flashIn` strobe, `impactShake`, `glitchBurst` RGB scan split, `lightLeak`, `anamorphicFlare`, `viewfinderHud` (`● REC` + timecode + BPM), `filmGrain`, `posterHeadline` (stroke-outline ghost + masked slide-up), and `sfxCue`.
+  - **Premiere / CapCut Pro VFX**: `whipZoom` (`"in" | "out" | "bounce"`), `whipPan` (`"left" | "right" | "up" | "down"`), `spinBlur`, `chromaticSplit` (RGB channel-split hit), `flashIn` strobe, `impactShake`, `glitchBurst` RGB scan split, `lightLeak`, `anamorphicFlare`, `halation`, `crtScanlines`, `blurTransition` (dreamy zoom-blur dissolve), `motionBlur`, `bassPulse`, `textMaskIntro` (video-inside-text zoom-through), `poeticCaption`, `workoutHud`, `viewfinderHud` (`● REC` + timecode + BPM), `filmGrain`, `posterHeadline`, `rotoOverlaySrc` (Text-Behind-Subject), and `sfxCue`.
+  - **Beat-Onset Auto-Sync & Virtual Multi-Angle (`scripts/beat-sync.mjs`)**: Run `node scripts/beat-sync.mjs --audio=<bgm.mp3> --input=<input.json>` to snap cuts to real audio beat peaks (~0.5s, zero render overhead) and auto-generate virtual multi-angle `keyframes` when only 1 source clip is provided.
+  - **Opt-In Smooth Velocity (`60fps Optical Flow Slow-Mo`)**: Only run `node scripts/smart-video-prep.mjs --input=<clip> --slowmo=0.5` when the user explicitly requests `"smooth slow-mo"`, `"smooth velocity"`, `"velocity edit"`, `"60fps slow motion"`, or `"optical flow"` (or confirms it at Gate 1), keeping normal renders fast.
+  - **Custom Keyframes & Feather Masks (OpenCut-inspired)**:
+    - `keyframes`: `[{ t: number, scale?: number, x?: number, y?: number, rotate?: number, blur?: number, opacity?: number }]` (smoothstep-interpolated multi-point motion/blur/opacity curves per clip).
+    - `shapeMask`: `{ shape: "circle" | "ellipse" | "rect" | "linear_top" | "linear_bottom", size?: number, feather?: number }` (soft-feathered radial/linear/rect masks).
   - `letterbox`: `true` (animated `2.39:1` cinema matte bars) & `vignette`
-  - `splitMode`: `"split_horizontal" | "split_vertical" | "pip_bottom_right" | "pip_top_right" | "pip_bottom_left" | "pip_top_left"` with `secondaryVideoSrc` / `secondaryImageSrc` & `secondaryLabel`
+  - `splitMode` / `beforeAfterWipe`: `"split_horizontal" | "split_vertical" | "pip_bottom_right" | "pip_top_right" | "pip_bottom_left" | "pip_top_left"` with `secondaryVideoSrc` / `secondaryImageSrc` & `secondaryLabel`
   - `topPillBadge`, `badge`, `kineticText`, `markerHighlight`, `countUp`, `particleBurst`, `interactiveCursor`, `audioVisualizer`, and `SubtitlePill` (`subtitle` / `narration`)
+
+---
+
+## 13. Pure-npm Zero-Cost Studio Extensions
+
+All of the following run 100% locally via Node.js/npm with **zero paid APIs and zero Python dependencies**:
+
+1. **Local Background Removal (`scripts/remove-bg.mjs`)** — Powered by `@imgly/background-removal-node`:
+   ```bash
+   node scripts/remove-bg.mjs --input=raw/product.jpg --project=<name>
+   ```
+   Outputs a transparent PNG cutout into `generated/<name>/media/` (downloads the free ONNX model once on first run).
+
+2. **Local Word-Level Captions (`scripts/transcribe-captions.mjs`)** — Powered by `@remotion/install-whisper-cpp` + `@remotion/captions`:
+   ```bash
+   node scripts/transcribe-captions.mjs --input=raw/clip.mp4 --project=<name> [--model=small] [--lang=auto|en|bn]
+   ```
+   Extracts 16kHz WAV with Remotion's bundled FFmpeg and outputs word-level `captions` + `wordTimings` JSON (caches `whisper.cpp` + model inside `template/.whisper-cpp/` on first run).
+
+3. **3D Canvas & Motion (`template/src/components/interactive/ThreeDShowcase.tsx`)** — Powered by `three`, `@react-three/fiber`, `@remotion/three`, and `gsap`:
+   - Deterministic, frame-synced `<ThreeCanvas>` showcase (`variant: "device" | "cube" | "torus" | "prism"`).
+
+4. **Math & Formula Overlays (`template/src/components/interactive/MathFormulaOverlay.tsx`)** — Powered by `katex` and `mafs`:
+   - Crisp LaTeX equation cards and 2D math visualizations animated with Remotion springs.
+
+5. **Local AI Resolution Upscaler (`scripts/upscale-media.mjs`)** — Powered by `realesrgan-ncnn-vulkan` (zero Python/sudo, auto-downloads binary on first run):
+   ```bash
+   node scripts/upscale-media.mjs --input=<image-or-video> --scale=2|4 [--project=<name>]
+   ```
+   Upscales both images (`.png`/`.jpg`/`.webp`) and videos (`.mp4`/`.mov`) locally by 2x or 4x. Use opt-in only when the user requests upscaling/enhancing resolution.
+
+---
+
+## 14. Reference-Based Style Cloning (`analyze-reference-video.mjs`)
+
+When the user provides a reference video file (or URL via `yt-dlp`) and asks to *"edit like this reference"*:
+
+1. **Extract the Reference Blueprint (Pure Node.js + bundled FFmpeg + `sharp`)**:
+   ```bash
+   node scripts/analyze-reference-video.mjs --input=ref.mp4 --project=<name>
+   # Or from a URL (requires yt-dlp installed once on the system):
+   node scripts/analyze-reference-video.mjs --url="https://..." --project=<name>
+   ```
+   Outputs `generated/<name>/reference-blueprint.json` and a shot-by-shot `generated/<name>/VIDEO.md` (REA Video format) with exact shot cut timestamps, Average Shot Length (ASL), `estimatedBpm`, `beatDropsSec`, `pacingProfile`, `suggestedEditStyle`, and keyframe PNGs in `generated/<name>/ref-frames/`.
+
+2. **Inspect Keyframes, Write `STYLE_GUIDE.md` & Clone the Style (REAS Workflow)**:
+   - Inspect `generated/<name>/ref-frames/shot_*.png` (contact sheet) using `read_file` and write a detailed `generated/<name>/STYLE_GUIDE.md` documenting: script structure, scene direction, lighting & materials, camera movement, color grade, typography, and audio pacing.
+   - Mirror the blueprint's `cuts` durations, `estimatedBpm`, and visual treatment into `generated/<name>/input.json` (or pass `--bpm` & `--style` to `auto-video-edit.mjs`).
+   - **Side-by-Side Visual Self-Check & 10s Quick-Demo**: Render a 10s quick-demo still/clip first and compare `generated/<name>/stills/*.png` side-by-side against `generated/<name>/ref-frames/shot_*.png` before committing to a full-length render.
+
+---
+
+## 15. Mode 5: Procedural 3D & Shot-Director Engine (`ThreeDStoryScene.tsx`)
+
+Create zero-cost viral 3D Shorts (*Rick's Clips 3D Stickman*, *Roblox/Blocky Story*, *Vox Geo-Globe*, *3D Studio Explainer*) directly inside Remotion `<ThreeCanvas>` using `type: "three-d-scene"`:
+- **`style3d`**: `"stickman"` (procedural 3D stickman with animated talking/gestures), `"blocky"` (Roblox/voxel-style characters & environment), `"globe"` (rotating 3D wireframe Earth + orbital ring), `"studio"` (metallic 3D geometric showcase).
+- **`cameraPreset` (Shot Director Language)**: `"establishing"` (wide high-angle reveal), `"orbit"` (smooth arc orbit), `"dolly_in"` (dramatic push-in), `"low_angle"` (heroic upward angle), `"over_shoulder"` (dialogue framing).
+- **Co-Star & Captions**: Set `coStar: true` for 2-character 3D dialogue scenes, plus `badge`, `title`, and `narration`/`subtitle` (auto-aligned with `SubtitlePill` + Edge TTS).
+- **Universal 3D Human Component (`template/src/components/characters3d/GlbHuman.tsx`)**:
+  - `usePreloadGlbHuman("models/Human.glb")` preloads rigged `.glb` humans outside `<ThreeCanvas>` via `delayRender()`.
+  - `mode="standard"` renders full PBR materials; `mode="fresnel_mono"` applies a custom GLSL Fresnel Rim-Glow shader (`monoBaseColor` + `monoRimColor`) for the monochromatic glowing silhouette/hologram documentary look.
+- **Cinematic Shot Director & Still-to-Film (`skills/shot-director/SKILL.md`, `skills/still-to-film/SKILL.md`)**:
+  - Installed from `AustinZ21/cinematic-skills` — read `skills/shot-director/SKILL.md` for 22 camera moves, 9 look-alike camera pairs (pan vs truck, zoom vs dolly), and scene-task cheat sheets before planning complex 3D or still-to-film shots.
+- **3D Physics (`@react-three/rapier`)**:
+  - Installed in `template/package.json` — wrap 3D meshes in `<Physics>` + `<RigidBody>` inside `@remotion/three` `<ThreeCanvas>` for deterministic-style gravity, collisions, and bouncing objects.
+- **244 Pixel-Art Effects (`skills/pixelfx/SKILL.md`, `skills/pixelfx/effects-src/`)**:
+  - Installed from `patch-gg/pixelfx` — 244 lightweight code-only pixel-art shaders & Canvas2D effects (fire, water, sparks, explosions, weather) usable in Remotion scenes.
+- **Film Style Toolbox (`skills/lemo-opuscar/`)**:
+  - Installed from `lemomo-ai/lemo-opuscar` — includes `DIRECTOR.md`, `TECHNIQUE.md`, `MY-STYLES.md`, and skill instructions for code-only film styles without external video models.

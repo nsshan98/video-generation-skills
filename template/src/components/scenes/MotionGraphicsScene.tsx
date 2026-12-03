@@ -144,7 +144,7 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
   webBrowserDemo,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, height: videoHeight } = useVideoConfig();
 
   // Header pop-in
   const headerSpring = spring({ frame, fps, config: { damping: 12, stiffness: 120 } });
@@ -1026,14 +1026,21 @@ export const MotionGraphicsScene: React.FC<MotionGraphicsSceneProps> = ({
       )}
 
       {/* Kinetic Typography */}
-      {kineticText && (
-        <KineticText
-          config={{
-            ...kineticText,
-            top: kineticText.top ?? kineticText.position?.top ?? 500,
-          }}
-        />
-      )}
+      {kineticText && (() => {
+        const rawTop = kineticText.top ?? kineticText.position?.top ?? 500;
+        const scaledTop =
+          typeof rawTop === "number" && videoHeight < 1200 && rawTop > 900
+            ? Math.round((rawTop / 1920) * videoHeight)
+            : rawTop;
+        return (
+          <KineticText
+            config={{
+              ...kineticText,
+              top: scaledTop,
+            }}
+          />
+        );
+      })()}
 
       {/* Single-Take Continuous Traveler Guide */}
       {traveler && <TravelerGuide config={traveler} />}

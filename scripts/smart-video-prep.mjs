@@ -52,9 +52,23 @@ fs.mkdirSync(path.dirname(outPath), { recursive: true });
 const vFilters = [];
 const aFilters = [];
 
+if (args["hdr-to-sdr"]) {
+  // Convert iPhone/DSLR HDR (HLG/PQ BT.2020) to natural SDR BT.709 using bundled zscale + tonemap
+  vFilters.push(
+    "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+  );
+}
+
 if (args.vertical) {
   // Reframe any aspect ratio cleanly to 1080x1920 vertical without distortion
   vFilters.push("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1");
+}
+
+if (args.slowmo) {
+  // Optical-flow smooth slow-motion (e.g. --slowmo=0.5 for 2x slow-mo at 60fps)
+  const factor = Math.max(0.2, Math.min(1, Number(args.slowmo) || 0.5));
+  const setpts = (1 / factor).toFixed(2);
+  vFilters.push(`setpts=${setpts}*PTS,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`);
 }
 
 if (args["trim-silence"]) {

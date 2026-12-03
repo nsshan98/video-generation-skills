@@ -1,2536 +1,643 @@
 {
   "width": 1920,
   "height": 1080,
-  "fps": 24,
-  "durationInFrames": 2293,
-  "title": "BUILT NOT BOUGHT",
-  "progressBar": true,
+  "fps": 30,
+  "durationInFrames": 1183,
+  "title": "APEX — 1-Minute Cinematic Supercar Cut",
+  "progressBar": false,
   "autoSfx": true,
   "items": [
     {
       "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-01.mp4",
+      "src": "generated/multi-car-pro/media/c1_full.mp4",
       "start": 0,
-      "duration": 2.42,
+      "duration": 4.2,
       "startFrom": 0,
-      "volume": 0,
       "muted": true,
-      "playbackRate": 0.72,
-      "colorGrade": "teal_orange",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "posterHeadline": {
-        "topLabel": "FITNESS CUT",
-        "mainText": "BUILT NOT BOUGHT",
-        "ghostText": "BUILT",
-        "accentColor": "#ef4444"
-      },
-      "lightLeak": {
-        "color": "#ef4444",
-        "intensity": 0.45
-      },
-      "viewfinderHud": {
-        "tag": "RAW",
-        "fpsLabel": "120FPS",
-        "resolution": "4K",
-        "bpm": 124
-      },
-      "filmGrain": true,
-      "sfxCue": "sub_boom"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-02.mp4",
-      "start": 2.0867,
-      "duration": 1.94,
-      "startFrom": 0,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1,
-      "speedRamp": {
-        "from": 0.72,
-        "to": 1.65,
-        "segments": 4
-      },
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "out",
-      "anamorphicFlare": {
-        "color": "#ef4444"
-      },
-      "filmGrain": true,
-      "sfxCue": "riser_whoosh",
-      "transition": {
-        "type": "slide",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-03.mp4",
-      "start": 4.0267,
-      "duration": 0.87,
-      "startFrom": 0,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "kineticText": {
-        "text": "EVERY REP",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
-      },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-04.mp4",
-      "start": 4.8967,
-      "duration": 1.16,
-      "startFrom": 0,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-05.mp4",
-      "start": 6.0567,
-      "duration": 0.87,
-      "startFrom": 0,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "kineticText": {
-        "text": "UNBROKEN",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
-      },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-06.mp4",
-      "start": 6.9267,
-      "duration": 1.16,
-      "startFrom": 0,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-07.mp4",
-      "start": 7.7534,
-      "duration": 2.18,
-      "startFrom": 0,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.85,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "splitMode": "pip_bottom_right",
-      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-08.mp4",
-      "secondaryLabel": "FOCUS CAM",
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.65
-      },
-      "lightLeak": {
-        "color": "#38bdf8",
-        "intensity": 0.35
-      },
-      "filmGrain": true,
-      "sfxCue": "sub_boom",
-      "countUp": {
-        "from": 0,
-        "to": 124,
-        "suffix": " BPM",
-        "label": "PEAK DRIVE",
-        "position": {
-          "x": 960,
-          "y": 540
-        }
-      },
-      "transition": {
-        "type": "wipe",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-08.mp4",
-      "start": 9.9334,
-      "duration": 2.66,
-      "startFrom": 0,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.68,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-09.mp4",
-      "start": 12.2601,
-      "duration": 1.94,
-      "startFrom": 0,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.75,
-      "colorGrade": "teal_orange",
-      "motion": "pan-left",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "posterHeadline": {
-        "topLabel": "CHAPTER 02",
-        "mainText": "THE DARK HOURS",
-        "ghostText": "GRIND",
-        "accentColor": "#ef4444"
-      },
-      "lightLeak": {
-        "color": "#fb923c",
-        "intensity": 0.4
-      },
-      "viewfinderHud": {
-        "tag": "ACT 02",
-        "fpsLabel": "60FPS",
-        "resolution": "4K",
-        "bpm": 124
-      },
-      "filmGrain": true,
-      "sfxCue": "sub_boom",
-      "transition": {
-        "type": "pushCut",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-10.mp4",
-      "start": 13.8668,
-      "duration": 1.94,
-      "startFrom": 0,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1,
-      "speedRamp": {
-        "from": 0.72,
-        "to": 1.65,
-        "segments": 4
-      },
-      "colorGrade": "teal_orange",
-      "motion": "drift",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "out",
-      "anamorphicFlare": {
-        "color": "#ef4444"
-      },
-      "filmGrain": true,
-      "sfxCue": "riser_whoosh",
-      "transition": {
-        "type": "slide",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-11.mp4",
-      "start": 15.8068,
-      "duration": 0.87,
-      "startFrom": 0,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "kineticText": {
-        "text": "EARN IT",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
-      },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-12.mp4",
-      "start": 16.6768,
-      "duration": 1.16,
-      "startFrom": 0,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-01.mp4",
-      "start": 17.8368,
-      "duration": 0.87,
-      "startFrom": 1.74,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "kineticText": {
-        "text": "ZERO FEAR",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
-      },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-02.mp4",
-      "start": 18.7068,
-      "duration": 1.16,
-      "startFrom": 2.3,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-03.mp4",
-      "start": 19.5335,
-      "duration": 2.18,
-      "startFrom": 1.09,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.85,
-      "colorGrade": "teal_orange",
-      "motion": "drift",
-      "letterbox": true,
-      "vignette": true,
-      "splitMode": "pip_bottom_right",
-      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-04.mp4",
-      "secondaryLabel": "FOCUS CAM",
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.65
-      },
-      "lightLeak": {
-        "color": "#38bdf8",
-        "intensity": 0.35
-      },
-      "filmGrain": true,
-      "sfxCue": "sub_boom",
-      "countUp": {
-        "from": 0,
-        "to": 380,
-        "suffix": " CAL",
-        "label": "BURN OUTPUT",
-        "position": {
-          "x": 960,
-          "y": 540
-        }
-      },
-      "transition": {
-        "type": "wipe",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-04.mp4",
-      "start": 21.7135,
-      "duration": 2.66,
-      "startFrom": 1.45,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.68,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-05.mp4",
-      "start": 24.0402,
-      "duration": 1.94,
-      "startFrom": 1.09,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.75,
-      "colorGrade": "moody_gym",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "posterHeadline": {
-        "topLabel": "CHAPTER 03",
-        "mainText": "SECOND WIND",
-        "ghostText": "RISE",
-        "accentColor": "#ef4444"
-      },
-      "lightLeak": {
-        "color": "#fb923c",
-        "intensity": 0.4
-      },
-      "viewfinderHud": {
-        "tag": "ACT 03",
-        "fpsLabel": "60FPS",
-        "resolution": "4K",
-        "bpm": 124
-      },
-      "filmGrain": true,
-      "sfxCue": "sub_boom",
-      "transition": {
-        "type": "pushCut",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-06.mp4",
-      "start": 25.6469,
-      "duration": 1.94,
-      "startFrom": 1.45,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1,
-      "speedRamp": {
-        "from": 0.72,
-        "to": 1.65,
-        "segments": 4
-      },
-      "colorGrade": "moody_gym",
+      "colorGrade": "kodak_2383",
       "motion": "zoom-in",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "out",
-      "anamorphicFlare": {
-        "color": "#ef4444"
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": true
       },
-      "filmGrain": true,
-      "sfxCue": "riser_whoosh",
-      "transition": {
-        "type": "slide",
-        "durationFrames": 8
-      }
+      "vignette": true,
+      "highlightWords": [],
+      "halation": {
+        "color": "#ef4444",
+        "intensity": 0.25
+      },
+      "textMaskIntro": {
+        "text": "APEX",
+        "zoomThrough": true,
+        "holdSec": 1,
+        "zoomSec": 1.1
+      },
+      "sfxCue": "riser_whoosh"
     },
     {
       "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-07.mp4",
-      "start": 27.5869,
-      "duration": 0.87,
-      "startFrom": 1.85,
-      "volume": 0,
+      "src": "generated/multi-car-pro/media/c4_full.mp4",
+      "start": 3.9333,
+      "duration": 2.25,
+      "startFrom": 0,
       "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "moody_gym",
-      "motion": "punch_115",
-      "letterbox": true,
+      "colorGrade": "fuji_eterna",
+      "motion": "drift",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
+      },
       "vignette": true,
-      "accentColor": "#ef4444",
       "highlightWords": [],
-      "kineticText": {
-        "text": "EVERY REP",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
+      "halation": {
+        "color": "#f59e0b",
+        "intensity": 0.28
       },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
+      "blurTransition": {
+        "frames": 10,
+        "maxBlur": 18,
+        "zoom": 1.15
       },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-08.mp4",
-      "start": 28.4569,
-      "duration": 1.16,
-      "startFrom": 1.81,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "moody_gym",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "motion-graphics-scene",
-      "start": 29.2836,
-      "duration": 4,
-      "mgType": "checklist",
-      "title": "3 RULES OF THE GRIND",
-      "subtitle": "",
-      "badge": "ACT II • CODE",
-      "accentColor": "#ef4444",
-      "narration": "",
-      "highlightWords": [],
-      "checklistItems": [
-        {
-          "text": "05:00 AM — Show up before excuses wake up",
-          "icon": "⚡",
-          "active": true
-        },
-        {
-          "text": "Push past the point comfort begs you to stop",
-          "icon": "🔥",
-          "active": true
-        },
-        {
-          "text": "Respect every single rep when nobody watches",
-          "icon": "🏆",
-          "active": true
-        }
-      ],
       "transition": {
         "type": "fade",
         "durationFrames": 8
-      },
-      "shotcraftCamera": {
-        "preset": "hero_reveal",
-        "intensity": 0.9
       }
     },
     {
       "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-09.mp4",
-      "start": 33.2836,
-      "duration": 0.87,
-      "startFrom": 1.46,
-      "volume": 0,
+      "src": "generated/multi-car-pro/media/c2_full.mp4",
+      "start": 5.9833,
+      "duration": 2.2,
+      "startFrom": 0,
       "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "moody_gym",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "kineticText": {
-        "text": "UNBROKEN",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
-      },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-10.mp4",
-      "start": 34.1536,
-      "duration": 1.16,
-      "startFrom": 2.3,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "moody_gym",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-11.mp4",
-      "start": 34.9803,
-      "duration": 2.18,
-      "startFrom": 1.09,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.85,
       "colorGrade": "moody_gym",
       "motion": "zoom-in",
-      "letterbox": true,
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
+      },
       "vignette": true,
-      "splitMode": "pip_bottom_right",
-      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-12.mp4",
-      "secondaryLabel": "FOCUS CAM",
-      "accentColor": "#ef4444",
+      "highlightWords": [],
+      "viewfinderHud": {
+        "tag": "TRACK",
+        "fpsLabel": "120FPS",
+        "resolution": "4K",
+        "bpm": 140
+      },
+      "whipPan": "left",
+      "sfxCue": "sub_boom",
+      "transition": {
+        "type": "fade",
+        "durationFrames": 6
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/multi-car-pro/media/c3_full.mp4",
+      "start": 8.05,
+      "duration": 2.6,
+      "startFrom": 0,
+      "muted": true,
+      "colorGrade": "kodak_2383",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
+      },
+      "vignette": true,
       "highlightWords": [],
       "flashIn": {
         "color": "#ffffff",
-        "frames": 4,
+        "frames": 5,
         "peakOpacity": 0.65
       },
-      "lightLeak": {
-        "color": "#38bdf8",
-        "intensity": 0.35
-      },
-      "filmGrain": true,
-      "sfxCue": "sub_boom",
-      "countUp": {
-        "from": 0,
-        "to": 100,
-        "suffix": "%",
-        "label": "PURE DISCIPLINE",
-        "position": {
-          "x": 960,
-          "y": 540
-        }
-      },
-      "transition": {
-        "type": "wipe",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-12.mp4",
-      "start": 37.1603,
-      "duration": 2.66,
-      "startFrom": 1.45,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.68,
-      "colorGrade": "moody_gym",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
       "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
+        "intensity": 11,
+        "decayFrames": 7
       },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-01.mp4",
-      "start": 39.487,
-      "duration": 1.94,
-      "startFrom": 2.83,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.75,
-      "colorGrade": "bw_noir",
-      "motion": "drift",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "posterHeadline": {
-        "topLabel": "CHAPTER 04",
-        "mainText": "THE DARK HOURS",
-        "ghostText": "GRIND",
-        "accentColor": "#ef4444"
+      "bassPulse": {
+        "audioSrc": "generated/multi-car-pro/audio/bgm_60s.mp3",
+        "intensity": 0.06
       },
-      "lightLeak": {
-        "color": "#fb923c",
-        "intensity": 0.4
+      "chromaticSplit": {
+        "px": 24,
+        "frames": 8
       },
-      "viewfinderHud": {
-        "tag": "ACT 04",
-        "fpsLabel": "60FPS",
-        "resolution": "4K",
-        "bpm": 124
-      },
-      "filmGrain": true,
-      "sfxCue": "sub_boom",
+      "sfxCue": "glitch_hit",
       "transition": {
-        "type": "pushCut",
-        "durationFrames": 8
+        "type": "fade",
+        "durationFrames": 4
       }
     },
     {
       "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-02.mp4",
-      "start": 41.0937,
-      "duration": 1.94,
-      "startFrom": 3.75,
-      "volume": 0,
+      "src": "generated/multi-car-pro/media/c6_full.mp4",
+      "start": 10.5167,
+      "duration": 2.45,
+      "startFrom": 0,
       "muted": true,
-      "playbackRate": 1,
       "speedRamp": {
-        "from": 0.72,
-        "to": 1.65,
-        "segments": 4
-      },
-      "colorGrade": "bw_noir",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "out",
-      "anamorphicFlare": {
-        "color": "#ef4444"
-      },
-      "filmGrain": true,
-      "sfxCue": "riser_whoosh",
-      "transition": {
-        "type": "slide",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-03.mp4",
-      "start": 43.0337,
-      "duration": 0.87,
-      "startFrom": 2.94,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "bw_noir",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "kineticText": {
-        "text": "EARN IT",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
-      },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-04.mp4",
-      "start": 43.9037,
-      "duration": 1.16,
-      "startFrom": 3.26,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "bw_noir",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-05.mp4",
-      "start": 45.0637,
-      "duration": 0.87,
-      "startFrom": 2.54,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "bw_noir",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "kineticText": {
-        "text": "ZERO FEAR",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
-      },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-06.mp4",
-      "start": 45.9337,
-      "duration": 1.16,
-      "startFrom": 3.75,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "bw_noir",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-07.mp4",
-      "start": 46.7604,
-      "duration": 2.18,
-      "startFrom": 2.94,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.85,
-      "colorGrade": "bw_noir",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "splitMode": "pip_bottom_right",
-      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-08.mp4",
-      "secondaryLabel": "FOCUS CAM",
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.65
-      },
-      "lightLeak": {
-        "color": "#38bdf8",
-        "intensity": 0.35
-      },
-      "filmGrain": true,
-      "sfxCue": "sub_boom",
-      "countUp": {
-        "from": 0,
-        "to": 124,
-        "suffix": " BPM",
-        "label": "PEAK DRIVE",
-        "position": {
-          "x": 960,
-          "y": 540
-        }
-      },
-      "transition": {
-        "type": "wipe",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-08.mp4",
-      "start": 48.9404,
-      "duration": 2.66,
-      "startFrom": 3.26,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.68,
-      "colorGrade": "bw_noir",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-09.mp4",
-      "start": 51.2671,
-      "duration": 1.94,
-      "startFrom": 2.55,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.75,
-      "colorGrade": "teal_orange",
-      "motion": "zoom-in",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "posterHeadline": {
-        "topLabel": "CHAPTER 05",
-        "mainText": "SECOND WIND",
-        "ghostText": "RISE",
-        "accentColor": "#ef4444"
-      },
-      "lightLeak": {
-        "color": "#fb923c",
-        "intensity": 0.4
-      },
-      "viewfinderHud": {
-        "tag": "ACT 05",
-        "fpsLabel": "60FPS",
-        "resolution": "4K",
-        "bpm": 124
-      },
-      "filmGrain": true,
-      "sfxCue": "sub_boom",
-      "transition": {
-        "type": "pushCut",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-10.mp4",
-      "start": 52.8738,
-      "duration": 1.94,
-      "startFrom": 3.75,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1,
-      "speedRamp": {
-        "from": 0.72,
-        "to": 1.65,
+        "from": 1.5,
+        "to": 0.7,
         "segments": 4
       },
       "colorGrade": "teal_orange",
-      "motion": "pan-left",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "out",
-      "anamorphicFlare": {
-        "color": "#ef4444"
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
       },
-      "filmGrain": true,
+      "vignette": true,
+      "highlightWords": [],
+      "halation": {
+        "color": "#fb923c",
+        "intensity": 0.25
+      },
+      "whipPan": "right",
+      "chromaticSplit": {
+        "px": 22,
+        "frames": 8
+      },
       "sfxCue": "riser_whoosh",
       "transition": {
-        "type": "slide",
-        "durationFrames": 8
+        "type": "fade",
+        "durationFrames": 4
       }
     },
     {
       "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-11.mp4",
-      "start": 54.8138,
-      "duration": 0.87,
-      "startFrom": 2.94,
-      "volume": 0,
+      "src": "generated/multi-car-pro/media/c5_full.mp4",
+      "start": 12.8334,
+      "duration": 2.2,
+      "startFrom": 0,
       "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "punch_115",
-      "letterbox": true,
+      "colorGrade": "moody_gym",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
+      },
       "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "kineticText": {
-        "text": "EVERY REP",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
-      },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-12.mp4",
-      "start": 55.6838,
-      "duration": 1.16,
-      "startFrom": 3.26,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-01.mp4",
-      "start": 56.8438,
-      "duration": 0.87,
-      "startFrom": 4.29,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "kineticText": {
-        "text": "UNBROKEN",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
-      },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-02.mp4",
-      "start": 57.7138,
-      "duration": 1.16,
-      "startFrom": 6.05,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-03.mp4",
-      "start": 58.5405,
-      "duration": 2.18,
-      "startFrom": 4.03,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.85,
-      "colorGrade": "teal_orange",
-      "motion": "pan-left",
-      "letterbox": true,
-      "vignette": true,
-      "splitMode": "pip_bottom_right",
-      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-04.mp4",
-      "secondaryLabel": "FOCUS CAM",
-      "accentColor": "#ef4444",
       "highlightWords": [],
       "flashIn": {
         "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.65
+        "frames": 5,
+        "peakOpacity": 0.6
       },
-      "lightLeak": {
-        "color": "#38bdf8",
-        "intensity": 0.35
+      "bassPulse": {
+        "audioSrc": "generated/multi-car-pro/audio/bgm_60s.mp3",
+        "intensity": 0.06
       },
-      "filmGrain": true,
-      "sfxCue": "sub_boom",
-      "countUp": {
-        "from": 0,
-        "to": 380,
-        "suffix": " CAL",
-        "label": "BURN OUTPUT",
-        "position": {
-          "x": 960,
-          "y": 540
-        }
+      "spinBlur": {
+        "degrees": 16,
+        "frames": 10
       },
-      "transition": {
-        "type": "wipe",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-04.mp4",
-      "start": 60.7205,
-      "duration": 2.66,
-      "startFrom": 4.71,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.68,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
+      "chromaticSplit": {
+        "px": 24,
+        "frames": 8
       },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-05.mp4",
-      "start": 63.0472,
-      "duration": 1.94,
-      "startFrom": 3.63,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.75,
-      "colorGrade": "teal_orange",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "posterHeadline": {
-        "topLabel": "CHAPTER 06",
-        "mainText": "THE DARK HOURS",
-        "ghostText": "GRIND",
-        "accentColor": "#ef4444"
-      },
-      "lightLeak": {
-        "color": "#fb923c",
-        "intensity": 0.4
-      },
-      "viewfinderHud": {
-        "tag": "ACT 06",
-        "fpsLabel": "60FPS",
-        "resolution": "4K",
-        "bpm": 124
-      },
-      "filmGrain": true,
       "sfxCue": "sub_boom",
       "transition": {
-        "type": "pushCut",
-        "durationFrames": 8
+        "type": "fade",
+        "durationFrames": 4
       }
     },
     {
-      "type": "motion-graphics-scene",
-      "start": 64.6539,
-      "duration": 4,
-      "mgType": "comparison",
-      "title": "THE DIFFERENCE",
-      "subtitle": "",
-      "badge": "MINDSET SHIFT",
-      "accentColor": "#ef4444",
-      "narration": "",
+      "type": "video",
+      "src": "generated/multi-car-pro/media/c2_full.mp4",
+      "start": 14.9001,
+      "duration": 2.45,
+      "startFrom": 4.5,
+      "muted": true,
+      "speedRamp": {
+        "from": 1.6,
+        "to": 0.7,
+        "segments": 4
+      },
+      "colorGrade": "kodak_2383",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
+      },
+      "vignette": true,
       "highlightWords": [],
-      "comparisonLeft": {
-        "title": "EXCUSES",
-        "badge": "QUIT",
+      "whipPan": "up",
+      "sfxCue": "shutter_snap",
+      "transition": {
+        "type": "fade",
+        "durationFrames": 4
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/multi-car-pro/media/c1_full.mp4",
+      "start": 17.2168,
+      "duration": 2.2,
+      "startFrom": 3.5,
+      "muted": true,
+      "colorGrade": "teal_orange",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
+      },
+      "vignette": true,
+      "highlightWords": [],
+      "flashIn": {
+        "color": "#ffffff",
+        "frames": 4,
+        "peakOpacity": 0.55
+      },
+      "bassPulse": {
+        "audioSrc": "generated/multi-car-pro/audio/bgm_60s.mp3",
+        "intensity": 0.06
+      },
+      "chromaticSplit": {
+        "px": 22,
+        "frames": 8
+      },
+      "transition": {
+        "type": "fade",
+        "durationFrames": 4
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/multi-car-pro/media/c3_full.mp4",
+      "start": 19.2835,
+      "duration": 2,
+      "startFrom": 3.2,
+      "muted": true,
+      "speedRamp": {
+        "from": 1.4,
+        "to": 0.75,
+        "segments": 4
+      },
+      "colorGrade": "fuji_eterna",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
+      },
+      "vignette": true,
+      "highlightWords": [],
+      "halation": {
         "color": "#ef4444",
-        "points": [
-          "Wait for Monday",
-          "Skip when tired",
-          "Quit at first burn"
-        ]
+        "intensity": 0.25
       },
-      "comparisonRight": {
-        "title": "EXECUTION",
-        "badge": "EARN IT",
-        "color": "#22c55e",
-        "points": [
-          "05:00 AM daily",
-          "Push past fatigue",
-          "Own every rep"
-        ]
-      },
-      "transition": {
-        "type": "slide",
-        "direction": "from-right",
-        "durationFrames": 8
-      },
-      "shotcraftCamera": {
-        "preset": "2.5d_tilt",
-        "intensity": 0.9
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-06.mp4",
-      "start": 68.3206,
-      "duration": 1.94,
-      "startFrom": 5.2,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1,
-      "speedRamp": {
-        "from": 0.72,
-        "to": 1.65,
-        "segments": 4
-      },
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "out",
-      "anamorphicFlare": {
-        "color": "#ef4444"
-      },
-      "filmGrain": true,
+      "whipPan": "left",
       "sfxCue": "riser_whoosh",
       "transition": {
-        "type": "slide",
-        "durationFrames": 8
+        "type": "fade",
+        "durationFrames": 4
       }
     },
     {
       "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-07.mp4",
-      "start": 70.2606,
-      "duration": 0.87,
-      "startFrom": 4.79,
-      "volume": 0,
+      "src": "generated/multi-car-pro/media/c4_full.mp4",
+      "start": 21.0835,
+      "duration": 2.85,
+      "startFrom": 4.8,
       "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "punch_115",
-      "letterbox": true,
+      "colorGrade": "kodak_2383",
+      "motion": "pan-left",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
+      },
       "vignette": true,
-      "accentColor": "#ef4444",
       "highlightWords": [],
-      "kineticText": {
-        "text": "EARN IT",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
+      "halation": {
+        "color": "#f59e0b",
+        "intensity": 0.28
       },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
+      "blurTransition": {
+        "frames": 10,
+        "maxBlur": 18,
+        "zoom": 1.15
       },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
+      "transition": {
+        "type": "fade",
+        "durationFrames": 6
+      }
     },
     {
       "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-08.mp4",
-      "start": 71.1306,
-      "duration": 1.16,
-      "startFrom": 5.07,
-      "volume": 0,
+      "src": "generated/multi-car-pro/media/c6_full.mp4",
+      "start": 23.8002,
+      "duration": 2.45,
+      "startFrom": 3.2,
       "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
+      "colorGrade": "moody_gym",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
+      },
       "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-09.mp4",
-      "start": 72.2906,
-      "duration": 0.87,
-      "startFrom": 4,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "kineticText": {
-        "text": "ZERO FEAR",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
-      },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-10.mp4",
-      "start": 73.1606,
-      "duration": 1.16,
-      "startFrom": 6.05,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-11.mp4",
-      "start": 73.9873,
-      "duration": 2.18,
-      "startFrom": 4.03,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.85,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "splitMode": "pip_bottom_right",
-      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-12.mp4",
-      "secondaryLabel": "FOCUS CAM",
-      "accentColor": "#ef4444",
       "highlightWords": [],
       "flashIn": {
         "color": "#ffffff",
-        "frames": 4,
+        "frames": 5,
         "peakOpacity": 0.65
       },
-      "lightLeak": {
-        "color": "#38bdf8",
-        "intensity": 0.35
-      },
-      "filmGrain": true,
-      "sfxCue": "sub_boom",
-      "countUp": {
-        "from": 0,
-        "to": 100,
-        "suffix": "%",
-        "label": "PURE DISCIPLINE",
-        "position": {
-          "x": 960,
-          "y": 540
-        }
-      },
-      "transition": {
-        "type": "wipe",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-12.mp4",
-      "start": 76.1673,
-      "duration": 2.66,
-      "startFrom": 4.71,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.68,
-      "colorGrade": "teal_orange",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
       "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
+        "intensity": 12,
+        "decayFrames": 7
       },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-01.mp4",
-      "start": 78.494,
-      "duration": 1.94,
-      "startFrom": 5.38,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.75,
-      "colorGrade": "moody_gym",
-      "motion": "pan-left",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "posterHeadline": {
-        "topLabel": "CHAPTER 07",
-        "mainText": "SECOND WIND",
-        "ghostText": "RISE",
-        "accentColor": "#ef4444"
+      "chromaticSplit": {
+        "px": 26,
+        "frames": 8
       },
-      "lightLeak": {
-        "color": "#fb923c",
-        "intensity": 0.4
-      },
-      "viewfinderHud": {
-        "tag": "ACT 07",
-        "fpsLabel": "60FPS",
-        "resolution": "4K",
-        "bpm": 124
-      },
-      "filmGrain": true,
       "sfxCue": "sub_boom",
       "transition": {
-        "type": "pushCut",
-        "durationFrames": 8
+        "type": "fade",
+        "durationFrames": 4
       }
     },
     {
       "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-02.mp4",
-      "start": 80.1007,
-      "duration": 1.94,
-      "startFrom": 7.5,
-      "volume": 0,
+      "src": "generated/multi-car-pro/media/c5_full.mp4",
+      "start": 26.1169,
+      "duration": 2.2,
+      "startFrom": 3.2,
       "muted": true,
-      "playbackRate": 1,
+      "colorGrade": "teal_orange",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
+      },
+      "vignette": true,
+      "highlightWords": [],
+      "bassPulse": {
+        "audioSrc": "generated/multi-car-pro/audio/bgm_60s.mp3",
+        "intensity": 0.07
+      },
+      "spinBlur": {
+        "degrees": 16,
+        "frames": 10
+      },
+      "chromaticSplit": {
+        "px": 24,
+        "frames": 8
+      },
+      "sfxCue": "glitch_hit",
+      "transition": {
+        "type": "fade",
+        "durationFrames": 4
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/multi-car-pro/media/c2_full.mp4",
+      "start": 28.1836,
+      "duration": 2.4,
+      "startFrom": 9,
+      "muted": true,
       "speedRamp": {
-        "from": 0.72,
-        "to": 1.65,
+        "from": 1.6,
+        "to": 0.65,
         "segments": 4
       },
-      "colorGrade": "moody_gym",
-      "motion": "drift",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "out",
-      "anamorphicFlare": {
-        "color": "#ef4444"
+      "colorGrade": "kodak_2383",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
       },
-      "filmGrain": true,
-      "sfxCue": "riser_whoosh",
+      "vignette": true,
+      "highlightWords": [],
+      "whipPan": "right",
+      "sfxCue": "shutter_snap",
       "transition": {
-        "type": "slide",
-        "durationFrames": 8
+        "type": "fade",
+        "durationFrames": 4
       }
     },
     {
       "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-03.mp4",
-      "start": 82.0407,
-      "duration": 0.87,
-      "startFrom": 5.88,
-      "volume": 0,
+      "src": "generated/multi-car-pro/media/c3_full.mp4",
+      "start": 30.4503,
+      "duration": 2.2,
+      "startFrom": 7,
       "muted": true,
-      "playbackRate": 1.25,
       "colorGrade": "moody_gym",
-      "motion": "punch_115",
-      "letterbox": true,
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
+      },
       "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "kineticText": {
-        "text": "EVERY REP",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
-      },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-04.mp4",
-      "start": 82.9107,
-      "duration": 1.16,
-      "startFrom": 6.52,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "moody_gym",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-05.mp4",
-      "start": 84.0707,
-      "duration": 0.87,
-      "startFrom": 5.08,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "moody_gym",
-      "motion": "punch_115",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "kineticText": {
-        "text": "UNBROKEN",
-        "style": "3d_flip",
-        "fontSize": 72,
-        "color": "#ffffff",
-        "accentColor": "#ef4444",
-        "top": 454
-      },
-      "whipZoom": "in",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": true,
-      "filmGrain": true,
-      "sfxCue": "glitch_hit"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-06.mp4",
-      "start": 84.9407,
-      "duration": 1.16,
-      "startFrom": 7.5,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1.25,
-      "colorGrade": "moody_gym",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-07.mp4",
-      "start": 85.7674,
-      "duration": 2.18,
-      "startFrom": 5.88,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.85,
-      "colorGrade": "moody_gym",
-      "motion": "drift",
-      "letterbox": true,
-      "vignette": true,
-      "splitMode": "pip_bottom_right",
-      "secondaryVideoSrc": "generated/cinematic-film-long/clips/clip-08.mp4",
-      "secondaryLabel": "FOCUS CAM",
-      "accentColor": "#ef4444",
       "highlightWords": [],
       "flashIn": {
         "color": "#ffffff",
-        "frames": 4,
+        "frames": 5,
         "peakOpacity": 0.65
       },
-      "lightLeak": {
-        "color": "#38bdf8",
-        "intensity": 0.35
+      "bassPulse": {
+        "audioSrc": "generated/multi-car-pro/audio/bgm_60s.mp3",
+        "intensity": 0.07
       },
-      "filmGrain": true,
+      "chromaticSplit": {
+        "px": 24,
+        "frames": 8
+      },
       "sfxCue": "sub_boom",
-      "countUp": {
-        "from": 0,
-        "to": 124,
-        "suffix": " BPM",
-        "label": "PEAK DRIVE",
-        "position": {
-          "x": 960,
-          "y": 540
-        }
-      },
       "transition": {
-        "type": "wipe",
-        "durationFrames": 8
+        "type": "fade",
+        "durationFrames": 4
       }
     },
     {
       "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-08.mp4",
-      "start": 87.9474,
-      "duration": 2.23,
-      "startFrom": 6.52,
-      "volume": 0,
+      "src": "generated/multi-car-pro/media/c5_full.mp4",
+      "start": 32.517,
+      "duration": 2.2,
+      "startFrom": 6.2,
       "muted": true,
-      "playbackRate": 0.68,
-      "colorGrade": "moody_gym",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "bounce",
-      "flashIn": {
-        "color": "#ffffff",
-        "frames": 4,
-        "peakOpacity": 0.72
-      },
-      "impactShake": {
-        "intensity": 15,
-        "decayFrames": 9
-      },
-      "glitchBurst": false,
-      "filmGrain": true,
-      "sfxCue": "shutter_snap"
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-09.mp4",
-      "start": 89.8441,
-      "duration": 1.76,
-      "startFrom": 5.09,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 0.75,
-      "colorGrade": "bw_noir",
-      "motion": "handheld",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "posterHeadline": {
-        "topLabel": "CHAPTER 08",
-        "mainText": "THE DARK HOURS",
-        "ghostText": "GRIND",
-        "accentColor": "#ef4444"
-      },
-      "lightLeak": {
-        "color": "#fb923c",
-        "intensity": 0.4
-      },
-      "viewfinderHud": {
-        "tag": "ACT 08",
-        "fpsLabel": "60FPS",
-        "resolution": "4K",
-        "bpm": 124
-      },
-      "filmGrain": true,
-      "sfxCue": "sub_boom",
-      "transition": {
-        "type": "pushCut",
-        "durationFrames": 8
-      }
-    },
-    {
-      "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-10.mp4",
-      "start": 91.2708,
-      "duration": 1.94,
-      "startFrom": 7.5,
-      "volume": 0,
-      "muted": true,
-      "playbackRate": 1,
       "speedRamp": {
-        "from": 0.72,
-        "to": 1.65,
+        "from": 1.5,
+        "to": 0.7,
         "segments": 4
       },
-      "colorGrade": "bw_noir",
-      "motion": "zoom-in",
-      "letterbox": true,
-      "vignette": true,
-      "accentColor": "#ef4444",
-      "highlightWords": [],
-      "whipZoom": "out",
-      "anamorphicFlare": {
-        "color": "#ef4444"
+      "colorGrade": "teal_orange",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
       },
-      "filmGrain": true,
+      "vignette": true,
+      "highlightWords": [],
+      "halation": {
+        "color": "#ef4444",
+        "intensity": 0.28
+      },
+      "whipPan": "left",
       "sfxCue": "riser_whoosh",
       "transition": {
-        "type": "slide",
-        "durationFrames": 8
+        "type": "fade",
+        "durationFrames": 4
       }
     },
     {
       "type": "video",
-      "src": "generated/cinematic-film-long/clips/clip-11.mp4",
-      "start": 92.8775,
-      "duration": 2.66,
-      "startFrom": 5.88,
-      "volume": 0,
+      "src": "generated/multi-car-pro/media/c6_full.mp4",
+      "start": 34.5837,
+      "duration": 2.65,
+      "startFrom": 5.4,
       "muted": true,
-      "playbackRate": 0.65,
-      "colorGrade": "bw_noir",
-      "motion": "pan-left",
-      "letterbox": true,
+      "colorGrade": "kodak_2383",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
+      },
       "vignette": true,
-      "accentColor": "#ef4444",
       "highlightWords": [],
-      "posterHeadline": {
-        "topLabel": "DAY 01 TO PRO",
-        "mainText": "OWN EVERY REP",
-        "ghostText": "UNBROKEN",
-        "accentColor": "#ef4444"
+      "spinBlur": {
+        "degrees": 14,
+        "frames": 9
       },
-      "anamorphicFlare": {
-        "color": "#ef4444"
+      "chromaticSplit": {
+        "px": 22,
+        "frames": 8
       },
-      "viewfinderHud": {
-        "tag": "MASTER",
-        "fpsLabel": "60FPS",
-        "resolution": "4K",
-        "bpm": 124
+      "sfxCue": "glitch_hit",
+      "transition": {
+        "type": "fade",
+        "durationFrames": 4
+      }
+    },
+    {
+      "type": "video",
+      "src": "generated/multi-car-pro/media/c4_full.mp4",
+      "start": 36.967,
+      "duration": 2.45,
+      "startFrom": 7.5,
+      "muted": true,
+      "fadeOut": 1,
+      "playbackRate": 0.72,
+      "colorGrade": "fuji_eterna",
+      "letterbox": {
+        "ratio": 2.39,
+        "animate": false
       },
-      "filmGrain": true,
+      "vignette": true,
+      "highlightWords": [],
+      "halation": {
+        "color": "#f59e0b",
+        "intensity": 0.34
+      },
+      "blurTransition": {
+        "frames": 14,
+        "maxBlur": 22,
+        "zoom": 1.2
+      },
       "sfxCue": "sub_boom",
       "transition": {
-        "type": "wipe",
+        "type": "fade",
         "durationFrames": 8
       }
     }
   ],
   "soundEffects": [
     {
-      "src": "media/sfx/sub_boom.wav",
+      "src": "media/sfx/riser_whoosh.wav",
       "frame": 0,
-      "durationInFrames": 26,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/riser_whoosh.wav",
-      "frame": 50,
-      "durationInFrames": 26,
+      "durationInFrames": 33,
       "volume": 0.38
     },
     {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 97,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
+      "src": "media/sfx/whoosh.wav",
       "frame": 118,
-      "durationInFrames": 8,
-      "volume": 0.38
+      "durationInFrames": 11,
+      "volume": 0.18
+    },
+    {
+      "src": "media/sfx/sub_boom.wav",
+      "frame": 179,
+      "durationInFrames": 33,
+      "volume": 0.55
     },
     {
       "src": "media/sfx/glitch_hit.wav",
-      "frame": 145,
-      "durationInFrames": 8,
+      "frame": 242,
+      "durationInFrames": 11,
       "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 166,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 186,
-      "durationInFrames": 26,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/cash.wav",
-      "frame": 191,
-      "durationInFrames": 10,
-      "volume": 0.28
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 238,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 294,
-      "durationInFrames": 26,
-      "volume": 0.55
     },
     {
       "src": "media/sfx/riser_whoosh.wav",
-      "frame": 333,
-      "durationInFrames": 26,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 379,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 400,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 428,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 449,
-      "durationInFrames": 8,
+      "frame": 316,
+      "durationInFrames": 33,
       "volume": 0.38
     },
     {
       "src": "media/sfx/sub_boom.wav",
-      "frame": 469,
-      "durationInFrames": 26,
+      "frame": 385,
+      "durationInFrames": 33,
       "volume": 0.55
     },
     {
-      "src": "media/sfx/cash.wav",
-      "frame": 474,
-      "durationInFrames": 10,
-      "volume": 0.28
-    },
-    {
       "src": "media/sfx/shutter_snap.wav",
-      "frame": 521,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 577,
-      "durationInFrames": 26,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/riser_whoosh.wav",
-      "frame": 616,
-      "durationInFrames": 26,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 662,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 683,
-      "durationInFrames": 8,
+      "frame": 447,
+      "durationInFrames": 11,
       "volume": 0.38
     },
     {
       "src": "media/sfx/whoosh.wav",
-      "frame": 703,
-      "durationInFrames": 8,
+      "frame": 517,
+      "durationInFrames": 11,
       "volume": 0.18
     },
     {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 799,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 820,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 840,
-      "durationInFrames": 26,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/cash.wav",
-      "frame": 845,
-      "durationInFrames": 10,
-      "volume": 0.28
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 892,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 948,
-      "durationInFrames": 26,
-      "volume": 0.55
-    },
-    {
       "src": "media/sfx/riser_whoosh.wav",
-      "frame": 986,
-      "durationInFrames": 26,
+      "frame": 579,
+      "durationInFrames": 33,
       "volume": 0.38
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 1033,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 1054,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 1082,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 1102,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 1122,
-      "durationInFrames": 26,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/cash.wav",
-      "frame": 1127,
-      "durationInFrames": 10,
-      "volume": 0.28
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 1175,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 1230,
-      "durationInFrames": 26,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/riser_whoosh.wav",
-      "frame": 1269,
-      "durationInFrames": 26,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 1316,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 1336,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 1364,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 1385,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 1405,
-      "durationInFrames": 26,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/cash.wav",
-      "frame": 1410,
-      "durationInFrames": 10,
-      "volume": 0.28
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 1457,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 1513,
-      "durationInFrames": 26,
-      "volume": 0.55
     },
     {
       "src": "media/sfx/whoosh.wav",
-      "frame": 1552,
-      "durationInFrames": 8,
+      "frame": 633,
+      "durationInFrames": 11,
       "volume": 0.18
     },
     {
-      "src": "media/sfx/riser_whoosh.wav",
-      "frame": 1640,
-      "durationInFrames": 26,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 1686,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 1707,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 1735,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 1756,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
       "src": "media/sfx/sub_boom.wav",
-      "frame": 1776,
-      "durationInFrames": 26,
+      "frame": 714,
+      "durationInFrames": 33,
       "volume": 0.55
     },
     {
-      "src": "media/sfx/cash.wav",
-      "frame": 1781,
-      "durationInFrames": 10,
-      "volume": 0.28
+      "src": "media/sfx/glitch_hit.wav",
+      "frame": 784,
+      "durationInFrames": 11,
+      "volume": 0.38
     },
     {
       "src": "media/sfx/shutter_snap.wav",
-      "frame": 1828,
-      "durationInFrames": 8,
+      "frame": 846,
+      "durationInFrames": 11,
       "volume": 0.38
     },
     {
       "src": "media/sfx/sub_boom.wav",
-      "frame": 1884,
-      "durationInFrames": 26,
+      "frame": 914,
+      "durationInFrames": 33,
       "volume": 0.55
     },
     {
       "src": "media/sfx/riser_whoosh.wav",
-      "frame": 1922,
-      "durationInFrames": 26,
+      "frame": 976,
+      "durationInFrames": 33,
       "volume": 0.38
     },
     {
       "src": "media/sfx/glitch_hit.wav",
-      "frame": 1969,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 1990,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/glitch_hit.wav",
-      "frame": 2018,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 2039,
-      "durationInFrames": 8,
+      "frame": 1038,
+      "durationInFrames": 11,
       "volume": 0.38
     },
     {
       "src": "media/sfx/sub_boom.wav",
-      "frame": 2058,
-      "durationInFrames": 26,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/cash.wav",
-      "frame": 2063,
-      "durationInFrames": 10,
-      "volume": 0.28
-    },
-    {
-      "src": "media/sfx/shutter_snap.wav",
-      "frame": 2111,
-      "durationInFrames": 8,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 2156,
-      "durationInFrames": 26,
-      "volume": 0.55
-    },
-    {
-      "src": "media/sfx/riser_whoosh.wav",
-      "frame": 2190,
-      "durationInFrames": 26,
-      "volume": 0.38
-    },
-    {
-      "src": "media/sfx/sub_boom.wav",
-      "frame": 2229,
-      "durationInFrames": 26,
+      "frame": 1109,
+      "durationInFrames": 33,
       "volume": 0.55
     }
   ],
   "bgm": {
-    "src": "generated/cinematic-film-long/audio/bgm.mp3",
-    "volume": 0.45,
-    "duckedVolume": 0.1,
-    "autoDucking": false
+    "src": "generated/multi-car-pro/audio/bgm_60s.mp3",
+    "volume": 0.65
   },
   "voiceIntervals": [],
-  "cinematicOverlay": false,
-  "bpm": 124,
-  "audioVisualizer": {
-    "audioSrc": "generated/cinematic-film-long/audio/bgm.mp3",
-    "style": "bars",
-    "color": "#ef4444",
-    "barCount": 32,
-    "position": "bottom",
-    "bottom": 28
-  }
+  "cinematicOverlay": true
 }

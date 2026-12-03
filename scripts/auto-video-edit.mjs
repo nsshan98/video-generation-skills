@@ -529,6 +529,53 @@ async function main() {
     return sceneObj;
   });
 
+  // Optional Auto-Caption Bridge (whisper.cpp word-level captions via transcribe-captions.mjs)
+  if ((args.captions || args["auto-caption"]) && keepAudio) {
+    const captionCache = new Map();
+    for (const s of scenes) {
+      if (!s.src) continue;
+      if (!captionCache.has(s.src)) {
+        const capOut = path.join(projectDir, `captions-${captionCache.size + 1}.json`);
+        try {
+          execFileSync(
+            "node",
+            [
+              path.join(__dirname, "transcribe-captions.mjs"),
+              `--input=${s.src}`,
+              `--out=${capOut}`,
+              `--model=${args["whisper-model"] || "small"}`,
+              `--lang=${args.lang || "auto"}`,
+            ],
+            { stdio: "inherit" }
+          );
+          if (fs.existsSync(capOut)) {
+            const parsed = JSON.parse(fs.readFileSync(capOut, "utf8"));
+            captionCache.set(s.src, parsed.wordTimings || []);
+          } else {
+            captionCache.set(s.src, []);
+          }
+        } catch (err) {
+          console.warn(`⚠️ Auto-caption skipped for ${s.src}:`, err.message);
+          captionCache.set(s.src, []);
+        }
+      }
+      const allWords = captionCache.get(s.src) || [];
+      const sliceStartMs = (s.startFrom || 0) * 1000;
+      const sliceEndMs = sliceStartMs + s.duration * 1000;
+      const sceneWords = allWords
+        .filter((w) => w.endMs > sliceStartMs && w.startMs < sliceEndMs)
+        .map((w) => ({
+          word: w.word,
+          start: parseFloat(Math.max(0, (w.startMs - sliceStartMs) / 1000).toFixed(2)),
+          end: parseFloat(Math.min(s.duration, (w.endMs - sliceStartMs) / 1000).toFixed(2)),
+        }));
+      if (sceneWords.length > 0) {
+        s.words = sceneWords;
+        s.subtitle = sceneWords.map((w) => w.word).join(" ");
+      }
+    }
+  }
+
   const totalDuration = scenes.reduce((sum, s) => sum + s.duration, 0);
   let bgmRelPath = null;
 

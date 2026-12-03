@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { Img, staticFile, useCurrentFrame } from "remotion";
 
 export type DeviceType = "phone" | "browser" | "pos_terminal";
 
@@ -8,8 +8,14 @@ export interface DeviceMockupConfig {
   width?: number;
   height?: number;
   url?: string;
+  imageSrc?: string;
   islandNotification?: string;
 }
+
+const resolveImageSrc = (src: string) =>
+  src.startsWith("http://") || src.startsWith("https://") || src.startsWith("data:")
+    ? src
+    : staticFile(src);
 
 interface DeviceMockupProps {
   config?: DeviceMockupConfig;
@@ -202,8 +208,15 @@ export const DeviceMockup: React.FC<DeviceMockupProps> = ({ config, children }) 
       </div>
 
       {/* Screen Body */}
-      <div style={{ flex: 1, padding: "20px", overflow: "hidden" }}>
-        {children}
+      <div style={{ flex: 1, padding: config?.imageSrc ? 0 : "20px", overflow: "hidden" }}>
+        {config?.imageSrc ? (
+          <Img
+            src={resolveImageSrc(config.imageSrc)}
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
+        ) : (
+          children
+        )}
       </div>
     </div>
   );

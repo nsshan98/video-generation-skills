@@ -18,6 +18,10 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Auto-downloaded local tool binaries
+template/.realesrgan/
+template/.yt-dlp/
+
 # Environment and sensitive keys
 .env
 .env.local

@@ -176,6 +176,75 @@ export const CinemaVfxLayer: React.FC<CinemaVfxLayerProps> = ({
         />
       )}
 
+      {/* Halation / Film Bloom (`halation`) */}
+      {item.halation && (() => {
+        const hCfg = typeof item.halation === "object" ? item.halation : {};
+        const hColor = hCfg.color ?? "#ef4444";
+        const hIntensity = hCfg.intensity ?? 0.28;
+        return (
+          <AbsoluteFill
+            style={{
+              pointerEvents: "none",
+              zIndex: 23,
+              mixBlendMode: "screen",
+              opacity: hIntensity,
+              background: `radial-gradient(circle at 50% 35%, ${hColor}55 0%, transparent 55%), radial-gradient(circle at 80% 75%, ${hColor}33 0%, transparent 45%)`,
+            }}
+          />
+        );
+      })()}
+
+      {/* VHS / CRT Scanlines (`crtScanlines`) */}
+      {item.crtScanlines && (() => {
+        const cCfg = typeof item.crtScanlines === "object" ? item.crtScanlines : {};
+        const cOpacity = cCfg.opacity ?? 0.16;
+        return (
+          <AbsoluteFill
+            style={{
+              pointerEvents: "none",
+              zIndex: 24,
+              opacity: cOpacity,
+              backgroundImage:
+                "repeating-linear-gradient(0deg, rgba(0,0,0,0.85) 0px, rgba(0,0,0,0.85) 1.5px, transparent 1.5px, transparent 4px)",
+            }}
+          />
+        );
+      })()}
+
+      {item.halation && (() => {
+        const hCfg = typeof item.halation === "object" ? item.halation : {};
+        const hColor = hCfg.color ?? "#ff5e3a";
+        const hIntensity = hCfg.intensity ?? 0.28;
+        return (
+          <AbsoluteFill
+            style={{
+              pointerEvents: "none",
+              zIndex: 24,
+              mixBlendMode: "screen",
+              opacity: hIntensity,
+              background: `radial-gradient(circle at 50% 40%, ${hColor}66 0%, transparent 65%)`,
+              boxShadow: `inset 0 0 120px ${hColor}55`,
+            }}
+          />
+        );
+      })()}
+
+      {item.crtScanlines && (() => {
+        const cCfg = typeof item.crtScanlines === "object" ? item.crtScanlines : {};
+        const cOpacity = cCfg.opacity ?? 0.16;
+        return (
+          <AbsoluteFill
+            style={{
+              pointerEvents: "none",
+              zIndex: 24,
+              opacity: cOpacity,
+              backgroundImage:
+                "repeating-linear-gradient(0deg, rgba(0,0,0,0.85) 0px, rgba(0,0,0,0.85) 2px, transparent 2px, transparent 5px)",
+            }}
+          />
+        );
+      })()}
+
       {glitchActive && (
         <AbsoluteFill style={{ pointerEvents: "none", zIndex: 38 }}>
           <div
@@ -345,6 +414,124 @@ export const CinemaVfxLayer: React.FC<CinemaVfxLayerProps> = ({
           </div>
         </div>
       )}
+
+      {item.workoutHud && (() => {
+        const w = item.workoutHud;
+        const wAccent = w.accentColor || accent;
+        const wEnter = spring({
+          frame,
+          fps,
+          config: { damping: 16, stiffness: 150 },
+        });
+        return (
+          <div
+            style={{
+              position: "absolute",
+              bottom: barHeightPx ? barHeightPx + 36 : 96,
+              left: 44,
+              padding: "14px 22px",
+              borderRadius: 16,
+              backgroundColor: "rgba(9, 13, 22, 0.84)",
+              border: `2px solid ${wAccent}`,
+              boxShadow: `0 12px 30px rgba(0,0,0,0.55), 0 0 20px ${wAccent}33`,
+              transform: `translateY(${interpolate(wEnter, [0, 1], [24, 0]).toFixed(1)}px)`,
+              opacity: wEnter,
+              pointerEvents: "none",
+              zIndex: 36,
+              display: "flex",
+              flexDirection: "column",
+              gap: 4,
+              fontFamily: "'Inter', system-ui, sans-serif",
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: "0.1em", color: wAccent, textTransform: "uppercase" }}>
+              WORKOUT STAT
+            </div>
+            <div style={{ fontSize: 24, fontWeight: 900, color: "#ffffff" }}>
+              {w.exercise}
+            </div>
+            <div style={{ display: "flex", gap: 14, fontSize: 16, fontWeight: 700, color: "#cbd5e1" }}>
+              {w.weight && <span>{w.weight}</span>}
+              {w.reps && <span>• {w.reps}</span>}
+              {w.bpm && <span style={{ color: "#f87171" }}>♥ {w.bpm} BPM</span>}
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* Workout Stat / PR Callout HUD (`workoutHud`) */}
+      {item.workoutHud && (() => {
+        const w = item.workoutHud;
+        const wAccent = w.accentColor ?? accent;
+        const wEnter = spring({ frame, fps, config: { damping: 14, stiffness: 150 } });
+        return (
+          <div
+            style={{
+              position: "absolute",
+              bottom: barHeightPx + 140,
+              left: 44,
+              zIndex: 36,
+              pointerEvents: "none",
+              opacity: wEnter,
+              transform: `translateX(${interpolate(wEnter, [0, 1], [-24, 0]).toFixed(1)}px)`,
+              background: "rgba(9, 13, 22, 0.86)",
+              borderLeft: `4px solid ${wAccent}`,
+              borderRadius: 12,
+              padding: "12px 18px",
+              boxShadow: "0 14px 32px rgba(0,0,0,0.55)",
+              fontFamily: "'Inter', system-ui, sans-serif",
+            }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 800, color: wAccent, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+              {w.exercise}
+            </div>
+            <div style={{ display: "flex", gap: 14, marginTop: 4, alignItems: "baseline" }}>
+              {w.weight && <span style={{ fontSize: 26, fontWeight: 900, color: "#ffffff" }}>{w.weight}</span>}
+              {w.reps && <span style={{ fontSize: 16, fontWeight: 700, color: "#cbd5e1" }}>{w.reps}</span>}
+              {w.bpm && <span style={{ fontSize: 14, fontWeight: 700, color: "#f43f5e" }}>♥ {w.bpm} BPM</span>}
+            </div>
+          </div>
+        );
+      })()}
+
+      {item.poeticCaption && (() => {
+        const pcOpacity = interpolate(
+          frame,
+          [10, 28, Math.max(29, durationInFrames - 18), durationInFrames],
+          [0, 0.92, 0.92, 0],
+          { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+        );
+        return (
+          <div
+            style={{
+              position: "absolute",
+              top: item.poeticCaption.top ?? (isLandscape ? 140 : 260),
+              left: 0,
+              right: 0,
+              textAlign: "center",
+              opacity: pcOpacity,
+              pointerEvents: "none",
+              zIndex: 36,
+              padding: "0 48px",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "'Georgia', 'Times New Roman', serif",
+                fontSize: isLandscape ? 26 : 22,
+                fontWeight: 400,
+                letterSpacing: "0.32em",
+                textTransform: "uppercase",
+                color: "#f8fafc",
+                textShadow:
+                  "0 0 14px rgba(255, 255, 255, 0.78), 0 0 28px rgba(255, 248, 220, 0.45)",
+              }}
+            >
+              {item.poeticCaption.text}
+            </span>
+          </div>
+        );
+      })()}
 
       {flashOpacity > 0.01 && (
         <AbsoluteFill

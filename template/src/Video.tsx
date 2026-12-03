@@ -17,6 +17,7 @@ import {
   CinematicVideoScene,
   computeCameraMotionTransform,
 } from "./components/scenes/CinematicVideoScene";
+import { ThreeDStoryScene } from "./components/scenes/ThreeDStoryScene";
 import { TopProgressBar } from "./components/interactive/TopProgressBar";
 import { AudioVisualizer } from "./components/interactive/AudioVisualizer";
 import { CinematicOverlay } from "./components/overlays/CinematicOverlay";
@@ -275,6 +276,7 @@ export const Video: React.FC<VideoProps> = ({ timeline: propTimeline, isTranspar
   const isVisualItem = (item: TimelineItem) =>
     item.type === "animated-scene" ||
     item.type === "motion-graphics-scene" ||
+    item.type === "three-d-scene" ||
     item.type === "image" ||
     item.type === "video";
 
@@ -420,6 +422,10 @@ export const Video: React.FC<VideoProps> = ({ timeline: propTimeline, isTranspar
 
     if (item.type === "video") {
       return <CinematicVideoScene item={item} durationInFrames={duration} fps={fps} />;
+    }
+
+    if (item.type === "three-d-scene") {
+      return <ThreeDStoryScene item={item} durationInFrames={duration} />;
     }
 
     return null;

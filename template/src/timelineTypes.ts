@@ -14,7 +14,10 @@ export type VideoColorGrade =
   | "moody_gym"
   | "warm_film"
   | "cyber_neon"
-  | "bw_noir";
+  | "bw_noir"
+  | "kodak_2383"
+  | "fuji_eterna"
+  | "vintage_matte";
 export type VideoSplitMode =
   | "none"
   | "split_horizontal"
@@ -583,6 +586,51 @@ export interface VideoClipItem {
   anamorphicFlare?: boolean | { color?: string };
   viewfinderHud?: boolean | { tag?: string; fpsLabel?: string; resolution?: string; bpm?: number };
   filmGrain?: boolean;
+  motionBlur?: boolean | { samples?: number; shutterAngle?: number };
+  bassPulse?: boolean | { audioSrc?: string; intensity?: number };
+  rotoOverlaySrc?: string;
+  halation?: boolean | { color?: string; intensity?: number };
+  crtScanlines?: boolean | { opacity?: number };
+  beforeAfterWipe?: {
+    beforeLabel?: string;
+    afterLabel?: string;
+    accentColor?: string;
+  };
+  workoutHud?: {
+    exercise: string;
+    weight?: string;
+    reps?: string;
+    bpm?: number;
+    accentColor?: string;
+  };
+  textMaskIntro?: {
+    text: string;
+    zoomThrough?: boolean;
+    holdSec?: number;
+    zoomSec?: number;
+  };
+  poeticCaption?: {
+    text: string;
+    top?: number;
+  };
+  blurTransition?: boolean | { frames?: number; maxBlur?: number; zoom?: number };
+  whipPan?: "left" | "right" | "up" | "down";
+  spinBlur?: boolean | { degrees?: number; frames?: number };
+  chromaticSplit?: boolean | { px?: number; frames?: number };
+  keyframes?: Array<{
+    t: number; // seconds from start of clip
+    scale?: number;
+    x?: number; // px offset
+    y?: number; // px offset
+    rotate?: number; // deg
+    blur?: number; // px
+    opacity?: number; // 0..1
+  }>;
+  shapeMask?: {
+    shape: "circle" | "ellipse" | "rect" | "linear_top" | "linear_bottom";
+    size?: number; // percentage 10..100
+    feather?: number; // percentage 0..45
+  };
   sfxCue?: string;
   shotcraftCamera?: ShotcraftCameraConfig;
   interactiveCursor?: InteractiveCursorConfig;
@@ -590,6 +638,31 @@ export interface VideoClipItem {
   particleBurst?: ParticleBurstConfig;
   markerHighlight?: MarkerHighlightConfig;
   audioVisualizer?: AudioVisualizerConfig;
+  transition?: SceneTransitionConfig;
+}
+
+export type ShotDirectorPreset =
+  | "establishing"
+  | "orbit"
+  | "dolly_in"
+  | "low_angle"
+  | "over_shoulder";
+
+export interface ThreeDSceneItem {
+  type: "three-d-scene";
+  start: number;
+  duration: number;
+  style3d?: "stickman" | "blocky" | "globe" | "studio";
+  cameraPreset?: ShotDirectorPreset;
+  coStar?: boolean;
+  accentColor?: string;
+  backgroundColor?: string;
+  badge?: string;
+  title?: string;
+  narration?: string;
+  subtitle?: string;
+  words?: Array<{ word: string; start: number; end: number }>;
+  highlightWords?: string[];
   transition?: SceneTransitionConfig;
 }
 
@@ -688,6 +761,7 @@ export type TimelineItem =
   | AnimatedSceneItem
   | MotionGraphicsSceneItem
   | PromoSceneItem
+  | ThreeDSceneItem
   | ImageClipItem
   | VideoClipItem
   | AudioItem
