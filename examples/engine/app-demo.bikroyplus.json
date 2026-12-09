@@ -1,0 +1,24 @@
+{
+  "template": "app-demo",
+  "brand": "BikroyPlus",
+  "accentColor": "#22C55E",
+  "sampleLabel": "নমুনা",
+  "duration": 10,
+  "payButtonText": "পেমেন্ট নিন",
+  "items": [
+    { "name": "চিনি ১ কেজি", "price": 120 },
+    { "name": "তেল ১ লিটার", "price": 190 },
+    { "name": "সাবান", "price": 45 }
+  ],
+  "taps": [
+    { "t": 1.5, "row": 0 },
+    { "t": 3.5, "row": 1 },
+    { "t": 5.5, "row": 2 }
+  ],
+  "payTap": 7.0,
+  "captions": [
+    { "start": 0, "end": 3.2, "text": "পণ্য ট্যাপ করুন" },
+    { "start": 3.2, "end": 6.8, "text": "মোট দাম নিজেই হিসাব হয় (নমুনা)" },
+    { "start": 6.8, "end": 10, "text": "এক ট্যাপে পেমেন্ট নিন" }
+  ]
+}

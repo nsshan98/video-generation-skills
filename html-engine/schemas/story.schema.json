@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "story",
+  "type": "object",
+  "required": ["template", "characters", "dialogue", "duration"],
+  "properties": {
+    "template": { "type": "string", "const": "story" },
+    "brand": { "type": "string", "default": "BikroyPlus" },
+    "duration": { "type": "number", "minimum": 1, "default": 20 },
+    "lighting": { "type": "string", "enum": ["day", "evening", "night"], "default": "night" },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "set"],
+        "properties": {
+          "start": { "type": "number" },
+          "end": { "type": "number" },
+          "set": { "type": "string", "enum": ["shop", "home", "office", "street", "classroom"] },
+          "lighting": { "type": "string", "enum": ["day", "evening", "night"], "default": "day" },
+          "label": { "type": "string" },
+          "titleCard": { "type": "string" },
+          "positions": {
+            "type": "object",
+            "additionalProperties": { "type": "number" }
+          }
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "shirt"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "skin": { "type": "string", "default": "#E0AC88" },
+          "shirt": { "type": "string" },
+          "x": { "type": "number", "default": 540 }
+        }
+      }
+    },
+    "dialogue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["who", "text"],
+        "properties": {
+          "id": { "type": "string" },
+          "who": { "type": "string" },
+          "start": { "type": ["number", "string"] },
+          "end": { "type": "number" },
+          "text": { "type": "string" },
+          "emotion": { "type": "string", "enum": ["neutral", "worried", "happy", "angry"], "default": "neutral" },
+          "prop": { "type": "string", "enum": ["none", "ledger", "phone", "laptop", "bag"] },
+          "pose": { "type": "string", "enum": ["down", "hold", "point", "head", "up"] }
+        }
+      }
+    },
+    "cta": { "type": "string", "default": "[আপনার CTA]" },
+    "voice": { "type": "object" }
+  }
+}

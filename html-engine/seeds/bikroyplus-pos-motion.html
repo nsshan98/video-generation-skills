@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BikroyPlus POS: motion প্রোটোটাইপ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap">
+<style>
+:root{--bg:#f3f1ea;--fg:#10211f;--mut:#5b6b68;--card:#fff;--line:#d9d5c8;--acc:#0f766e;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1517;--fg:#e8f1ef;--mut:#8aa19d;--card:#12262a;--line:#233a3e;--acc:#5eead4}}
+:root[data-theme="dark"]{--bg:#0a1517;--fg:#e8f1ef;--mut:#8aa19d;--card:#12262a;--line:#233a3e;--acc:#5eead4}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 16px/1.5 "Hind Siliguri","Noto Sans Bengali","Segoe UI",sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 14px 28px}
+h1{font-size:20px;margin:4px 0 2px}
+p.n{margin:0 0 12px;color:var(--mut);font-size:14px}
+.wrap{position:relative;width:min(100%,calc((100vh - 250px)*.5625 + 0px));min-width:260px;margin:0 auto;aspect-ratio:9/16;background:#06151a;border-radius:18px;overflow:hidden}
+.s{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;color:#fff}
+.bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 20% 12%,#12414a 0,transparent 60%),radial-gradient(800px 800px at 90% 80%,#3a2a0c 0,transparent 55%),#06151a}
+.dots{position:absolute;inset:-80px;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2px);background-size:80px 80px}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.a{position:absolute}
+#ph{left:220px;top:290px;width:640px;height:1210px;border-radius:70px;background:#f7f5ef;color:#10211f;border:10px solid #1d2f33;box-shadow:0 50px 120px rgba(0,0,0,.6)}
+.hd{left:0;top:0;width:100%;height:120px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-weight:700;font-size:38px;border-bottom:2px solid #e3dfd2}
+.bd{font-size:24px;background:#fde7b0;color:#6b4a00;border-radius:20px;padding:2px 16px;font-weight:700}
+.lb{left:40px;font-size:26px;color:#6b7a77;font-weight:700}
+.r{left:30px;width:570px;height:92px;border-radius:24px;background:#fff;border:2px solid #e3dfd2;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:32px;font-weight:700}
+.r b{color:#0f766e}
+.r.on{background:#e6f7f2;border-color:#0f766e}
+.c{left:40px;width:550px;height:56px;display:flex;justify-content:space-between;font-size:30px;opacity:0;border-bottom:2px dashed #d9d5c8}
+#tb{left:30px;top:862px;width:570px;height:130px;border-radius:30px;background:#10211f;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;transform-origin:50% 50%}
+#tot{font-size:64px;font-weight:700;color:#fbbf24}
+#pay{left:30px;top:1030px;width:570px;height:104px;border-radius:30px;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700}
+#spot{border-radius:34px;box-shadow:0 0 0 3000px rgba(3,10,12,.66);opacity:0;pointer-events:none}
+#co{left:0;top:0;width:1080px;height:1920px;pointer-events:none;overflow:visible}
+#chip{left:600px;top:1060px;background:#fbbf24;color:#2b1d00;font-weight:700;font-size:36px;border-radius:40px;padding:6px 30px;opacity:0;white-space:nowrap}
+#cur{width:56px;height:56px;left:0;top:0;opacity:0}
+.rp{width:140px;height:140px;border-radius:50%;border:6px solid #fbbf24;opacity:0;margin:-70px 0 0 -70px}
+.fl{font-size:44px;font-weight:700;color:#0f766e;opacity:0;white-space:nowrap;text-shadow:0 2px 0 #fff}
+.p{width:16px;height:16px;border-radius:4px;opacity:0}
+#ttl{left:60px;top:90px;width:960px;text-align:center;font-size:70px;font-weight:700;line-height:1.15}
+#sub{left:60px;top:240px;width:960px;text-align:center;font-size:32px;color:#9fc3bf}
+#cap{left:0;top:1640px;width:1080px;display:flex;justify-content:center}
+#cap span{background:rgba(6,21,26,.82);border:2px solid rgba(255,255,255,.14);border-radius:60px;padding:14px 44px;font-size:58px;font-weight:700;opacity:0;white-space:nowrap}
+#cap i{font-style:normal;color:#8fa7a4}#cap i.h{color:#06151a;background:#fbbf24;border-radius:14px;padding:0 10px}#cap i.d{color:#fff}
+#go{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,10,12,.35);border:0;cursor:pointer;z-index:5}
+#go span{width:110px;height:110px;border-radius:50%;background:#fbbf24;color:#2b1d00;display:flex;align-items:center;justify-content:center;font-size:44px;padding-left:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.ctl button,.ctl select{font:inherit;font-size:15px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
+.ctl button:focus-visible,.ctl select:focus-visible,#sc:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#sc{flex:1 1 140px;min-width:120px;accent-color:var(--acc);min-height:44px}
+.tg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:15px}
+.tg label{display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}
+.tm{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;min-width:84px}
+</style>
+</head>
+<body>
+<main>
+<h1>POS scene: ইন্টারেক্টিভ অনুভূতির প্রোটোটাইপ</h1>
+<p class="n">ইফেক্টগুলো একটা একটা করে বন্ধ করে দেখুন কোনটা কতটা পার্থক্য আনে। সব ডেটা নমুনা।</p>
+<div class="wrap" id="wrap"><div class="s" id="st">
+<div class="bg"></div><div class="dots" id="dots"></div>
+<div class="a" id="ttl">ট্যাপ করুন, হিসাব হয়ে যাক</div><div class="a" id="sub">POS বিলিং · নমুনা ডেটা</div>
+<div id="cam">
+<div class="a" id="ph">
+<div class="a hd"><span>BikroyPlus</span><span class="bd">নমুনা</span></div>
+<div class="a lb" style="top:134px">পণ্য</div>
+<div class="a r" id="r0" style="top:170px"><span>চিনি ১ কেজি</span><b>৳১২০</b></div>
+<div class="a r" id="r1" style="top:274px"><span>সয়াবিন তেল ১ লিটার</span><b>৳১৯০</b></div>
+<div class="a r" id="r2" style="top:378px"><span>সাবান</span><b>৳৪৫</b></div>
+<div class="a r" id="r3" style="top:482px"><span>মসুর ডাল ১ কেজি</span><b>৳১১০</b></div>
+<div class="a lb" style="top:592px">কার্ট</div>
+<div class="a c" id="c0" style="top:640px"><span>চিনি ১ কেজি</span><b>৳১২০</b></div>
+<div class="a c" id="c1" style="top:704px"><span>সয়াবিন তেল ১ লিটার</span><b>৳১৯০</b></div>
+<div class="a c" id="c2" style="top:768px"><span>সাবান</span><b>৳৪৫</b></div>
+<div class="a" id="tb"><span>মোট</span><span id="tot">৳০</span></div>
+<div class="a" id="pay">পেমেন্ট নিন</div>
+</div>
+<div class="a" id="spot"></div>
+<svg class="a" id="co" viewBox="0 0 1080 1920"><rect id="cp" x="210" y="1135" width="660" height="160" rx="50" fill="none" stroke="#fbbf24" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+<div class="a" id="chip">নিজে নিজে হিসাব</div>
+<div id="fx"></div>
+<svg class="a" id="cur" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L9.5 19z" fill="#fff" stroke="#10211f" stroke-width="1.5" stroke-linejoin="round"/></svg>
+</div>
+<div class="a" id="cap"><span id="cp1"></span></div>
+</div>
+<button id="go" aria-label="চালান"><span>▶</span></button></div>
+<div class="ctl">
+<button id="pl" type="button">▶ চালান</button><button id="rp" type="button">↺ আবার</button>
+<input id="sc" type="range" min="0" max="9.6" step="0.01" value="2.1" aria-label="সময়">
+<span class="tm" id="tm">০.০ / ৯.৬ সে</span>
+<select id="sp" aria-label="গতি"><option value="0.5">০.৫×</option><option value="1" selected>১×</option></select>
+</div>
+<div class="tg">
+<label><input type="checkbox" id="tz" checked> ফোকাস-জুম</label>
+<label><input type="checkbox" id="ts" checked> স্পটলাইট</label>
+<label><input type="checkbox" id="tc" checked> কলআউট</label>
+<label><input type="checkbox" id="tf" checked> ভাসা-সংখ্যা ও কণা</label>
+<label><input type="checkbox" id="ta" checked> শব্দ</label>
+</div>
+</main>
+<script>
+const D=9.6,$=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},sg=(t,a,b)=>sm((t-a)/(b-a)),bn=n=>String(Math.round(n)).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]),bk=x=>{x=cl(x);return 1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2)};
+const taps=[{t:1.7,x:700,y:506,p:120,r:0},{t:3.0,x:700,y:610,p:190,r:1},{t:3.8,x:700,y:714,p:45,r:2}],PAY={t:6.9,x:540,y:1370};
+const cam=[[0,540,960,1],[1,540,900,1.08],[1.5,590,540,1.5],[2.6,590,600,1.5],[3.4,590,680,1.5],[4.2,590,730,1.45],[4.7,560,1180,1.5],[6,560,1200,1.45],[6.6,540,1260,1.25],[7.4,540,1300,1.2],[8.6,540,960,1],[9.6,540,960,1]];
+const spots=[[1.5,2.3,[250,436,620,92]],[2.9,3.6,[250,540,620,92]],[3.7,4.3,[250,644,620,92]],[4.9,6.3,[250,1130,620,130]],[6.7,7.3,[250,1310,620,104]]];
+const wp=[[0.7,900,1480],[1.7,700,506],[1.95,700,506],[3,700,610],[3.15,700,610],[3.8,700,714],[3.95,700,714],[5,800,1190],[6,800,1190],[6.8,560,1370],[7.2,560,1370]];
+const words=[[.9,1.3,"পণ্য",0],[1.3,1.8,"ট্যাপ",0],[1.8,2.4,"করুন,",0],[4,4.4,"মোট",1],[4.4,4.8,"দাম",1],[4.8,5.2,"নিজে",1],[5.2,5.6,"নিজে",1],[5.6,6.1,"হিসাব",1],[6.1,6.5,"হয়ে",1],[6.5,7.2,"যায়।",1]];
+const segs=[[.8,3.2],[3.9,7.5]];
+const fx=$("fx");let h="";
+for(let i=0;i<4;i++)h+=`<div class="a rp" id="rp${i}"></div>`;
+for(let i=0;i<3;i++)h+=`<div class="a fl" id="fl${i}">+৳${bn(taps[i].p)}</div>`;
+const cols=["#fbbf24","#34d399","#60a5fa","#f472b6","#fff"];
+for(let i=0;i<28;i++)h+=`<div class="a p" id="pt${i}" style="background:${cols[i%5]}"></div>`;
+fx.innerHTML=h;
+const cap=$("cp1");
+function render(t){
+ const on=i=>$(i).checked;
+ let k=0;while(k<cam.length-2&&t>=cam[k+1][0])k++;
+ const a=cam[k],b=cam[k+1],u=sm((t-a[0])/(b[0]-a[0]));
+ let cx=a[1]+(b[1]-a[1])*u,cy=a[2]+(b[2]-a[2])*u,s=a[3]+(b[3]-a[3])*u;
+ if(!on("tz")){cx=540;cy=960;s=1}
+ $("cam").style.transform=`translate(${540-cx*s}px,${960-cy*s}px) scale(${s})`;
+ $("dots").style.transform=`translate(${-(t*18)%80}px,${-(t*10)%80}px)`;
+ const pe=sg(t,0,.8),sh=t>6.95&&t<7.5?Math.sin((t-6.95)*70)*9*(1-(t-6.95)/.55):0;
+ $("ph").style.opacity=pe;$("ph").style.transform=`translate(${sh}px,${(1-pe)*90}px)`;
+ $("ttl").style.opacity=sg(t,.1,.6)*(1-sg(t,1.1,1.6));$("sub").style.opacity=$("ttl").style.opacity;
+ let tot=0,bump=0;
+ taps.forEach((p,i)=>{
+  const d=t-p.t,r=$("r"+p.r),c=$("c"+i);
+  r.className="a r"+(t>=p.t?" on":"");
+  r.style.transform=d>0&&d<.25?"scale(.96)":"none";
+  const q=sg(t,p.t+.05,p.t+.4);c.style.opacity=q;c.style.transform=`translateX(${(1-q)*60}px)`;
+  tot+=p.p*sg(t,p.t+.1,p.t+.6);
+  if(t>p.t+.1)bump=Math.max(bump,Math.exp(-(t-p.t-.1)*7));
+  const f=$("fl"+i),e=t-p.t-.1,fo=on("tf")&&e>0&&e<1;
+  f.style.opacity=fo?1-e:0;f.style.left=(p.x+90)+"px";f.style.top=(p.y-40-110*e)+"px";
+  const rp=$("rp"+i),rr=d>0&&d<.6;rp.style.opacity=rr?.7*(1-d/.6):0;rp.style.left=p.x+"px";rp.style.top=p.y+"px";rp.style.transform=`scale(${.2+(d/.6)*1.6})`;
+ });
+ $("tot").textContent="৳"+bn(tot);$("tb").style.transform=`scale(${1+.07*bump})`;
+ const pd=t-PAY.t,pr=$("rp3");pr.style.opacity=pd>0&&pd<.6?.7*(1-pd/.6):0;pr.style.left=PAY.x+"px";pr.style.top=PAY.y+"px";pr.style.transform=`scale(${.2+(pd/.6)*1.6})`;
+ const pay=$("pay"),paid=t>=PAY.t+.05;
+ pay.textContent=paid?"✓ পেমেন্ট সম্পন্ন":"পেমেন্ট নিন";pay.style.background=paid?"#16a34a":"#0f766e";
+ pay.style.transform=pd>0&&pd<.2?"scale(.95)":(t>5.9&&t<PAY.t?`scale(${1+.03*Math.sin((t-5.9)*10)})`:"none");
+ let best=0,bt=spots[0][2];
+ spots.forEach(z=>{const w=sg(t,z[0],z[0]+.25)*(1-sg(t,z[1]-.25,z[1]));if(w>best){best=w;bt=z[2]}});
+ const sp=$("spot");sp.style.opacity=on("ts")?best:0;sp.style.left=bt[0]+"px";sp.style.top=bt[1]+"px";sp.style.width=bt[2]+"px";sp.style.height=bt[3]+"px";
+ const co=on("tc");$("cp").style.strokeDashoffset=1-sg(t,5,5.7);$("cp").style.opacity=co&&t>5&&t<6.5?1:0;
+ const ch=$("chip");ch.style.opacity=co&&t>5.5&&t<6.5?1:0;ch.style.transform=`scale(${bk((t-5.5)/.35)})`;
+ for(let i=0;i<28;i++){const e=document.getElementById("pt"+i),tau=t-6.95,an=i*2.399,v=280+(i*37)%260;
+  const ok=on("tf")&&tau>0&&tau<1.2;e.style.opacity=ok?1-tau/1.2:0;
+  e.style.left=(PAY.x+Math.cos(an)*v*tau)+"px";e.style.top=(PAY.y+Math.sin(an)*v*tau+520*tau*tau)+"px";e.style.transform=`rotate(${i*40+tau*400}deg)`}
+ const cu=$("cur");let ci=-1;for(let i=0;i<wp.length-1;i++)if(t>=wp[i][0]&&t<wp[i+1][0])ci=i;
+ if(ci<0){cu.style.opacity=0}else{
+  const p0=wp[ci],p1=wp[ci+1],w=sm((t-p0[0])/(p1[0]-p0[0])),mx=(p0[1]+p1[1])/2-(p1[2]-p0[2])*.18,my=(p0[2]+p1[2])/2+(p1[1]-p0[1])*.18;
+  const x=(1-w)*(1-w)*p0[1]+2*(1-w)*w*mx+w*w*p1[1],y=(1-w)*(1-w)*p0[2]+2*(1-w)*w*my+w*w*p1[2];
+  const near=[...taps.map(p=>p.t),PAY.t].some(z=>t>z&&t<z+.15);
+  cu.style.opacity=sg(t,.7,.95)*(1-sg(t,7,7.2));cu.style.transform=`translate(${x}px,${y}px) scale(${near?.8:1})`}
+ let seg=-1;segs.forEach((z,i)=>{if(t>=z[0]&&t<=z[1])seg=i});
+ if(seg<0){cap.style.opacity=0}else{cap.style.opacity=sg(t,segs[seg][0],segs[seg][0]+.2);
+  cap.innerHTML=words.filter(w=>w[3]===seg).map(w=>`<i class="${t>=w[0]&&t<w[1]?"h":t>=w[1]?"d":""}">${w[2]}</i>`).join(" ")}
+ $("tm").textContent=bn(t*10)/10+"";
+}
+const ev=[];const E=(t,k)=>ev.push({t,k});
+E(1.25,"w");E(4.3,"w");E(6.4,"w");E(5.5,"p");E(7,"m");
+taps.forEach(p=>{E(p.t,"c");[.12,.2,.28,.36,.44].forEach(d=>E(p.t+d,"k"))});E(PAY.t,"c");
+let ac,nb;
+function A(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();nb=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state==="suspended")ac.resume();return ac}
+function env(g,v,d){const n=A().currentTime;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d)}
+function osc(f,v,d,delay=0){const c=A(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);const n=c.currentTime+delay;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.start(n);o.stop(n+d+.02)}
+function noise(f0,f1,v,d){const c=A(),s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();s.buffer=nb;b.type="bandpass";b.Q.value=1.2;const n=c.currentTime;b.frequency.setValueAtTime(f0,n);b.frequency.exponentialRampToValueAtTime(f1,n+d);s.connect(b);b.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+d*.4);g.gain.exponentialRampToValueAtTime(.001,n+d);s.start();s.stop(n+d+.05)}
+const snd={c(){noise(3000,5000,.5,.05);osc(1100,.15,.05)},k(){osc(1700,.07,.03)},w(){noise(300,2600,.35,.4)},p(){osc(620,.12,.09);osc(930,.1,.09,.05)},m(){osc(784,.16,.5);osc(1175,.14,.6,.08)}};
+let t=2.1,pv=t,play=false,spd=1,lt=0;
+const pl=$("pl"),go=$("go"),sc=$("sc");
+function ui(){pl.textContent=play?"❚❚ থামান":"▶ চালান";go.style.display=play||t>.2&&!first?"none":"flex"}
+let first=true;
+function start(){if(t>=D-.01)t=0;play=true;first=false;if($("ta").checked)A();pv=t;ui()}
+pl.onclick=()=>{play?(play=false,ui()):start()};go.onclick=start;
+$("rp").onclick=()=>{t=0;pv=0;start()};
+sc.oninput=()=>{t=+sc.value;pv=t;first=false;ui()};
+$("sp").onchange=e=>spd=+e.target.value;
+function loop(n){const dt=Math.min(.1,(n-lt)/1e3);lt=n;
+ if(play){pv=t;t+=dt*spd;if(t>=D){t=D;play=false;ui()}
+  if($("ta").checked)ev.forEach(e=>{if(e.t>pv&&e.t<=t)snd[e.k]()})}
+ render(t);sc.value=t;requestAnimationFrame(loop)}
+function fit(){const w=$("wrap").clientWidth;$("st").style.transform=`scale(${w/1080})`}
+new ResizeObserver(fit).observe($("wrap"));fit();ui();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

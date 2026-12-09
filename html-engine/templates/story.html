@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Story</title>
+  <style>
+    :root {
+      --bg: hsl(189 38% 7%);
+      --fg: hsl(168 27% 93%);
+      --mut: hsl(170 12% 58%);
+      --card: hsl(190 40% 12%);
+      --line: hsl(189 28% 19%);
+      --acc: hsl(171 77% 64%);
+      --cap-bg: rgba(6, 21, 26, .92);
+      --cap-fg: hsl(210 40% 98%);
+      --cap-dim: hsl(173 22% 78%);
+      --cap-hi-bg: hsl(43 96% 56%);
+      --cap-hi-fg: hsl(195 63% 6%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 500 16px/1.5 "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 4px 0 2px;
+    }
+
+    p.n {
+      margin: 0 0 12px;
+      color: var(--mut);
+      font-size: 14px;
+    }
+
+    .wrap {
+      position: relative;
+      width: min(100%, calc((100vh - 270px) * .5625));
+      min-width: 260px;
+      margin: 0 auto;
+      aspect-ratio: 9/16;
+      background: rgb(6, 21, 26);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    body.export-mode main {
+      max-width: none;
+      padding: 0;
+    }
+
+    body.export-mode h1,
+    body.export-mode p.n,
+    body.export-mode .ctl,
+    body.export-mode .tg,
+    body.export-mode #go {
+      display: none !important;
+    }
+
+    body.export-mode .wrap {
+      width: 1080px;
+      height: 1920px;
+      border-radius: 0;
+      margin: 0;
+    }
+
+    .s {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 0 0;
+      overflow: hidden;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+      color: rgb(255, 255, 255);
+      background: rgb(26, 21, 16);
+      font-size: 28px;
+    }
+
+    .a {
+      position: absolute;
+      font-size: 28px;
+    }
+
+    #cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 0 0;
+      font-size: 28px;
+    }
+
+    .ch {
+      width: 480px;
+      height: 624px;
+      top: 740px;
+    }
+
+    .ch svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    #lite {
+      inset: 0;
+      background: rgb(10, 16, 48);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #card {
+      inset: 0;
+      background: rgb(4, 8, 12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 86px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      text-align: center;
+      padding: 0 80px;
+      z-index: 3;
+    }
+
+    #bb {
+      width: 800px;
+      background: rgb(255, 255, 255);
+      color: rgb(16, 33, 31);
+      border-radius: 44px;
+      padding: 22px 40px;
+      font-size: 50px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      opacity: 0;
+      top: 450px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+    }
+
+    #bb i {
+      font-style: normal;
+      color: rgb(154, 168, 165);
+    }
+
+    #bb i.h {
+      color: rgb(180, 83, 9);
+    }
+
+    #bb i.d {
+      color: rgb(16, 33, 31);
+    }
+
+    #tl {
+      width: 34px;
+      height: 34px;
+      background: rgb(255, 255, 255);
+      transform: rotate(45deg);
+      bottom: -14px;
+    }
+
+    #speakerTag {
+      font-size: 26px;
+      font-weight: 700;
+      color: rgb(15, 118, 110);
+      margin-bottom: 4px;
+    }
+
+    #chip {
+      left: 50px;
+      top: 60px;
+      background: rgba(6, 21, 26, .92);
+      color: rgb(248, 250, 252);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 40px;
+      padding: 6px 28px;
+      font-size: 36px;
+      font-weight: 700;
+    }
+
+    #cap {
+      left: 40px;
+      top: 1620px;
+      width: 1000px;
+      display: flex;
+      justify-content: center;
+      padding: 0 20px;
+    }
+
+    #cap span {
+      background: var(--cap-bg);
+      color: var(--cap-fg);
+      border: 2px solid rgba(255, 255, 255, .14);
+      border-radius: 44px;
+      padding: 14px 36px;
+      font-size: 44px;
+      font-weight: 700;
+      opacity: 0;
+      max-width: 960px;
+      text-align: center;
+      line-height: 1.58;
+    }
+
+    #cap i {
+      font-style: normal;
+      color: var(--cap-dim);
+    }
+
+    #cap i.h {
+      color: var(--cap-hi-fg);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    #cap i.d {
+      color: var(--cap-fg);
+    }
+
+    #cta {
+      left: 40px;
+      top: 1520px;
+      width: 1000px;
+      text-align: center;
+      opacity: 0;
+      padding: 0 20px;
+    }
+
+    #cta b {
+      font-size: 78px;
+      margin-right: 20px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, .6);
+    }
+
+    #cta u {
+      display: inline-block;
+      text-decoration: none;
+      background: rgb(251, 191, 36);
+      color: rgb(43, 29, 0);
+      font-weight: 700;
+      font-size: 42px;
+      border-radius: 50px;
+      padding: 8px 38px;
+    }
+
+    .p {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #go {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(3, 10, 12, .35);
+      border: 0;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    #go span {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgb(251, 191, 36);
+      color: rgb(43, 29, 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      padding-left: 8px;
+    }
+
+    .ctl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .ctl button,
+    .ctl select {
+      font: inherit;
+      font-size: 15px;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 14px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    #sc {
+      flex: 1 1 140px;
+      min-width: 120px;
+      accent-color: var(--acc);
+      min-height: 44px;
+    }
+
+    .tg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 6px;
+      font-size: 15px;
+    }
+
+    .tg label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .tm {
+      font-variant-numeric: tabular-nums;
+      color: var(--mut);
+      font-size: 14px;
+      min-width: 84px;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>মাল্টি-সিন গল্পের ভিডিও</h1>
+    <p class="n">গল্প অনুযায়ী আলাদা সেট (দোকান, বাসা, অফিস, রাস্তা, ক্লাসরুম), দিন-রাত আলো, টাইটেল কার্ড ও প্রপ
+      পরিবর্তন।</p>
+    <div class="wrap" id="wrap">
+      <div class="s" id="stage">
+        <svg id="dbgSvg" viewBox="0 0 1080 1920"
+          style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;"></svg>
+        <div id="cam">
+          <svg class="a" id="bg" style="left:-200px;top:-120px" width="1480" height="2160"
+            viewBox="-200 -120 1480 2160"></svg>
+          <svg id="genStage" viewBox="0 0 1080 1920"
+            style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;"></svg>
+          <div id="chs"></div>
+          <svg class="a" id="fg" style="left:-200px;top:0" width="1480" height="2160" viewBox="-200 0 1480 2160"></svg>
+        </div>
+        <div class="a" id="lite"></div>
+        <div class="a" id="chip"></div>
+        <svg id="genDlg" viewBox="0 0 1080 1920"
+          style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;"></svg>
+        <div class="a" id="bb">
+          <div id="speakerTag"></div>
+          <div class="a" id="tl"></div><span id="bt"></span>
+        </div>
+        <div class="a" id="fx"></div>
+        <div class="a" id="cap"><span id="cp1"></span></div>
+        <svg id="genCta" viewBox="0 0 1080 1920"
+          style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;"></svg>
+        <div class="a" id="cta"><b id="ctaBrand"></b><u id="ctaBtn"></u></div>
+        <div class="a" id="card"></div>
+      </div>
+      <button id="go" aria-label="চালান"><span>▶</span></button>
+    </div>
+    <div class="ctl">
+      <button id="pl" type="button">▶ চালান</button>
+      <button id="rp" type="button">↺ আবার</button>
+      <input id="sc" type="range" min="0" max="20" step="0.01" value="0" aria-label="সময়" />
+      <span class="tm" id="tm">০.০ সে</span>
+      <select id="sp" aria-label="গতি">
+        <option value="0.5">০.৫×</option>
+        <option value="1" selected>১×</option>
+      </select>
+    </div>
+    <div class="tg">
+      <label><input type="checkbox" id="tz" checked /> ক্যামেরা নড়াচড়া</label>
+      <label><input type="checkbox" id="ta" checked /> শব্দ</label>
+    </div>
+  </main>
+  <script type="module">
+    import {
+      seg, clamp, backOut, bnFloat, splitWords, renderWordSpans,
+      buildParticlesHtml, updateParticles, mountEngine, designTime, mixColor, renderDesignBgSvg,
+      inkFor, ensureContrast, surfaceContrastBg
+    } from "../core/engine.js";
+
+    const D_CFG = window.__DESIGN || null;
+    const R_CFG = window.__RENDERERS || null;
+    const S = window.__SCRIPT;
+    if (D_CFG && R_CFG) {
+      document.getElementById("bb").style.display = "none";
+      document.getElementById("cta").style.display = "none";
+      const st = document.getElementById("stage");
+      const pal = D_CFG.palette;
+      st.style.fontFamily = `'${D_CFG.typography.bodyFont}', 'Hind Siliguri', sans-serif`;
+      const capSpan = document.getElementById("cp1");
+      const cForm = D_CFG.composition.caption.form;
+      let capBg = "rgb(6,21,26)";
+      if (cForm === "tape") { capBg = surfaceContrastBg(pal.acc[1]); capSpan.style.borderRadius = "8px"; capSpan.style.transform = "rotate(-1.5deg)"; }
+      else if (cForm === "outline") { capBg = "rgb(19,18,26)"; capSpan.style.background = "rgb(19,18,26)"; capSpan.style.border = "none"; }
+      else if (cForm === "band") { capBg = surfaceContrastBg(pal.acc[0]); capSpan.style.borderRadius = "14px"; capSpan.style.width = "100%"; }
+      const capFg = inkFor(capBg);
+      const capDim = ensureContrast(mixColor(capFg, capBg, 0.12), capBg, 5.4);
+      const capHiFg = ensureContrast(pal.acc[1] === capBg ? pal.acc[0] : pal.acc[1], capBg, 5.2);
+      if (cForm !== "outline") st.style.setProperty("--cap-bg", capBg);
+      st.style.setProperty("--cap-fg", capFg);
+      st.style.setProperty("--cap-dim", capDim);
+      st.style.setProperty("--cap-hi-fg", capHiFg);
+    }
+    const D = S.duration || 20;
+    const chars = S.characters || [];
+    const scenes = (S.scenes && S.scenes.length)
+      ? S.scenes
+      : [{ start: 0, end: D, set: "shop", lighting: S.lighting || "night", label: S.lighting === "day" ? "সকাল ১০:০০" : "রাত ১০:০০" }];
+    const lines = (S.dialogue || []).map((l) => ({
+      ...l,
+      words: splitWords(l.text, l.start, l.end),
+    }));
+
+    document.getElementById("ctaBrand").textContent = S.brand || "BikroyPlus";
+    document.getElementById("ctaBtn").textContent = S.cta || "[আপনার CTA]";
+
+    const skyFill = (lt) => (lt === "day" ? (D_CFG ? mixColor("rgb(125,211,252)", D_CFG.palette.acc[0], 0.25) : "rgb(125,211,252)") : lt === "evening" ? "rgb(251,146,60)" : (D_CFG ? mixColor("rgb(11,26,58)", D_CFG.palette.bg, 0.35) : "rgb(11,26,58)"));
+    const wallTint = (hex) => (D_CFG ? mixColor(hex, D_CFG.palette.bg, 0.35) : hex);
+
+    function buildSetSvg(setName, lt) {
+      const sky = skyFill(lt);
+      if (setName === "home") {
+        const bg = `
+          <defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wallTint("rgb(71,85,105)")}"/><stop offset="1" stop-color="${wallTint("rgb(30,41,59)")}"/></linearGradient></defs>
+          <rect x="-200" y="-120" width="1480" height="2160" fill="url(#wl)"/>
+          <rect x="70" y="180" width="380" height="280" rx="16" fill="${sky}" stroke="rgb(51,65,85)" stroke-width="14"/>
+          <line x1="260" y1="180" x2="260" y2="460" stroke="rgb(51,65,85)" stroke-width="10"/>
+          <line x1="70" y1="320" x2="450" y2="320" stroke="rgb(51,65,85)" stroke-width="10"/>
+          <rect x="590" y="210" width="340" height="240" rx="12" fill="rgb(248,250,252)" stroke="rgb(146,64,14)" stroke-width="14"/>
+          <circle cx="710" cy="310" r="38" fill="rgb(251,191,36)"/><path d="M620 420 L730 330 L820 400 L900 350 L910 420 Z" fill="rgb(15,118,110)"/>
+          <line x1="540" y1="0" x2="540" y2="110" stroke="rgb(30,41,59)" stroke-width="6"/>
+          <circle id="gl" cx="540" cy="150" r="180" fill="rgb(253,230,138)" opacity="${lt === "day" ? 0.1 : 0.32}"/>
+          <path d="M460 150 L620 150 L585 110 L495 110Z" fill="rgb(245,158,11)"/>`;
+        const fg = `
+          <rect x="-200" y="1340" width="1480" height="36" fill="rgb(146,64,14)"/>
+          <rect x="-200" y="1376" width="1480" height="784" fill="rgb(30,20,12)"/>
+          <rect x="860" y="1270" width="60" height="70" rx="10" fill="rgb(248,250,252)"/>
+          <rect x="920" y="1285" width="16" height="36" rx="6" fill="none" stroke="rgb(248,250,252)" stroke-width="6"/>`;
+        return { bg, fg };
+      }
+      if (setName === "office") {
+        const bg = `
+          <defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wallTint("rgb(30,41,59)")}"/><stop offset="1" stop-color="${wallTint("rgb(15,23,42)")}"/></linearGradient></defs>
+          <rect x="-200" y="-120" width="1480" height="2160" fill="url(#wl)"/>
+          <rect x="580" y="120" width="440" height="460" rx="14" fill="${sky}" stroke="rgb(71,85,105)" stroke-width="14"/>
+          <rect x="640" y="380" width="70" height="200" fill="rgb(51,65,85)"/><rect x="740" y="310" width="90" height="270" fill="rgb(30,41,59)"/><rect x="860" y="420" width="80" height="160" fill="rgb(51,65,85)"/>
+          <rect x="60" y="200" width="440" height="290" rx="12" fill="rgb(248,250,252)" stroke="rgb(100,116,139)" stroke-width="10"/>
+          <path d="M100 420 L180 370 L270 390 L380 280 L450 240" fill="none" stroke="rgb(15,118,110)" stroke-width="10" stroke-linecap="round"/>
+          <circle id="gl" cx="540" cy="140" r="170" fill="rgb(224,242,254)" opacity="0.16"/>`;
+        const fg = `
+          <rect x="-200" y="1340" width="1480" height="34" fill="rgb(71,85,105)"/>
+          <rect x="-200" y="1374" width="1480" height="786" fill="rgb(15,23,42)"/>
+          <rect x="100" y="1260" width="150" height="80" rx="8" fill="rgb(203,213,225)"/>
+          <rect x="90" y="1332" width="170" height="10" rx="4" fill="rgb(100,116,139)"/>`;
+        return { bg, fg };
+      }
+      if (setName === "street") {
+        const bg = `
+          <rect x="-200" y="-120" width="1480" height="1500" fill="${sky}"/>
+          ${lt === "night" ? '<circle cx="880" cy="190" r="54" fill="rgb(254,240,138)"/><circle cx="180" cy="140" r="5" fill="rgb(255,255,255)"/><circle cx="420" cy="210" r="4" fill="rgb(255,255,255)"/><circle cx="690" cy="120" r="5" fill="rgb(255,255,255)"/>' : '<circle cx="860" cy="210" r="64" fill="rgb(253,224,71)" opacity="0.9"/>'}
+          <rect x="-120" y="680" width="240" height="660" fill="rgb(51,65,85)"/><rect x="140" y="560" width="260" height="780" fill="rgb(30,41,59)"/>
+          <rect x="430" y="740" width="220" height="600" fill="rgb(71,85,105)"/><rect x="680" y="600" width="280" height="740" fill="rgb(30,41,59)"/>
+          <rect x="980" y="710" width="240" height="630" fill="rgb(51,65,85)"/>
+          <rect x="525" y="420" width="16" height="920" fill="rgb(15,23,42)"/>
+          <circle id="gl" cx="533" cy="420" r="160" fill="rgb(253,230,138)" opacity="${lt === "day" ? 0.1 : 0.4}"/>
+          <circle cx="533" cy="420" r="26" fill="rgb(251,191,36)"/>`;
+        const fg = `
+          <rect x="-200" y="1340" width="1480" height="90" fill="rgb(100,116,139)"/>
+          <rect x="-200" y="1430" width="1480" height="730" fill="rgb(30,41,59)"/>
+          <rect x="40" y="1540" width="180" height="22" rx="8" fill="rgb(251,191,36)" opacity="0.7"/>
+          <rect x="440" y="1540" width="180" height="22" rx="8" fill="rgb(251,191,36)" opacity="0.7"/>
+          <rect x="840" y="1540" width="180" height="22" rx="8" fill="rgb(251,191,36)" opacity="0.7"/>`;
+        return { bg, fg };
+      }
+      if (setName === "market-stall") {
+        const c0 = D_CFG ? D_CFG.palette.acc[0] : "rgb(220,38,38)";
+        const c1 = D_CFG ? D_CFG.palette.acc[1] : "rgb(251,191,36)";
+        const bg = `
+          <rect x="-200" y="-120" width="1480" height="2160" fill="${sky}"/>
+          <rect x="-200" y="120" width="1480" height="190" fill="${c0}"/>
+          ${Array.from({ length: 10 }, (_, i) => `<rect x="${-200 + i * 160}" y="120" width="80" height="190" fill="${c1}" opacity="0.88"/>`).join("")}
+          <rect x="60" y="310" width="24" height="1050" fill="rgb(120,53,15)"/>
+          <rect x="996" y="310" width="24" height="1050" fill="rgb(120,53,15)"/>
+          <circle id="gl" cx="540" cy="360" r="180" fill="rgb(253,230,138)" opacity="0.28"/>`;
+        const fg = `
+          <rect x="-200" y="1340" width="1480" height="44" fill="rgb(146,64,14)"/>
+          <rect x="-200" y="1384" width="1480" height="776" fill="rgb(41,26,14)"/>
+          <rect x="120" y="1230" width="140" height="110" rx="12" fill="${c1}"/>
+          <rect x="820" y="1240" width="140" height="100" rx="12" fill="${c0}"/>`;
+        return { bg, fg };
+      }
+      if (setName === "bus-stop") {
+        const c0 = D_CFG ? D_CFG.palette.acc[0] : "rgb(14,116,144)";
+        const c1 = D_CFG ? D_CFG.palette.acc[1] : "rgb(251,191,36)";
+        const bg = `
+          <rect x="-200" y="-120" width="1480" height="1500" fill="${sky}"/>
+          <rect x="80" y="260" width="920" height="40" rx="12" fill="${c0}"/>
+          <rect x="120" y="300" width="22" height="1040" fill="rgb(71,85,105)"/>
+          <rect x="938" y="300" width="22" height="1040" fill="rgb(71,85,105)"/>
+          <rect x="160" y="340" width="760" height="440" rx="10" fill="rgba(255,255,255,0.12)" stroke="${c1}" stroke-width="6"/>
+          <circle cx="950" cy="210" r="46" fill="${c1}"/>
+          <circle id="gl" cx="540" cy="280" r="170" fill="rgb(253,230,138)" opacity="0.24"/>`;
+        const fg = `
+          <rect x="-200" y="1340" width="1480" height="90" fill="rgb(100,116,139)"/>
+          <rect x="-200" y="1430" width="1480" height="730" fill="rgb(30,41,59)"/>
+          <rect x="340" y="1250" width="400" height="32" rx="8" fill="${c0}"/>`;
+        return { bg, fg };
+      }
+      if (setName === "classroom") {
+        const bg = `
+          <defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(120,113,108)"/><stop offset="1" stop-color="rgb(68,64,60)"/></linearGradient></defs>
+          <rect x="-200" y="-120" width="1480" height="2160" fill="url(#wl)"/>
+          <rect x="90" y="210" width="900" height="440" rx="16" fill="rgb(20,83,45)" stroke="rgb(120,53,15)" stroke-width="18"/>
+          <path d="M160 320 H440 M160 390 H620 M160 460 H360" stroke="rgb(231,229,228)" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+          <circle id="gl" cx="540" cy="120" r="180" fill="rgb(254,243,199)" opacity="0.22"/>`;
+        const fg = `
+          <rect x="-200" y="1340" width="1480" height="36" fill="rgb(161,98,7)"/>
+          <rect x="-200" y="1376" width="1480" height="784" fill="rgb(69,26,3)"/>`;
+        return { bg, fg };
+      }
+      // Default: "shop"
+      const cols = ["rgb(239,68,68)", "rgb(251,191,36)", "rgb(52,211,153)", "rgb(96,165,250)", "rgb(244,114,182)", "rgb(251,146,60)", "rgb(167,139,250)"];
+      let sh = "";
+      [300, 540, 780, 1020, 1260].forEach((y, r) => {
+        sh += `<rect x="-200" y="${y}" width="1480" height="16" fill="rgb(42,31,18)"/>`;
+        for (let i = -2; i < 16; i++) {
+          const w = 50 + ((Math.abs(i) * 7 + r * 13) % 40);
+          const h = 60 + ((Math.abs(i) * 11 + r * 17) % 70);
+          sh += `<rect x="${20 + i * 82}" y="${y - h}" width="${w}" height="${h}" rx="8" fill="${cols[(Math.abs(i) + r * 3) % 7]}" opacity=".85"/>`;
+        }
+      });
+      const bg = `<defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wallTint("rgb(123,94,59)")}"/><stop offset="1" stop-color="${wallTint("rgb(74,54,34)")}"/></linearGradient></defs><rect x="-200" y="-120" width="1480" height="2160" fill="url(#wl)"/>` +
+        sh +
+        `<rect x="760" y="60" width="260" height="190" rx="16" fill="${sky}" stroke="rgb(42,31,18)" stroke-width="12"/>
+        <line x1="540" y1="0" x2="540" y2="110" stroke="rgb(34,34,34)" stroke-width="6"/>
+        <circle id="gl" cx="540" cy="150" r="190" fill="rgb(253,230,138)" opacity="${lt === "day" ? 0.12 : 0.3}"/>
+        <path d="M470 150 L610 150 L580 110 L500 110Z" fill="rgb(245,158,11)"/>`;
+      const fg = `
+        <rect x="-200" y="1330" width="1480" height="40" fill="rgb(185,133,79)"/>
+        <rect x="-200" y="1370" width="1480" height="260" fill="rgb(122,79,42)"/>
+        <rect x="-200" y="1630" width="1480" height="530" fill="rgb(26,19,12)"/>
+        <g opacity=".92">
+          <rect x="80" y="1270" width="70" height="60" rx="10" fill="rgb(251,191,36)"/>
+          <rect x="170" y="1285" width="55" height="45" rx="8" fill="rgb(52,211,153)"/>
+          <rect x="880" y="1265" width="80" height="65" rx="10" fill="rgb(96,165,250)"/>
+          <rect x="980" y="1290" width="50" height="40" rx="8" fill="rgb(244,114,182)"/>
+        </g>`;
+      return { bg, fg };
+    }
+
+    // Build articulated parametric SVG characters driven by window.__DESIGN.character (distinct per character & seed)
+    const CH_CFG = (D_CFG && D_CFG.character) || {};
+    const HEAD_SHAPES = ["oval", "square", "round", "pear"];
+    const BODY_BUILDS = ["slim", "regular", "broad"];
+    const OUTFIT_STYLES = ["collar-shirt", "tshirt", "kurta", "vest"];
+    const ACC_LIST = ["none", "glasses", "round-glasses", "moustache", "beard", "both"];
+    const HW_LIST = ["none", "cap", "tupi", "none"];
+    const SKIN_POOL = ["rgb(241,194,155)", "rgb(227,176,138)", "rgb(217,160,122)", "rgb(198,139,99)", "rgb(169,113,75)"];
+    const HAIR_POOL = ["rgb(26,18,11)", "rgb(42,26,16)", "rgb(59,35,22)", "rgb(75,85,99)"];
+    const artStyle = CH_CFG.artStyle || "flat";
+    const inkStroke = artStyle === "flat" ? "none" : "rgb(17,24,39)";
+    const inkSw = artStyle === "comic" ? 5 : artStyle === "outlined" ? 3 : 0;
+
+    document.getElementById("chs").innerHTML = chars.map((c, idx) => {
+      const hSeed = (D_CFG ? D_CFG.seed : 17) + idx * 997;
+      const pickIdx = (arr, offset) => arr[Math.abs(hSeed + offset * 131) % arr.length];
+
+      const hShape = idx === 0 ? (CH_CFG.headShape || "oval") : pickIdx(HEAD_SHAPES, 1);
+      const bBuild = idx === 0 ? (CH_CFG.bodyBuild || "regular") : pickIdx(BODY_BUILDS, 2);
+      const oStyle = idx === 0 ? (CH_CFG.outfitStyle || "collar-shirt") : pickIdx(OUTFIT_STYLES, 3);
+      const fw = clamp((CH_CFG.faceWidth || 86) + (bBuild === "broad" ? 8 : bBuild === "slim" ? -8 : 0), 72, 100);
+      const fh = clamp((CH_CFG.faceHeight || 98) + (idx === 1 ? -4 : 2), 84, 112);
+      const es = clamp((CH_CFG.eyeSize || 19) + (idx === 1 ? -1 : 0), 15, 22);
+      const esp = clamp(CH_CFG.eyeSpacing || 35, 28, 40);
+      const bt = clamp(CH_CFG.browThickness || 9, 6, 12);
+      const nl = clamp((CH_CFG.noseLength || 32) + (idx * 3), 24, 40);
+      const mw = clamp(CH_CFG.mouthWidth || 32, 24, 40);
+      const sk = idx === 0 ? (CH_CFG.skinTone || c.skin || "rgb(217,160,122)") : pickIdx(SKIN_POOL, 4);
+      const sd = "rgb(169,113,75)";
+      const hr = idx === 0 ? (CH_CFG.hairColor || "rgb(42,26,16)") : pickIdx(HAIR_POOL, 5);
+      const shirt = (CH_CFG.clothesColors && CH_CFG.clothesColors[idx]) || c.shirt;
+      const hw = idx === 0 ? (CH_CFG.headwear || "none") : pickIdx(HW_LIST, 6);
+      const acc = idx === 0 ? (CH_CFG.accessory || "none") : pickIdx(ACC_LIST, 7);
+      const hairForm = ((CH_CFG.hairForm || 0) + idx * 2) % 6;
+      const bScale = clamp((CH_CFG.bodyScale || 1) * (bBuild === "broad" ? 1.06 : bBuild === "slim" ? 0.93 : 1), 0.88, 1.08);
+      const armW = bBuild === "broad" ? 48 : bBuild === "slim" ? 34 : 42;
+      const shX = bBuild === "broad" ? 76 : bBuild === "slim" ? 104 : 90;
+      const shR = 400 - shX;
+
+      const headShapeSvg = hShape === "square"
+        ? `<rect x="${200 - fw}" y="${180 - fh}" width="${fw * 2}" height="${fh * 2}" rx="34" fill="${sk}" stroke="${inkStroke}" stroke-width="${inkSw}"/>`
+        : hShape === "round"
+          ? `<circle cx="200" cy="180" r="${Math.round((fw + fh) / 2)}" fill="${sk}" stroke="${inkStroke}" stroke-width="${inkSw}"/>`
+          : hShape === "pear"
+            ? `<path d="M${200 - fw * 0.86} ${180 - fh * 0.9} Q200 ${180 - fh * 1.08} ${200 + fw * 0.86} ${180 - fh * 0.9} Q${200 + fw * 1.08} ${180 + fh * 0.3} ${200 + fw * 0.85} ${180 + fh * 0.82} Q200 ${180 + fh * 1.05} ${200 - fw * 0.85} ${180 + fh * 0.82} Q${200 - fw * 1.08} ${180 + fh * 0.3} ${200 - fw * 0.86} ${180 - fh * 0.9}Z" fill="${sk}" stroke="${inkStroke}" stroke-width="${inkSw}"/>`
+            : `<ellipse cx="200" cy="180" rx="${fw}" ry="${fh}" fill="${sk}" stroke="${inkStroke}" stroke-width="${inkSw}"/>`;
+
+      const hairPath = hairForm === 0
+        ? `<path d="M112 150 Q120 62 200 60 Q282 62 288 150 Q250 104 200 108 Q150 104 112 150Z" fill="${hr}"/>`
+        : hairForm === 1
+          ? `<path d="M106 162 Q122 50 175 64 Q200 42 225 64 Q278 50 294 162 Q245 112 200 116 Q155 112 106 162Z" fill="${hr}"/>`
+          : hairForm === 2
+            ? `<path d="M112 154 L132 74 L168 96 L200 56 L232 96 L268 74 L288 154 Q235 112 200 114 Q165 112 112 154Z" fill="${hr}"/>`
+            : hairForm === 3
+              ? `<path d="M106 184 Q106 126 134 118 Q126 160 120 184Z M294 184 Q294 126 266 118 Q274 160 280 184Z" fill="${hr}"/>`
+              : hairForm === 4
+                ? `<path d="M102 250 Q98 62 200 58 Q302 62 298 250 Q286 160 272 130 Q200 106 128 130 Q114 160 102 250Z" fill="${hr}"/>`
+                : ``;
+
+      const headTop = hw === "cap"
+        ? '<path d="M108 160 Q200 50 292 160 Q200 135 108 160Z" fill="rgb(244,241,234)" stroke="rgb(51,65,85)" stroke-width="3"/><rect x="106" y="150" width="188" height="16" rx="8" fill="rgb(227,220,203)"/>'
+        : hw === "tupi"
+          ? '<path d="M114 152 Q200 64 286 152 Z" fill="rgb(248,250,252)" stroke="rgb(203,213,225)" stroke-width="4"/>'
+          : hairPath;
+
+      const outfitDetail = oStyle === "collar-shirt"
+        ? `<path d="M170 322 L200 372 L230 322Z" fill="rgb(244,241,234)"/><line x1="200" y1="372" x2="200" y2="510" stroke="rgba(0,0,0,0.22)" stroke-width="4"/>`
+        : oStyle === "kurta"
+          ? `<rect x="190" y="322" width="20" height="96" rx="6" fill="rgb(244,241,234)" opacity="0.85"/><circle cx="200" cy="348" r="4" fill="rgb(51,65,85)"/><circle cx="200" cy="376" r="4" fill="rgb(51,65,85)"/>`
+          : oStyle === "vest"
+            ? `<path d="M126 322 L176 520 L224 520 L274 322 L240 322 L200 410 L160 322Z" fill="rgb(30,41,59)" opacity="0.72"/>`
+            : `<ellipse cx="200" cy="332" rx="34" ry="16" fill="${sk}"/>`;
+
+      const glassesSvg = (acc === "glasses" || acc === "both")
+        ? `<g stroke="rgb(30,41,59)" stroke-width="5" fill="none"><rect x="${200 - esp - es - 6}" y="${165 - es + 2}" width="${(es + 6) * 2}" height="${es * 1.5}" rx="8"/><rect x="${200 + esp - es - 6}" y="${165 - es + 2}" width="${(es + 6) * 2}" height="${es * 1.5}" rx="8"/><line x1="${200 - esp + es + 6}" y1="165" x2="${200 + esp - es - 6}" y2="165"/></g>`
+        : acc === "round-glasses"
+          ? `<g stroke="rgb(30,41,59)" stroke-width="5" fill="none"><circle cx="${200 - esp}" cy="165" r="${es + 7}"/><circle cx="${200 + esp}" cy="165" r="${es + 7}"/><line x1="${200 - esp + es + 7}" y1="165" x2="${200 + esp - es - 7}" y2="165"/></g>`
+          : "";
+      const stacheSvg = (acc === "moustache" || acc === "both")
+        ? `<path d="M162 226 Q200 208 238 226 Q200 220 162 226Z" fill="${hr}"/>`
+        : acc === "beard"
+          ? `<path d="M${200 - fw * 0.78} 214 Q200 ${200 + fh} ${200 + fw * 0.78} 214 Q${200 + fw * 0.55} ${195 + fh * 0.9} 200 ${195 + fh * 0.9} Q${200 - fw * 0.55} ${195 + fh * 0.9} ${200 - fw * 0.78} 214Z" fill="${hr}" opacity="0.88"/>`
+          : "";
+
+      return `
+        <div class="a ch" id="ch-${c.id}" style="left:${(c.x || 540) - 240}px">
+          <svg viewBox="0 0 400 520">
+            <g id="body-${c.id}" transform="translate(200 520) scale(${bScale}) translate(-200 -520)">
+              <path d="M${shX} 520 L${shX} 380 Q${shX} 330 ${shX + 46} 322 L${shR - 46} 322 Q${shR} 330 ${shR} 380 L${shR} 520Z" fill="${shirt}" stroke="${inkStroke}" stroke-width="${inkSw}"/>
+              ${outfitDetail}
+              <rect x="172" y="262" width="56" height="70" fill="${sd}"/>
+              <g id="head-${c.id}">
+                <circle cx="${200 - fw + 4}" cy="185" r="21" fill="${sk}" stroke="${inkStroke}" stroke-width="${inkSw}"/><circle cx="${200 + fw - 4}" cy="185" r="21" fill="${sk}" stroke="${inkStroke}" stroke-width="${inkSw}"/>
+                ${headShapeSvg}
+                ${headTop}
+                <rect id="bl-${c.id}" x="${200 - esp - 22}" y="130" width="44" height="${bt}" rx="5" fill="${hr}"/>
+                <rect id="br-${c.id}" x="${200 + esp - 22}" y="130" width="44" height="${bt}" rx="5" fill="${hr}"/>
+                <g id="ey-${c.id}">
+                  <ellipse cx="${200 - esp}" cy="165" rx="${es}" ry="${Math.round(es * 0.72)}" fill="rgb(255,255,255)"/>
+                  <ellipse cx="${200 + esp}" cy="165" rx="${es}" ry="${Math.round(es * 0.72)}" fill="rgb(255,255,255)"/>
+                  <circle cx="${200 - esp + 2}" cy="167" r="${Math.round(es * 0.4)}" fill="rgb(42,26,16)"/>
+                  <circle cx="${200 + esp + 2}" cy="167" r="${Math.round(es * 0.4)}" fill="rgb(42,26,16)"/>
+                </g>
+                ${glassesSvg}
+                <path d="M192 180 Q184 ${180 + nl} 200 ${186 + nl} Q216 ${180 + nl} 208 180" fill="none" stroke="${sd}" stroke-width="6" stroke-linecap="round"/>
+                ${stacheSvg}
+                <ellipse id="mo-${c.id}" cx="200" cy="246" rx="${Math.round(mw * 0.65)}" ry="0" fill="rgb(90,31,31)"/>
+                <path id="mc-${c.id}" d="M${200 - mw} 244 Q200 250 ${200 + mw} 244" fill="none" stroke="rgb(90,31,31)" stroke-width="7" stroke-linecap="round"/>
+              </g>
+              <path id="A0-${c.id}" fill="none" stroke="${shirt}" stroke-width="${armW}" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="A1-${c.id}" fill="none" stroke="${shirt}" stroke-width="${armW}" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle id="H0-${c.id}" r="${Math.round(armW * 0.54)}" fill="${sk}" stroke="${inkStroke}" stroke-width="${inkSw}"/><circle id="H1-${c.id}" r="${Math.round(armW * 0.54)}" fill="${sk}" stroke="${inkStroke}" stroke-width="${inkSw}"/>
+              <g id="prop-${c.id}" style="display:none">
+                <g id="pk-${c.id}">
+                  <rect x="-38" y="-58" width="76" height="96" rx="8" fill="rgb(244,241,234)" stroke="rgb(30,58,138)" stroke-width="6"/>
+                  <path d="M-24 -30H24M-24 -10H24M-24 10H10" stroke="rgb(30,58,138)" stroke-width="5"/>
+                </g>
+                <g id="pp-${c.id}">
+                  <rect x="-32" y="-66" width="64" height="114" rx="14" fill="rgb(16,33,31)"/>
+                  <rect x="-25" y="-56" width="50" height="90" rx="8" fill="rgb(230,247,242)"/>
+                  <rect x="-18" y="-44" width="36" height="10" rx="4" fill="rgb(15,118,110)"/>
+                  <rect x="-18" y="-26" width="36" height="10" rx="4" fill="rgb(251,191,36)"/>
+                </g>
+                <g id="pl-${c.id}">
+                  <rect x="-52" y="-44" width="104" height="68" rx="8" fill="rgb(51,65,85)" stroke="rgb(148,163,184)" stroke-width="4"/>
+                  <rect x="-44" y="-36" width="88" height="52" rx="4" fill="rgb(56,189,248)"/>
+                </g>
+                <g id="pb-${c.id}">
+                  <path d="M-18 -46 Q0 -70 18 -46" fill="none" stroke="rgb(146,64,14)" stroke-width="7"/>
+                  <rect x="-34" y="-46" width="68" height="72" rx="10" fill="rgb(217,119,6)"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>`;
+    }).join("");
+
+    document.getElementById("fx").innerHTML = buildParticlesHtml(28, "pt");
+
+    const EMO_MAP = {
+      neutral: { m: 0.15, b: 0, e: 1 },
+      worried: { m: -0.8, b: 1.0, e: 0.8 },
+      happy: { m: 1.0, b: -0.4, e: 0.9 },
+      angry: { m: -0.6, b: -1.1, e: 1.1 },
+    };
+    const POSE_MAP = {
+      down: [10, 4],
+      hold: [35, -120],
+      point: [70, 100],
+      head: [145, -130],
+      up: [140, 170],
+    };
+
+    const ctaStart = Math.max(D - 2.6, lines.length ? lines[lines.length - 1].end - 0.5 : D - 2.6);
+    const events = [{ t: ctaStart, k: "chime" }];
+    scenes.forEach((sc, i) => {
+      if (i > 0) events.push({ t: sc.start, k: "whoosh" });
+    });
+    lines.forEach((l, i) => {
+      if (i === 0 || lines[i - 1].who !== l.who) events.push({ t: Math.max(0.1, l.start - 0.1), k: "pop" });
+    });
+
+    function poseArm(id, sideIdx, a1Deg, a2Deg) {
+      const sd = sideIdx ? 1 : -1;
+      const sx = sideIdx ? 280 : 120;
+      const sy = 350;
+      const rad = (x) => (x * Math.PI) / 180;
+      const d1 = [sd * Math.sin(rad(a1Deg)), Math.cos(rad(a1Deg))];
+      const e = [sx + 120 * d1[0], sy + 120 * d1[1]];
+      const d2 = [sd * Math.sin(rad(a2Deg)), Math.cos(rad(a2Deg))];
+      const h = [e[0] + 110 * d2[0], e[1] + 110 * d2[1]];
+      document.getElementById(`A${sideIdx}-${id}`).setAttribute("d", `M${sx} ${sy}L${e[0]} ${e[1]}L${h[0]} ${h[1]}`);
+      const hEl = document.getElementById(`H${sideIdx}-${id}`);
+      hEl.setAttribute("cx", String(h[0]));
+      hEl.setAttribute("cy", String(h[1]));
+      return h;
+    }
+
+    let renderedSceneKey = "";
+    mountEngine({
+      duration: D,
+      events,
+      initialT: 0,
+      onRender(rawT) {
+        const t = designTime(rawT, D_CFG);
+        const useZoom = document.getElementById("tz") ? document.getElementById("tz").checked : true;
+        const scIdx = Math.max(0, scenes.findIndex((sc) => t >= sc.start && t <= sc.end));
+        const curSc = scenes[scIdx] || scenes[0];
+        const stCfg = D_CFG?.blocks?.storyStage || {};
+        const dlgCfg = D_CFG?.blocks?.dialogue || {};
+        const activeSet = stCfg.set || curSc.set || "shop";
+        const activeComp = stCfg.composition || "two-shot";
+        const activeCam = stCfg.camera || "slow-push";
+        const activeDlg = dlgCfg.style || "speech-bubbles";
+        const lt = curSc.lighting || S.lighting || "night";
+        const scKey = `${scIdx}:${activeSet}:${lt}`;
+        if (scKey !== renderedSceneKey) {
+          renderedSceneKey = scKey;
+          const art = buildSetSvg(activeSet, lt);
+          document.getElementById("bg").innerHTML = art.bg;
+          document.getElementById("fg").innerHTML = art.fg;
+        }
+        const dbgEl = document.getElementById("dbgSvg");
+        const genStage = document.getElementById("genStage");
+        if (D_CFG && R_CFG && R_CFG.storyStage) {
+          if (dbgEl) dbgEl.innerHTML = "";
+          let stSvg = R_CFG.storyStage({ t, data: { set: activeSet, lighting: lt, label: curSc.label }, design: D_CFG });
+          if (activeComp === "comic-panels") {
+            const cCol = D_CFG.palette.acc[0];
+            stSvg += `<rect x="40" y="680" width="480" height="720" rx="16" fill="none" stroke="${cCol}" stroke-width="8"/><rect x="560" y="680" width="480" height="720" rx="16" fill="none" stroke="${cCol}" stroke-width="8"/>`;
+          }
+          genStage.innerHTML = stSvg;
+        }
+
+        // Lighting & chip
+        const liteEl = document.getElementById("lite");
+        liteEl.style.background = lt === "evening" ? "rgb(69,26,3)" : "rgb(10,16,48)";
+        liteEl.style.opacity = lt === "day" ? "0" : lt === "evening" ? "0.24" : "0.42";
+        const gl = document.getElementById("gl");
+        if (gl && lt === "night") {
+          gl.setAttribute("opacity", String(0.28 + 0.06 * Math.sin(t * 23) * Math.sin(t * 7)));
+        }
+        const chipEl = document.getElementById("chip");
+        chipEl.textContent = curSc.label || (lt === "day" ? "সকাল ১০:০০" : lt === "evening" ? "সন্ধ্যা ৬:০০" : "রাত ১০:০০");
+        chipEl.style.opacity = (t >= curSc.start + 0.1 && t <= curSc.end - 0.1) ? "1" : "0";
+
+        // Scene transition titleCard
+        const cardEl = document.getElementById("card");
+        const tcScene = scenes.find((sc) => sc.titleCard && t >= sc.start - 0.35 && t <= sc.start + 0.95);
+        if (tcScene) {
+          cardEl.textContent = tcScene.titleCard;
+          const cardOp = seg(t, tcScene.start - 0.35, tcScene.start - 0.05) * (1 - seg(t, tcScene.start + 0.55, tcScene.start + 0.95));
+          cardEl.style.opacity = cardOp > 0.05 ? "1" : "0";
+        } else {
+          cardEl.style.opacity = "0";
+        }
+
+        // Character positions per scene
+        const posX = {};
+        const activeLine = lines.find((l) => t >= l.start - 0.1 && t <= l.end + 0.3);
+        chars.forEach((c, idx) => {
+          const chEl = document.getElementById(`ch-${c.id}`);
+          const hasScenePos = curSc.positions ? Object.prototype.hasOwnProperty.call(curSc.positions, c.id) : true;
+          chEl.style.display = hasScenePos ? "block" : "none";
+          if (!hasScenePos) return;
+          let x = curSc.positions ? curSc.positions[c.id] : (c.x || 540);
+          let yTop = 740;
+          let chScale = 1;
+          if (activeComp === "over-the-shoulder") {
+            x = idx === 0 ? 235 : 765;
+            yTop = idx === 0 ? 770 : 720;
+            chScale = idx === 0 ? 1.12 : 0.9;
+          } else if (activeComp === "side-by-side-gap") {
+            x = idx === 0 ? 200 : 880;
+          } else if (activeComp === "comic-panels") {
+            x = idx === 0 ? 280 : 800;
+            yTop = 750;
+            chScale = 0.94;
+          }
+          posX[c.id] = x;
+          chEl.style.left = x - 240 + "px";
+          chEl.style.top = yTop + "px";
+          chEl.style.transform = `scale(${chScale})`;
+
+          const speaking = activeLine && activeLine.who === c.id && t >= activeLine.start && t <= activeLine.end;
+          const emo = EMO_MAP[(speaking && activeLine.emotion) || "neutral"] || EMO_MAP.neutral;
+          const open = speaking ? 0.3 + 0.7 * Math.abs(Math.sin(t * 18 + idx)) : 0;
+          document.getElementById(`mc-${c.id}`).setAttribute("d", `M168 244 Q200 ${244 + emo.m * 24} 232 244`);
+          document.getElementById(`mo-${c.id}`).setAttribute("ry", String(open * 18));
+          document.getElementById(`bl-${c.id}`).setAttribute("transform", `rotate(${-emo.b * 16} 163 135)`);
+          document.getElementById(`br-${c.id}`).setAttribute("transform", `rotate(${emo.b * 16} 237 135)`);
+
+          const ph = (t + idx * 0.5) % 3.4;
+          const bl = ph > 3.25 ? 1 - Math.abs((ph - 3.325) / 0.075) : 0;
+          const ey = document.getElementById(`ey-${c.id}`);
+          ey.style.transformOrigin = "200px 165px";
+          ey.style.transform = `scaleY(${(emo.e * (1 - 0.9 * bl)).toFixed(3)})`;
+
+          const hd = document.getElementById(`head-${c.id}`);
+          hd.style.transformOrigin = "200px 300px";
+          hd.style.transform = `rotate(${Math.sin(t * 1.4) * 1.6 + (speaking ? Math.sin(t * 9) * 1.6 : 0)}deg)`;
+          document.getElementById(`body-${c.id}`).style.transform = `translateY(${Math.sin(t * 2.2 + idx) * 5}px)`;
+
+          let propKind = "none";
+          if (speaking) {
+            if (activeLine.prop) propKind = activeLine.prop;
+            else if (idx === 0 && (activeLine.emotion === "worried" || /খাতা|বাকি|হিসাব/.test(activeLine.text))) propKind = "ledger";
+            else if (idx > 0 && /ফোন|অ্যাপ|ট্যাপ|ক্লিক|ডিজিটাল|রিমাইন্ডার/.test(activeLine.text)) propKind = "phone";
+          }
+          const holdProp = propKind !== "none";
+          const rightPose = speaking && activeLine.pose ? (POSE_MAP[activeLine.pose] || POSE_MAP.hold) : (holdProp ? POSE_MAP.hold : POSE_MAP.down);
+
+          poseArm(c.id, 0, speaking ? 45 + Math.sin(t * 5) * 15 : 10 + Math.sin(t * 2) * 3, speaking ? -95 : 4);
+          const rightHand = poseArm(c.id, 1, rightPose[0], rightPose[1]);
+          const propEl = document.getElementById(`prop-${c.id}`);
+          propEl.style.display = holdProp ? "block" : "none";
+          propEl.setAttribute("transform", `translate(${rightHand[0]} ${rightHand[1] - 20})`);
+          ["pk", "pp", "pl", "pb"].forEach((p, pi) => {
+            const k = ["ledger", "phone", "laptop", "bag"][pi];
+            document.getElementById(`${p}-${c.id}`).style.display = propKind === k ? "block" : "none";
+          });
+        });
+
+        // Speaker-tracking camera
+        let W = 0;
+        let tx = 0;
+        lines.forEach((l) => {
+          if (l.who !== "narrator" && posX[l.who] != null) {
+            const w = seg(t, l.start - 0.3, l.start + 0.2) * (1 - seg(t, l.end - 0.1, l.end + 0.3));
+            W += w;
+            tx += w * posX[l.who];
+          }
+        });
+        W = Math.min(1, W);
+        const sx = W > 0.001 ? tx / Math.max(0.001, W) : 540;
+        let cx = 540;
+        let cy = 960;
+        let s = 1;
+        if (useZoom) {
+          if (activeCam === "none") {
+            cx = 540; cy = 960; s = 1;
+          } else if (activeCam === "sway") {
+            cx = 540 + Math.sin(t * 0.7) * 28 + (clamp(sx, 220, 860) - 540) * 0.3 * W;
+            cy = 955;
+            s = 1.05;
+          } else {
+            // slow-push (keeps head completely uncropped)
+            cx = 540 + (clamp(sx, 220, 860) - 540) * 0.45 * W;
+            cy = 960 - 20 * (t / Math.max(1, D));
+            s = 1 + 0.09 * (t / Math.max(1, D));
+          }
+        }
+        const tX = 540 - cx * s;
+        const tY = 960 - cy * s;
+        document.getElementById("cam").style.transform = `translate(${tX}px,${tY}px) scale(${s})`;
+
+        const bb = document.getElementById("bb");
+        const genDlg = document.getElementById("genDlg");
+        if (activeLine && activeLine.who !== "narrator" && posX[activeLine.who] != null) {
+          const ch = chars.find((c) => c.id === activeLine.who);
+          if (D_CFG && R_CFG && R_CFG.dialogue) {
+            const dlgFade = seg(t, activeLine.start - 0.1, activeLine.start + 0.15) * (1 - seg(t, activeLine.end + 0.1, activeLine.end + 0.3));
+            const spName = ch ? ch.name : "";
+            const isLeft = activeLine.who === (chars[0]?.id || "A");
+            const pal = D_CFG.palette;
+            let dlgInner = "";
+            if (activeDlg === "chat-bubbles") {
+              const bx = isLeft ? 70 : 250;
+              const bg = surfaceContrastBg(isLeft ? pal.acc[0] : pal.acc[1], 5.4);
+              const fg = inkFor(bg);
+              const esc = (str) => String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+              dlgInner = `<rect x="${bx}" y="430" width="760" height="170" rx="34" fill="${bg}"/><text x="${bx + 44}" y="485" font-size="26" font-weight="700" fill="${fg}" font-family="'${D_CFG.typography.bodyFont}','Hind Siliguri',sans-serif">${esc(spName)}</text><text x="${bx + 44}" y="548" font-size="38" font-weight="700" fill="${fg}" font-family="'${D_CFG.typography.bodyFont}','Hind Siliguri',sans-serif">${esc(activeLine.text)}</text>`;
+            } else if (activeDlg === "caption-only") {
+              const bg = surfaceContrastBg(pal.bg, 5.4);
+              const fg = inkFor(bg);
+              const esc = (str) => String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+              dlgInner = `<rect x="60" y="470" width="960" height="110" rx="18" fill="${bg}" stroke="${pal.acc[0]}" stroke-width="3"/><text x="540" y="538" font-size="38" font-weight="700" fill="${fg}" text-anchor="middle" font-family="'${D_CFG.typography.bodyFont}','Hind Siliguri',sans-serif">${esc(spName ? spName + ": " + activeLine.text : activeLine.text)}</text>`;
+            } else if (activeDlg === "comic-panels") {
+              const bg = "rgb(255,255,255)";
+              const fg = "rgb(5,8,10)";
+              const tagCol = ensureContrast(pal.acc[0], bg, 5.2);
+              const esc = (str) => String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+              dlgInner = `<rect x="110" y="430" width="860" height="175" rx="8" fill="${bg}" stroke="${fg}" stroke-width="6"/><text x="540" y="488" font-size="28" font-weight="700" fill="${tagCol}" text-anchor="middle" font-family="'${D_CFG.typography.bodyFont}','Hind Siliguri',sans-serif">${esc(spName)}</text><text x="540" y="552" font-size="38" font-weight="700" fill="${fg}" text-anchor="middle" font-family="'${D_CFG.typography.bodyFont}','Hind Siliguri',sans-serif">${esc(activeLine.text)}</text>`;
+            } else {
+              dlgInner = R_CFG.dialogue({ t, data: { speaker: spName, text: activeLine.text, start: activeLine.start }, design: D_CFG });
+            }
+            genDlg.innerHTML = `<g opacity="${dlgFade > 0.05 ? 1 : 0}">${dlgInner}</g>`;
+          } else {
+            const sxs = posX[activeLine.who] * s + tX;
+            const left = clamp(sxs - 400, 60, 1020 - 800);
+            bb.style.left = left + "px";
+            bb.style.opacity = String(seg(t, activeLine.start - 0.1, activeLine.start + 0.15) * (1 - seg(t, activeLine.end + 0.1, activeLine.end + 0.3)));
+            bb.style.transform = `scale(${0.9 + 0.1 * backOut((t - activeLine.start) / 0.3)})`;
+            document.getElementById("tl").style.left = clamp(sxs - left - 17, 26, 740) + "px";
+            document.getElementById("speakerTag").textContent = ch ? ch.name : "";
+            document.getElementById("bt").innerHTML = renderWordSpans(activeLine.words, t);
+          }
+        } else {
+          bb.style.opacity = "0";
+          if (genDlg) genDlg.innerHTML = "";
+        }
+
+        const narLine = activeLine && activeLine.who === "narrator" ? activeLine : null;
+        const capSpan = document.getElementById("cp1");
+        if (narLine) {
+          capSpan.style.opacity = (t >= narLine.start && t <= narLine.end) ? "1" : "0";
+          capSpan.innerHTML = renderWordSpans(narLine.words, t);
+        } else {
+          capSpan.style.opacity = "0";
+        }
+
+        if (D_CFG && R_CFG && R_CFG.cta) {
+          document.getElementById("genCta").innerHTML = t >= ctaStart - 0.1
+            ? R_CFG.cta({ t, data: { text: S.cta || "[আপনার CTA]", brand: S.brand || "BikroyPlus", start: ctaStart }, design: D_CFG })
+            : "";
+        } else {
+          document.getElementById("cta").style.opacity = String(seg(t, ctaStart, ctaStart + 0.5));
+        }
+        updateParticles("pt", 28, t, ctaStart + 0.2, 540, 1450, true);
+
+        const tmEl = document.getElementById("tm");
+        if (tmEl) tmEl.textContent = `${bnFloat(t)} / ${bnFloat(D)} সে`;
+      },
+    });
+  </script>
+</body>
+
+</html>

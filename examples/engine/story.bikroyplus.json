@@ -1,0 +1,16 @@
+{
+  "template": "story",
+  "duration": 16,
+  "lighting": "night",
+  "characters": [
+    { "id": "rahim", "name": "রহিম ভাই", "skin": "#E0AC88", "shirt": "#1D4ED8", "x": 340 },
+    { "id": "karim", "name": "করিম", "skin": "#C68642", "shirt": "#047857", "x": 740 }
+  ],
+  "dialogue": [
+    { "who": "narrator", "start": 0, "end": 4.0, "text": "রাত দশটা, রহিম ভাইয়ের মুদি দোকান।" },
+    { "who": "rahim", "start": 4.0, "end": 8.5, "text": "আজকের খাতার হিসাব তো মিলছে না!" },
+    { "who": "karim", "start": 8.5, "end": 12.5, "text": "BikroyPlus ব্যবহার করলে এক সেকেন্ডে মিলবে।" },
+    { "who": "rahim", "start": 12.5, "end": 16.0, "text": "তাহলে আজই শুরু করি!" }
+  ],
+  "cta": "[আপনার CTA]"
+}

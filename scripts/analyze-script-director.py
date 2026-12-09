@@ -326,43 +326,26 @@ METAPHOR_PATTERNS = [
 
 def split_into_micro_beats(raw_text):
     """
-    Splits continuous script text into short 2.5s - 5.0s micro-beats.
-    Delimiters: । , ! , ? , \n , and major pauses.
-    Also removes verbal stutters and dead-air filler sounds (captions standard).
+    Splits continuous script text into sentence beats without dropping any words.
+    Protects decimals, common abbreviations, and URLs.
     """
     clean_text = re.sub(r'<[^>]+>', '', raw_text).strip()
-    # Captions standard: strip stutters and verbal filler noises
-    clean_text = re.sub(r'\b(উম্ম+|আাহ+|আহ+|মানে\s+মানে|হুম+)\b', '', clean_text)
     clean_text = re.sub(r'\s+', ' ', clean_text).strip()
-    
-    # Split by Bengali/English sentence enders
-    raw_sentences = re.split(r'([।!?\n]+)', clean_text)
-    
-    reconstructed = []
-    current_sentence = ""
-    for part in raw_sentences:
-        if re.match(r'^[।!?\n]+$', part):
-            current_sentence += part.strip()
-            if current_sentence.strip():
-                reconstructed.append(current_sentence.strip())
-            current_sentence = ""
-        else:
-            current_sentence += part
-            
-    if current_sentence.strip():
-        reconstructed.append(current_sentence.strip())
-        
+    if not clean_text:
+        return []
+
+    # Protect decimals (e.g. 3.5), abbreviations (Dr., Mr., e.g.), and URLs
+    protected = clean_text
+    protected = re.sub(r'(?<=\d)\.(?=\d)', '__DOT__', protected)
+    for abbr in ['Dr.', 'Mr.', 'Mrs.', 'Ms.', 'e.g.', 'i.e.', 'vs.']:
+        protected = protected.replace(abbr, abbr.replace('.', '__DOT__'))
+
+    raw_sentences = re.split(r'(?<=[.।!?\n])\s+', protected)
     beats = []
-    for s in reconstructed:
-        words = s.split()
-        # Captions rule: if sentence is longer than 12 words or >45 chars, split into 2 punchy micro-beats
-        if len(words) > 12 or len(s) > 45:
-            mid = len(words) // 2
-            beats.append(" ".join(words[:mid]))
-            beats.append(" ".join(words[mid:]))
-        elif len(words) >= 3:
-            beats.append(s)
-            
+    for s in raw_sentences:
+        restored = s.replace('__DOT__', '.').strip()
+        if restored:
+            beats.append(restored)
     return beats if beats else [clean_text]
 
 def detect_dialogue_or_thought(sentence):
@@ -387,71 +370,80 @@ def detect_script_language(text):
     return "bn" if re.search(r"[\u0980-\u09FF]", text) else "en"
 
 
-def select_content_aware_scene(sentence, index, mode="tech", lang="en"):
-    """Selects a visual prop from sentence structure rather than hard-coded keywords."""
-    t = sentence.lower()
-    has_number = bool(re.search(r"(\d+%|\$\d+|\d+\.\d+|\d{2,})", sentence))
-    has_sequence = any(k in t for k in ["then", "first", "next", "finally", "step", "তারপর", "প্রথম", "এরপর", "শেষে", "ধাপ"])
-    has_comparison = any(k in t for k in [" vs ", "versus", "before", "after", "compared", "বনাম", "তুলনায়", "আগে", "পরে"])
-    has_quote = any(k in sentence for k in ['"', "“", "”", "‘", "’"]) or "বলেছেন" in t
+def _bn_to_ascii_digits(s):
+    trans = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+    return s.translate(trans)
 
+
+def select_content_aware_scene(sentence, index, total, mode="tech", lang="en"):
+    """Selects a visual prop or overlay from sentence structure using only valid knownTypes & propFields."""
+    t = sentence.lower()
+    num_match = re.search(r"([0-9০-৯]+(?:\.[0-9০-৯]+)?)", sentence)
+    has_price = any(k in t for k in ["৳", "টাকা", "$", "price", "দাম"])
+    has_sequence = any(k in t for k in ["then", "first", "finally", "তারপর", "প্রথমে", "শেষে"])
+    has_comparison = any(k in t for k in [" vs ", "versus", " but ", "বনাম", "তুলনায়", "কিন্তু"])
+    has_quote = any(k in sentence for k in ['"', "“", "”"])
+
+    if mode in ("app_demo", "web_demo"):
+        if index == 1 or index == total:
+            mg = "apple_hero"
+        elif has_comparison:
+            mg = "comparison"
+        elif has_sequence:
+            mg = "interactive_bento"
+        else:
+            mg = "interactive_phone" if index % 2 == 0 else "flow"
+        return {
+            "type": "motion-graphics-scene",
+            "mgType": mg,
+            "bg": "tech_dot_grid",
+            "kineticText": {"text": " ".join(sentence.split()[:5]), "style": "pop", "color": "#FFFFFF"},
+        }
+
+    if has_sequence:
+        clauses = [c.strip(" .।,") for c in re.split(r",|;| and | এবং ", sentence) if c.strip()]
+        flow_nodes = [
+            {"label": " ".join(c.split()[:4]), "status": "done" if i == 0 else ("active" if i == 1 else "pending")}
+            for i, c in enumerate(clauses[:4])
+        ]
+        if len(flow_nodes) < 2:
+            flow_nodes = [{"label": " ".join(sentence.split()[:3]), "status": "active"}]
+        return {
+            "prop": {"type": "progressive_flow_diagram", "flowNodes": flow_nodes},
+            "bg": "tech_dot_grid",
+        }
+    if has_price:
+        return {
+            "prop": {"type": "price_board", "priceBoardItems": [" ".join(sentence.split()[:4])]},
+            "bg": "corporate_office",
+        }
     if has_comparison:
         return {
-            "prop": {
-                "type": "animated_data_chart",
-                "title": "তুলনামূলক বিশ্লেষণ" if lang == "bn" else "Comparison",
-                "chartType": "bar",
-                "data": [{"label": "Before", "value": 35}, {"label": "After", "value": 92}],
-            },
+            "type": "motion-graphics-scene",
+            "mgType": "comparison",
+            "bg": "tech_dot_grid",
+            "kineticText": {"text": " ".join(sentence.split()[:5]), "style": "pop", "color": "#FFFFFF"},
+        }
+    if num_match:
+        raw_num = num_match.group(1)
+        ascii_num = float(_bn_to_ascii_digits(raw_num))
+        val = int(ascii_num) if ascii_num.is_integer() else ascii_num
+        return {
+            "countUp": {"from": 0, "to": val, "durationFrames": 45},
             "bg": "tech_dot_grid",
         }
-    if has_number:
+    if has_quote or index % 2 == 0:
         return {
-            "prop": {
-                "type": "animated_data_chart",
-                "title": "মূল পরিসংখ্যান" if lang == "bn" else "Key Metric",
-                "chartType": "line",
-                "data": [{"label": "T1", "value": 25}, {"label": "T2", "value": 58}, {"label": "T3", "value": 94}],
-            },
-            "bg": "tech_dot_grid",
+            "tornPaperCard": {"quote": sentence, "author": ""},
+            "bg": "corporate_office",
         }
-    if has_sequence:
-        return {
-            "prop": {
-                "type": "progressive_flow_diagram",
-                "title": "প্রক্রিয়া" if lang == "bn" else "Process Flow",
-                "steps": [
-                    {"label": "Input", "status": "done"},
-                    {"label": "Process", "status": "active"},
-                    {"label": "Output", "status": "pending"},
-                ],
-            },
-            "bg": "tech_dot_grid",
-        }
-    if has_quote:
-        return {
-            "prop": {
-                "type": "torn_paper_card",
-                "quote": sentence,
-                "author": "Quote" if lang == "en" else "উক্তি",
-            },
-            "bg": "minimal_gradient",
-        }
-    # Default for definitions/claims: kineticText + diagram
     return {
-        "prop": {
-            "type": "animated_diagram",
-            "title": "মূল ধারণা" if lang == "bn" else "Core Concept",
-            "nodes": [
-                {"id": "n1", "label": "Concept" if lang == "en" else "ধারণা"},
-                {"id": "n2", "label": "Impact" if lang == "en" else "প্রভাব"},
-            ],
-        },
+        "kineticText": {"text": " ".join(sentence.split()[:5]), "style": "pop", "color": "#FFFFFF"},
         "bg": "tech_dot_grid",
     }
 
 
-def analyze_beat_to_scene(sentence, index, orientation="landscape", mode="tech", legacy_presets=False, use_mascot=False):
+def analyze_beat_to_scene(sentence, index, orientation="landscape", mode="tech", legacy_presets=False, use_mascot=False, total=6):
     """
     Translates a single micro-beat sentence into a full animated scene config.
     """
@@ -471,7 +463,7 @@ def analyze_beat_to_scene(sentence, index, orientation="landscape", mode="tech",
                 break
             
     if not matched:
-        matched = select_content_aware_scene(sentence, index, mode=mode, lang=lang)
+        matched = select_content_aware_scene(sentence, index, total=total, mode=mode, lang=lang)
 
     # Clean subtitle
     subtitle = " ".join(words[:11]) + ("..." if len(words) > 11 else "")
@@ -492,14 +484,22 @@ def analyze_beat_to_scene(sentence, index, orientation="landscape", mode="tech",
     scene = {
         "sceneIndex": index,
         "title": f"Beat {index}: {subtitle[:28]}",
-        "type": "animated-scene",
+        "type": matched.get("type", "animated-scene"),
         "duration": calc_duration,
         "narration": sentence,
         "subtitle": subtitle,
         "highlightWords": highlight,
         "backgroundTheme": matched.get("bg", "tech_dot_grid"),
-        "mascot": bool(use_mascot),
+        "mascot": bool(use_mascot) if mode != "story" else True,
     }
+    if "mgType" in matched:
+        scene["mgType"] = matched["mgType"]
+    if "kineticText" in matched:
+        scene["kineticText"] = matched["kineticText"]
+    if "countUp" in matched:
+        scene["countUp"] = matched["countUp"]
+    if "tornPaperCard" in matched:
+        scene["tornPaperCard"] = matched["tornPaperCard"]
     if mode == "story":
         scene["character"] = matched.get("character", "speaker_a" if index % 2 == 1 else "speaker_b")
         scene["characterPose"] = matched.get("characterPose", "standing")
@@ -595,7 +595,7 @@ def synthesize_script_storyboard(
     is_alt_zoom = False
 
     for idx, beat in enumerate(beats, 1):
-        if silent or detected_mode == "promo":
+        if silent:
             words = beat.split()
             calc_duration = max(2.6, min(4.2, round(len(words) / 2.2 + 1.2, 1)))
             kin_style = kin_pool[(idx - 1) % len(kin_pool)]
@@ -623,7 +623,7 @@ def synthesize_script_storyboard(
             scenes.append(scene)
             continue
 
-        scene = analyze_beat_to_scene(beat, idx, orientation)
+        scene = analyze_beat_to_scene(beat, idx, orientation, mode=detected_mode, total=len(beats))
         current_bg = scene.get("backgroundTheme", palette["bgTheme"])
 
         # Unique procedural character appearance per video via seeded overrides
@@ -710,7 +710,7 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, help="Path to output JSON storyboard")
     parser.add_argument("--orientation", default="landscape", choices=["landscape", "vertical"], help="Orientation")
     parser.add_argument("--title", default="Dynamic Explainer Video", help="Video Title")
-    parser.add_argument("--mode", default="auto", choices=["auto", "story", "promo", "web_demo", "tech"], help="Archetype mode")
+    parser.add_argument("--mode", default="auto", choices=["auto", "story", "promo", "web_demo", "tech", "app_demo"], help="Archetype mode")
     parser.add_argument("--silent", action="store_true", help="Voiceover-free, caption-free Apple-style promo")
     parser.add_argument("--palette", default="auto", help="Accent palette name or auto")
     parser.add_argument("--seed", type=int, default=None, help="Optional integer seed for reproducible variation")

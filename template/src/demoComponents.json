@@ -1,0 +1,15 @@
+{
+  "interactive_bento": {
+    "reason": "Hard-coded gym app strings (Strength Arc, Gate Access, FloorCue, Annual Membership) in PlayStoreInteractiveScene.tsx",
+    "alternative": "bentoShowcase overlay"
+  },
+  "play_store_morph": {
+    "reason": "Hard-coded Pure Fitness app listing in PlayStoreInteractiveScene.tsx",
+    "alternative": "appScreen or deviceMockup with imageSrc"
+  },
+  "interactive_phone": {
+    "reason": "Requires an existing imageSrc screenshot under template/public",
+    "requiresImageSrc": true,
+    "alternative": "appScreen overlay or interactivePhone.imageSrc"
+  }
+}

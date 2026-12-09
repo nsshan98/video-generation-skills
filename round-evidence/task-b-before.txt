@@ -1,0 +1,11 @@
+overlap-check: template=explainer seeds=1005..1006 failures=8
+  seed=1005: 3 failures
+    FAIL seed=1005 t=2.5s OVERLAP (12.1%) "nl:আজকের বিক্রি" vs "num:৳১০,০০০"
+    FAIL seed=1005 t=10.5s OVERLAP (50.0%) "num:৳২,০০০" vs "pc:বিক্রির মাত্র ২০% আসল লাভ"
+    FAIL seed=1005 t=11s OVERLAP (91.7%) "num:৳২,০০০" vs "pc:বিক্রির মাত্র ২০% আসল লাভ"
+  seed=1006: 5 failures
+    FAIL seed=1006 t=2.5s OVERLAP (15.2%) "nl:আজকের বিক্রি" vs "num:৳১০,০০০"
+    FAIL seed=1006 t=9.5s EDGE id="pc" text="বিক্রির মাত্র ২০% আসল লাভ" box=[-45,1528,1125,1640]
+    FAIL seed=1006 t=9.5s OVERLAP (38.3%) "num:৳২,০০০" vs "pc:বিক্রির মাত্র ২০% আসল লাভ"
+    FAIL seed=1006 t=10s OVERLAP (89.8%) "num:৳২,০০০" vs "pc:বিক্রির মাত্র ২০% আসল লাভ"
+    FAIL seed=1006 t=10.5s OVERLAP (91.7%) "num:৳২,০০০" vs "pc:বিক্রির মাত্র ২০% আসল লাভ"

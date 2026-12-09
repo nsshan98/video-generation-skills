@@ -1,0 +1,19 @@
+# Mode 5: 3D & Physics Engine
+
+## Quick start
+```json
+{
+  "type": "three-d-story",
+  "duration": 4.0,
+  "style3d": "toon",
+  "cameraPreset": "dolly_zoom",
+  "coStar": "mascot_robot"
+}
+```
+
+## Enumerations
+- **`style3d`:** `toon`, `metallic`, `glass`, `wireframe`, `clay`
+- **`cameraPreset`:** `static`, `dolly_zoom`, `3d_orbit`, `2.5d_tilt`, `float_perspective`, `hero_reveal`
+- **`coStar`:** `none`, `mascot_robot`, `floating_prism`, `glb_human`
+- **`GlbHuman` modes:** `idle`, `walk`, `wave`, `talk`
+- **Note:** Software WebGL rendering in headless Chrome is slower than 2D; run `scripts/motion-check.mjs` on previews first.

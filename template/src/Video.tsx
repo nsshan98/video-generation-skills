@@ -1,4 +1,5 @@
 import React from "react";
+import { AppScreenMock } from "./components/interactive/AppScreenMock";
 import {
   AbsoluteFill,
   Audio,
@@ -364,7 +365,8 @@ export const Video: React.FC<VideoProps> = ({ timeline: propTimeline, isTranspar
 
     if (item.type === "motion-graphics-scene") {
       return (
-        <MotionGraphicsScene
+        <>
+          <MotionGraphicsScene
           type={item.mgType}
           title={item.title}
           subtitle={item.subtitle}
@@ -413,6 +415,8 @@ export const Video: React.FC<VideoProps> = ({ timeline: propTimeline, isTranspar
           interactiveBento={(item as any).interactiveBento}
           webBrowserDemo={(item as any).webBrowserDemo}
         />
+        {(item as any).appScreen && <AppScreenMock config={(item as any).appScreen} />}
+        </>
       );
     }
 

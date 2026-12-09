@@ -1,0 +1,2 @@
+strict mode: use allowUnionTypes to allow union type keyword at "#/properties/captions/items/properties/start" (strictTypes)
+✅ Built /tmp/voice-test/tts-out/index.html (seed=1001, repairs=1, resamples=0, duration=9.6s, voice=tts)

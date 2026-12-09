@@ -16,3 +16,4 @@ export { WhiteboardSketch } from "./WhiteboardSketch";
 export { AnimatedDiagram } from "./AnimatedDiagram";
 export { AudiogramCard } from "./AudiogramCard";
 export { InteractiveEffectsLayer } from "./InteractiveEffectsLayer";
+export { AppScreenMock } from "./AppScreenMock";

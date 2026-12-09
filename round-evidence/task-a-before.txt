@@ -1,0 +1,37 @@
+contrast-check: template=app-demo seeds=1001..1006 failures=1018
+  seed=1001: 166 failures
+    FAIL seed=1001 t=0.5s id="badge" text="নমুনা" fg=rgb(81,60,11) bg=rgb(24,30,35) fs=24px ratio=1.6:1 (< 4.5:1)
+    FAIL seed=1001 t=0.5s id="a.lb" text="পণ্য" fg=rgb(83,94,93) bg=rgb(30,35,37) fs=26px ratio=2.38:1 (< 4.5:1)
+    FAIL seed=1001 t=0.5s id="span#5" text="চিনি ১ কেজি" fg=rgb(231,232,230) bg=rgb(194,194,183) fs=32px ratio=1.46:1 (< 4.5:1)
+    FAIL seed=1001 t=0.5s id="b#6" text="৳১২০" fg=rgb(69,140,132) bg=rgb(187,188,180) fs=32px ratio=2.05:1 (< 4.5:1)
+    FAIL seed=1001 t=0.5s id="span#7" text="সয়াবিন তেল ১ লিটার" fg=rgb(231,232,230) bg=rgb(194,194,183) fs=32px ratio=1.46:1 (< 4.5:1)
+  seed=1002: 149 failures
+    FAIL seed=1002 t=0.5s id="sub" text="POS বিলিং · নমুনা ডেটা" fg=rgb(160,195,191) bg=rgb(204,229,220) fs=32px ratio=1.43:1 (< 4.5:1)
+    FAIL seed=1002 t=0.5s id="badge" text="নমুনা" fg=rgb(143,118,52) bg=rgb(233,228,185) fs=24px ratio=3.4:1 (< 4.5:1)
+    FAIL seed=1002 t=0.5s id="a.lb" text="পণ্য" fg=rgb(143,156,151) bg=rgb(234,241,233) fs=26px ratio=2.49:1 (< 4.5:1)
+    FAIL seed=1002 t=0.5s id="b#6" text="৳১২০" fg=rgb(77,154,147) bg=rgb(236,246,242) fs=32px ratio=2.98:1 (< 4.5:1)
+    FAIL seed=1002 t=0.5s id="b#8" text="৳১৯০" fg=rgb(77,154,147) bg=rgb(236,246,242) fs=32px ratio=2.98:1 (< 4.5:1)
+  seed=1003: 170 failures
+    FAIL seed=1003 t=0.5s id="sub" text="POS বিলিং · নমুনা ডেটা" fg=rgb(157,194,184) bg=rgb(128,181,105) fs=32px ratio=1.24:1 (< 4.5:1)
+    FAIL seed=1003 t=0.5s id="brand" text="BikroyPlus" fg=rgb(81,96,88) bg=rgb(194,208,188) fs=38px ratio=4.1:1 (< 4.5:1)
+    FAIL seed=1003 t=0.5s id="badge" text="নমুনা" fg=rgb(143,124,55) bg=rgb(205,213,152) fs=24px ratio=2.65:1 (< 4.5:1)
+    FAIL seed=1003 t=0.5s id="a.lb" text="পণ্য" fg=rgb(137,152,143) bg=rgb(191,206,185) fs=26px ratio=1.82:1 (< 4.5:1)
+    FAIL seed=1003 t=0.5s id="span#5" text="চিনি ১ কেজি" fg=rgb(79,95,92) bg=rgb(190,205,198) fs=32px ratio=4.06:1 (< 4.5:1)
+  seed=1004: 157 failures
+    FAIL seed=1004 t=0.5s id="sub" text="POS বিলিং · নমুনা ডেটা" fg=rgb(159,195,191) bg=rgb(241,237,228) fs=32px ratio=1.63:1 (< 4.5:1)
+    FAIL seed=1004 t=0.5s id="badge" text="নমুনা" fg=rgb(98,72,13) bg=rgb(55,60,74) fs=24px ratio=1.28:1 (< 4.5:1)
+    FAIL seed=1004 t=0.5s id="a.lb" text="পণ্য" fg=rgb(97,111,111) bg=rgb(51,56,71) fs=26px ratio=2.22:1 (< 4.5:1)
+    FAIL seed=1004 t=0.5s id="span#5" text="চিনি ১ কেজি" fg=rgb(249,250,251) bg=rgb(252,251,248) fs=32px ratio=1.01:1 (< 4.5:1)
+    FAIL seed=1004 t=0.5s id="b#6" text="৳১২০" fg=rgb(56,141,134) bg=rgb(250,249,248) fs=32px ratio=3.76:1 (< 4.5:1)
+  seed=1005: 195 failures
+    FAIL seed=1005 t=0.5s id="sub" text="POS বিলিং · নমুনা ডেটা" fg=rgb(159,195,191) bg=rgb(219,240,228) fs=32px ratio=1.59:1 (< 4.5:1)
+    FAIL seed=1005 t=0.5s id="badge" text="নমুনা" fg=rgb(141,114,48) bg=rgb(237,230,184) fs=24px ratio=3.62:1 (< 4.5:1)
+    FAIL seed=1005 t=0.5s id="a.lb" text="পণ্য" fg=rgb(138,149,145) bg=rgb(225,228,221) fs=26px ratio=2.4:1 (< 4.5:1)
+    FAIL seed=1005 t=0.5s id="b#6" text="৳১২০" fg=rgb(73,152,144) bg=rgb(239,248,243) fs=32px ratio=3.15:1 (< 4.5:1)
+    FAIL seed=1005 t=0.5s id="b#8" text="৳১৯০" fg=rgb(73,152,144) bg=rgb(239,248,243) fs=32px ratio=3.15:1 (< 4.5:1)
+  seed=1006: 181 failures
+    FAIL seed=1006 t=0.5s id="sub" text="POS বিলিং · নমুনা ডেটা" fg=rgb(159,195,191) bg=rgb(73,180,114) fs=32px ratio=1.37:1 (< 4.5:1)
+    FAIL seed=1006 t=0.5s id="badge" text="নমুনা" fg=rgb(88,71,14) bg=rgb(29,62,59) fs=24px ratio=1.29:1 (< 4.5:1)
+    FAIL seed=1006 t=0.5s id="a.lb" text="পণ্য" fg=rgb(88,107,105) bg=rgb(29,62,60) fs=26px ratio=2.06:1 (< 4.5:1)
+    FAIL seed=1006 t=0.5s id="span#5" text="চিনি ১ কেজি" fg=rgb(239,247,244) bg=rgb(211,238,221) fs=32px ratio=1.13:1 (< 4.5:1)
+    FAIL seed=1006 t=0.5s id="b#6" text="৳১২০" fg=rgb(63,147,137) bg=rgb(210,237,221) fs=32px ratio=2.93:1 (< 4.5:1)

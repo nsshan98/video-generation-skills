@@ -2,6 +2,9 @@
   "name": "tn-video-editor-starter",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "preview": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts Main",
@@ -13,7 +16,8 @@
     "still": "remotion still src/index.ts Main",
     "tts": "node scripts/tts-engine.mjs",
     "preview:web": "vite --config player/vite.config.ts",
-    "build:player": "vite build --config player/vite.config.ts"
+    "build:player": "vite build --config player/vite.config.ts",
+    "check": "node ../scripts/gen-known-types.mjs --verify && node ../scripts/gen-enums.mjs --verify && node ../scripts/gen-docs-enums.mjs --verify && node ../scripts/gen-engine-docs.mjs --verify && node ../scripts/check-docs.mjs && node ../scripts/gotcha-lint.mjs && npx tsc --noEmit"
   },
   "dependencies": {
     "@dicebear/avataaars": "^9.4.2",

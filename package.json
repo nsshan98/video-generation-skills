@@ -1,0 +1,9 @@
+{
+  "name": "video-generation-skills",
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node html-engine/scripts/lint-engine.mjs && node html-engine/scripts/lint-renderers.mjs && node html-engine/scripts/check-task1.mjs && node html-engine/scripts/check-task3.mjs && node html-engine/scripts/gate-matrix.mjs --seeds=1..60 && node scripts/gen-docs-enums.mjs --verify"
+  }
+}

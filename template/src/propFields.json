@@ -1,0 +1,211 @@
+{
+  "software_mockup": [
+    "height",
+    "imageSrc",
+    "title",
+    "top",
+    "width"
+  ],
+  "book": [
+    "bookAuthor",
+    "bookTitle",
+    "lawNumber",
+    "lawTakeaway",
+    "lawTitle"
+  ],
+  "chart": [
+    "chartDirection",
+    "chartMetric",
+    "chartTitle",
+    "title"
+  ],
+  "scale": [
+    "scaleLeftLabel",
+    "scaleRightLabel"
+  ],
+  "shield": [
+    "shieldLabel",
+    "title"
+  ],
+  "dialogue": [
+    "dialogueLeft",
+    "dialogueRight"
+  ],
+  "question_marks": [],
+  "lightbulb": [],
+  "wedding_feast": [],
+  "sweets_bowl": [],
+  "comparison_table": [
+    "comparisonTable"
+  ],
+  "tiered_benefit": [
+    "tieredBenefit"
+  ],
+  "price_board": [
+    "priceBoardItems"
+  ],
+  "tea_stall_chula": [],
+  "smartphone": [
+    "callStatus",
+    "callerName",
+    "chatGroupName",
+    "chatMessages",
+    "height",
+    "screenContent",
+    "title",
+    "top",
+    "width"
+  ],
+  "video_call": [],
+  "office_desk_computer": [
+    "fileLabel",
+    "hudCard"
+  ],
+  "executive_desk": [
+    "deskName",
+    "deskPosition",
+    "hudCard"
+  ],
+  "ceo_office_desk": [],
+  "resignation_letters": [],
+  "tea_stall_bench": [],
+  "courtroom_desk": [],
+  "hospital_bed": [],
+  "cash_counter": [
+    "billAmount"
+  ],
+  "dining_table": [
+    "billAmount"
+  ],
+  "calendar": [
+    "calendarTitle",
+    "endDay",
+    "month",
+    "startDay",
+    "title",
+    "top"
+  ],
+  "bill_receipt": [
+    "billItems",
+    "billNumber",
+    "billTitle",
+    "stampColor",
+    "stampText",
+    "top",
+    "totalAmount",
+    "width"
+  ],
+  "leaky_bucket": [
+    "leaksLabel",
+    "top",
+    "waterInflowLabel"
+  ],
+  "credit_card_swipe": [
+    "cardStatusText",
+    "top"
+  ],
+  "empty_pocket": [
+    "title",
+    "top"
+  ],
+  "biscuit_tin_notes": [
+    "biscuitTinText",
+    "featuredNoteText",
+    "noteCount",
+    "top"
+  ],
+  "xerox_machine": [
+    "top",
+    "xeroxText"
+  ],
+  "vintage_ledger": [
+    "title",
+    "top"
+  ],
+  "certificate_frame": [
+    "certificateName",
+    "certificateTitle",
+    "top"
+  ],
+  "money_stack": [
+    "moneyAmountText",
+    "top"
+  ],
+  "wisdom_takeaway": [
+    "top",
+    "wisdomTakeaway"
+  ],
+  "tv_firestick_setup": [],
+  "hacker_terminal_live": [
+    "terminalLines",
+    "terminalTitle"
+  ],
+  "chat_app_threat": [
+    "slackChannel",
+    "slackMessage",
+    "slackUser"
+  ],
+  "police_raid_hotel": [],
+  "gavel_strike_court": [
+    "verdictText"
+  ],
+  "leaked_media_grid": [],
+  "trophy_pedestal": [
+    "trophyBadge",
+    "trophySubtext",
+    "trophyTitle"
+  ],
+  "dynamic_action": [
+    "actionBadge",
+    "actionDesc",
+    "actionIcon",
+    "actionPoints",
+    "actionTitle",
+    "top",
+    "width"
+  ],
+  "card_progress_fit": [
+    "fitTitle",
+    "progressPercent"
+  ],
+  "file_transfer_flight": [
+    "fileName"
+  ],
+  "daraz_browser_network": [
+    "browserUrl",
+    "searchQuery"
+  ],
+  "restaurant_api_analogy": [
+    "kitchenLabel",
+    "restaurantCustomer"
+  ],
+  "smartphone_api_json": [
+    "apiEndpoint"
+  ],
+  "fastapi_pillars_swagger": [
+    "pillarItems"
+  ],
+  "punchline_freeze": [
+    "actionBadge",
+    "freezeHeadline"
+  ],
+  "progressive_flow_diagram": [
+    "flowNodes",
+    "top",
+    "width"
+  ],
+  "animated_data_chart": [
+    "chartBars",
+    "chartMaxVal",
+    "chartTitle",
+    "top",
+    "width"
+  ],
+  "chat_story_messenger": [
+    "isTyping",
+    "messengerMessages",
+    "messengerTitle",
+    "top",
+    "width"
+  ]
+}

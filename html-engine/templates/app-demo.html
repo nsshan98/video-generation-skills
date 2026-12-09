@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>App Demo</title>
+  <style>
+    :root {
+      --bg: hsl(189 38% 7%);
+      --fg: hsl(168 27% 93%);
+      --mut: hsl(170 12% 58%);
+      --card: hsl(190 40% 12%);
+      --line: hsl(189 28% 19%);
+      --acc: hsl(171 77% 64%);
+      --stage-bg: hsl(195 63% 6%);
+      --stage-fg: hsl(210 40% 98%);
+      --sub-fg: hsl(173 25% 70%);
+      --ph-bg: hsl(45 27% 95%);
+      --ph-fg: hsl(173 35% 10%);
+      --ph-border: hsl(191 28% 16%);
+      --ph-line: hsl(45 22% 86%);
+      --badge-bg: hsl(43 96% 85%);
+      --badge-fg: hsl(42 100% 21%);
+      --lb-fg: hsl(168 7% 45%);
+      --row-bg: hsl(0 0% 100%);
+      --row-fg: hsl(173 35% 10%);
+      --row-acc: hsl(175 77% 26%);
+      --row-on-bg: hsl(162 56% 94%);
+      --row-on-fg: hsl(173 35% 10%);
+      --row-on-acc: hsl(175 77% 26%);
+      --cart-line: hsl(45 18% 82%);
+      --tb-bg: hsl(173 35% 10%);
+      --tb-fg: hsl(210 40% 98%);
+      --tot-fg: hsl(43 96% 56%);
+      --pay-bg: hsl(175 77% 26%);
+      --pay-fg: hsl(210 40% 98%);
+      --pay-done-bg: hsl(142 72% 29%);
+      --pay-done-fg: hsl(210 40% 98%);
+      --chip-bg: hsl(43 96% 56%);
+      --chip-fg: hsl(40 100% 8%);
+      --fl-bg: hsl(43 96% 56%);
+      --fl-fg: hsl(40 100% 8%);
+      --acc-ring: hsl(43 96% 56%);
+      --cap-bg: rgba(6, 21, 26, .92);
+      --cap-fg: hsl(210 40% 98%);
+      --cap-dim: hsl(173 22% 78%);
+      --cap-hi-bg: hsl(43 96% 56%);
+      --cap-hi-fg: hsl(195 63% 6%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 500 16px/1.5 "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 4px 0 2px;
+    }
+
+    p.n {
+      margin: 0 0 12px;
+      color: var(--mut);
+      font-size: 14px;
+    }
+
+    .wrap {
+      position: relative;
+      width: min(100%, calc((100vh - 250px) * .5625));
+      min-width: 260px;
+      margin: 0 auto;
+      aspect-ratio: 9/16;
+      background: var(--stage-bg);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    body.export-mode main {
+      max-width: none;
+      padding: 0;
+    }
+
+    body.export-mode h1,
+    body.export-mode p.n,
+    body.export-mode .ctl,
+    body.export-mode .tg,
+    body.export-mode #go {
+      display: none !important;
+    }
+
+    body.export-mode .wrap {
+      width: 1080px;
+      height: 1920px;
+      border-radius: 0;
+      margin: 0;
+    }
+
+    .s {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 0 0;
+      overflow: hidden;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+      color: var(--stage-fg);
+      font-size: 28px;
+    }
+
+    #dbgSvg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+
+    #cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 0 0;
+      font-size: 28px;
+    }
+
+    .a {
+      position: absolute;
+      font-size: 28px;
+    }
+
+    #ttl {
+      left: 60px;
+      top: 90px;
+      width: 960px;
+      text-align: center;
+      font-size: 68px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--stage-fg);
+      background: var(--stage-bg);
+      padding: 8px 20px;
+      border-radius: 16px;
+    }
+
+    #sub {
+      left: 60px;
+      top: 215px;
+      width: 960px;
+      text-align: center;
+      font-size: 32px;
+      color: var(--sub-fg);
+      font-weight: 600;
+      background: var(--stage-bg);
+      padding: 4px 16px;
+      border-radius: 12px;
+    }
+
+    #ph {
+      left: 220px;
+      top: 290px;
+      width: 640px;
+      height: 1210px;
+      border-radius: 70px;
+      background: var(--ph-bg);
+      color: var(--ph-fg);
+      border: 10px solid var(--ph-border);
+      box-shadow: 0 50px 120px rgba(0, 0, 0, .6);
+      z-index: 2;
+    }
+
+    .hd {
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      font-weight: 700;
+      font-size: 38px;
+      border-bottom: 2px solid var(--ph-line);
+      color: var(--ph-fg);
+      z-index: 2;
+    }
+
+    .bd {
+      font-size: 24px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      border-radius: 4px;
+      padding: 6px 16px;
+      font-weight: 700;
+    }
+
+    .lb {
+      left: 40px;
+      font-size: 26px;
+      color: var(--lb-fg);
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .r {
+      left: 30px;
+      width: 570px;
+      height: 92px;
+      border-radius: 24px;
+      background: var(--row-bg);
+      color: var(--row-fg);
+      border: 2px solid var(--ph-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      font-size: 32px;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .r b {
+      color: var(--row-acc);
+    }
+
+    .r.on {
+      background: var(--row-on-bg);
+      color: var(--row-on-fg);
+      border-color: var(--row-on-acc);
+    }
+
+    .r.on b {
+      color: var(--row-on-acc);
+    }
+
+    .c {
+      left: 40px;
+      width: 550px;
+      height: 56px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 30px;
+      opacity: 0;
+      border-bottom: 2px dashed var(--cart-line);
+      align-items: center;
+      color: var(--ph-fg);
+      z-index: 2;
+    }
+
+    #tb {
+      left: 30px;
+      top: 862px;
+      width: 570px;
+      height: 130px;
+      border-radius: 30px;
+      background: var(--tb-bg);
+      color: var(--tb-fg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 36px;
+      font-size: 34px;
+      transform-origin: 50% 50%;
+      z-index: 2;
+    }
+
+    #tot {
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--tot-fg);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #pay {
+      left: 30px;
+      top: 1030px;
+      width: 570px;
+      height: 104px;
+      border-radius: 30px;
+      background: var(--pay-bg);
+      color: var(--pay-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    #spot {
+      border-radius: 30px;
+      border: 5px solid var(--acc-ring);
+      box-shadow: 0 0 28px rgba(251, 191, 36, .45);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #co {
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    #chip {
+      left: 340px;
+      top: 1525px;
+      background: var(--chip-bg);
+      color: var(--chip-fg);
+      font-weight: 700;
+      font-size: 36px;
+      border-radius: 6px;
+      padding: 8px 30px;
+      opacity: 0;
+      white-space: nowrap;
+      z-index: 6;
+    }
+
+    #cur {
+      width: 56px;
+      height: 56px;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rp {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 5px solid var(--acc-ring);
+      opacity: 0;
+      margin: -70px 0 0 -70px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .fl {
+      font-size: 34px;
+      font-weight: 700;
+      background: var(--fl-bg);
+      color: var(--fl-fg);
+      padding: 4px 14px;
+      border-radius: 12px;
+      opacity: 0;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .p {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #cap {
+      left: 40px;
+      top: 1785px;
+      width: 1000px;
+      display: flex;
+      justify-content: center;
+      padding: 0 20px;
+      z-index: 6;
+    }
+
+    #cap span {
+      background: var(--cap-bg);
+      border: 2px solid rgba(255, 255, 255, .14);
+      border-radius: 22px;
+      padding: 14px 36px;
+      font-size: 46px;
+      font-weight: 700;
+      opacity: 0;
+      max-width: 980px;
+      text-align: center;
+      line-height: 1.58;
+      color: var(--cap-fg);
+    }
+
+    #cap i {
+      font-style: normal;
+      color: var(--cap-dim);
+    }
+
+    #cap i.h {
+      color: var(--cap-hi-fg);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    #cap i.d {
+      color: var(--cap-fg);
+    }
+
+    #go {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(3, 10, 12, .35);
+      border: 0;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    #go span {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--chip-bg);
+      color: var(--chip-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      padding-left: 8px;
+    }
+
+    .ctl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .ctl button,
+    .ctl select {
+      font: inherit;
+      font-size: 15px;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 14px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    #sc {
+      flex: 1 1 140px;
+      min-width: 120px;
+      accent-color: var(--acc);
+      min-height: 44px;
+    }
+
+    .tg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 6px;
+      font-size: 15px;
+    }
+
+    .tg label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .tm {
+      font-variant-numeric: tabular-nums;
+      color: var(--mut);
+      font-size: 14px;
+      min-width: 84px;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1 id="pageTitle">App Demo</h1>
+    <p class="n">ফোকাস-জুম, স্পটলাইট, কার্সর ট্যাপ, ভাসা-সংখ্যা ও শব্দ-সিঙ্ক ক্যাপশন।</p>
+    <div class="wrap" id="wrap">
+      <div class="s" id="stage">
+        <svg id="dbgSvg" viewBox="0 0 1080 1920"></svg>
+        <div class="a" id="ttl"></div>
+        <div class="a" id="sub"></div>
+        <div id="cam">
+          <div class="a" id="ph">
+            <div id="rpLayer"></div>
+            <div class="a hd"><span id="brand"></span><span class="bd" id="badge"></span></div>
+            <div class="a lb" style="top:134px">পণ্য</div>
+            <div id="rows"></div>
+            <div class="a lb" id="cartLb" style="top:592px">কার্ট</div>
+            <div id="cartRows"></div>
+            <div class="a" id="tb"><span>মোট</span><span id="tot">৳০</span></div>
+            <div class="a" id="pay">পেমেন্ট নিন</div>
+          </div>
+          <div class="a" id="spot"></div>
+          <svg class="a" id="co" viewBox="0 0 1080 1920">
+            <rect id="cp" x="210" y="1135" width="660" height="160" rx="50" fill="none" stroke="currentColor"
+              stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+          </svg>
+          <div class="a" id="chip">নিজে নিজে হিসাব</div>
+          <div id="fx"></div>
+          <svg class="a" id="cur" viewBox="0 0 24 24">
+            <path d="M4 2l15 9-6.5 1.6L9.5 19z" fill="white" stroke="black" stroke-width="1.5"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="a" id="cap"><span id="cp1"></span></div>
+      </div>
+      <button id="go" aria-label="চালান"><span>▶</span></button>
+    </div>
+    <div class="ctl">
+      <button id="pl" type="button">▶ চালান</button>
+      <button id="rp" type="button">↺ আবার</button>
+      <input id="sc" type="range" min="0" max="10" step="0.01" value="0" aria-label="সময়" />
+      <span class="tm" id="tm">০.০ সে</span>
+      <select id="sp" aria-label="গতি">
+        <option value="0.5">০.৫×</option>
+        <option value="1" selected>১×</option>
+      </select>
+    </div>
+    <div class="tg">
+      <label><input type="checkbox" id="tz" checked /> ফোকাস-জুম</label>
+      <label><input type="checkbox" id="ts" checked /> স্পটলাইট</label>
+      <label><input type="checkbox" id="tc" checked /> কলআউট</label>
+      <label><input type="checkbox" id="tf" checked /> ভাসা-সংখ্যা ও কণা</label>
+      <label><input type="checkbox" id="ta" checked /> শব্দ</label>
+    </div>
+  </main>
+  <script type="module">
+    import {
+      seg, backOut, bnMoney, bnFloat, cameraAt, splitWords, renderWordSpans,
+      bezierCursorAt, spotlightAt, buildParticlesHtml, updateParticles, mountEngine,
+      designTime, renderDesignBgSvg, mixColor, inkFor, ensureContrast, contrastOf, surfaceContrastBg
+    } from "../core/engine.js";
+
+    const D_CFG = window.__DESIGN || null;
+    const S = window.__SCRIPT || {
+      brand: "BikroyPlus", accentColor: "rgb(15,118,110)", sampleLabel: "নমুনা",
+      title: "ট্যাপ করুন, হিসাব হয়ে যাক", subtitle: "POS বিলিং · নমুনা ডেটা",
+      items: [], taps: [], payTap: 7, captions: [], duration: 10, payButtonText: "পেমেন্ট নিন"
+    };
+    let payIdleBg = "rgb(15,118,110)";
+    let payDoneBg = "rgb(20,83,45)";
+    if (D_CFG) {
+      const st = document.getElementById("stage");
+      const pal = D_CFG.palette;
+      const bg = pal.bg;
+      const stageFg = inkFor(bg);
+      const subFg = ensureContrast(pal.muted || stageFg, bg, 4.9);
+      const flBg = surfaceContrastBg(pal.acc[1]);
+      const flFg = inkFor(flBg);
+
+      st.style.background = bg;
+      st.style.color = stageFg;
+      st.style.fontFamily = `'${D_CFG.typography.bodyFont}', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif`;
+      st.style.setProperty("--stage-bg", bg);
+      st.style.setProperty("--stage-fg", stageFg);
+      st.style.setProperty("--sub-fg", subFg);
+      st.style.setProperty("--fl-bg", flBg);
+      st.style.setProperty("--fl-fg", flFg);
+      st.style.setProperty("--acc-ring", pal.acc[1]);
+      document.getElementById("co").style.color = pal.acc[1];
+
+      document.getElementById("ttl").style.fontFamily = `'${D_CFG.typography.displayFont}', 'Hind Siliguri', sans-serif`;
+      // Keep #cap in the bottom safe band so zoomed #ph header never collides with it
+      const capSpan = document.getElementById("cp1");
+      const cForm = D_CFG.composition.caption.form;
+      let capBg = "rgb(6,21,26)";
+      if (cForm === "tape") {
+        capBg = surfaceContrastBg(pal.acc[1]);
+        capSpan.style.borderRadius = "8px";
+        capSpan.style.transform = "rotate(-1.5deg)";
+      } else if (cForm === "outline") {
+        capBg = surfaceContrastBg(bg);
+        capSpan.style.background = capBg;
+        capSpan.style.border = "none";
+      } else if (cForm === "band") {
+        capBg = surfaceContrastBg(pal.acc[0]);
+        capSpan.style.borderRadius = "14px";
+        capSpan.style.width = "100%";
+      }
+      const capFg = inkFor(capBg);
+      const capDim = ensureContrast(mixColor(capFg, capBg, 0.12), capBg, 5.4);
+      const capHiFg = ensureContrast(pal.acc[1] === capBg ? pal.acc[0] : pal.acc[1], capBg, 5.2);
+      if (cForm !== "outline") st.style.setProperty("--cap-bg", capBg);
+      st.style.setProperty("--cap-fg", capFg);
+      st.style.setProperty("--cap-dim", capDim);
+      st.style.setProperty("--cap-hi-fg", capHiFg);
+
+      const phEl = document.getElementById("ph");
+      const devFam = D_CFG.blocks?.device?.family || "bezel-light";
+      phEl.style.borderRadius = Math.max(24, Math.min(72, D_CFG.shape.radius + 28)) + "px";
+      let phBg = pal.surface;
+      let phBorder = pal.acc[0];
+      if (devFam === "bezel-dark" || devFam === "minimal-outline") {
+        phBg = "rgb(15,23,42)";
+      } else if (devFam === "glass-frame") {
+        phBg = pal.surface;
+        phBorder = pal.acc[1];
+      } else if (devFam === "tilted-card") {
+        phEl.style.rotate = (Math.sign(D_CFG.blocks?.device?.tilt || 1) * 0.45) + "deg";
+      } else if (devFam === "floating-flat") {
+        phEl.style.borderWidth = "4px";
+      }
+      const phFg = inkFor(phBg);
+      const lbFg = phFg;
+      const rawRowBg = contrastOf(phBg, "rgb(255,255,255)") < 1.3 ? "rgb(255,255,255)" : mixColor(phBg, "rgb(255,255,255)", 0.08);
+      const rowBg = surfaceContrastBg(rawRowBg, 5.6);
+      const rowFg = inkFor(rowBg);
+      const rowAcc = ensureContrast(pal.acc[0], rowBg, 5.4);
+      const rowOnBg = surfaceContrastBg(mixColor(rowBg, pal.acc[0], 0.16), 5.6);
+      const rowOnFg = inkFor(rowOnBg);
+      const rowOnAcc = ensureContrast(pal.acc[0], rowOnBg, 5.4);
+      const badgeBg = surfaceContrastBg(pal.acc[1]);
+      const badgeFg = inkFor(badgeBg);
+      const tbBg = contrastOf(phBg, "rgb(16,33,31)") > 2.5 ? "rgb(16,33,31)" : mixColor(phBg, "rgb(248,250,252)", 0.12);
+      const tbFg = inkFor(tbBg);
+      const totFg = ensureContrast(pal.acc[1], tbBg, 4.9);
+      payIdleBg = surfaceContrastBg(pal.acc[0]);
+      const payFg = inkFor(payIdleBg);
+      const chipBg = surfaceContrastBg(pal.acc[1]);
+      const chipFg = inkFor(chipBg);
+
+      st.style.setProperty("--ph-bg", phBg);
+      st.style.setProperty("--ph-fg", phFg);
+      st.style.setProperty("--ph-border", phBorder);
+      st.style.setProperty("--ph-line", mixColor(phBg, phFg, 0.16));
+      st.style.setProperty("--lb-fg", lbFg);
+      st.style.setProperty("--row-bg", rowBg);
+      st.style.setProperty("--row-fg", rowFg);
+      st.style.setProperty("--row-acc", rowAcc);
+      st.style.setProperty("--row-on-bg", rowOnBg);
+      st.style.setProperty("--row-on-fg", rowOnFg);
+      st.style.setProperty("--row-on-acc", rowOnAcc);
+      st.style.setProperty("--cart-line", mixColor(phBg, phFg, 0.2));
+      st.style.setProperty("--badge-bg", badgeBg);
+      st.style.setProperty("--badge-fg", badgeFg);
+      st.style.setProperty("--tb-bg", tbBg);
+      st.style.setProperty("--tb-fg", tbFg);
+      st.style.setProperty("--tot-fg", totFg);
+      st.style.setProperty("--pay-bg", payIdleBg);
+      st.style.setProperty("--pay-fg", payFg);
+      st.style.setProperty("--chip-bg", chipBg);
+      st.style.setProperty("--chip-fg", chipFg);
+    }
+    const D = S.duration || 10;
+    const payTap = S.payTap || Math.max(2, D - 2.5);
+    const items = (S.items || []).slice(0, 4);
+    const taps = (S.taps && S.taps.length ? S.taps : items.map((_, i) => ({ t: 1.6 + i * 1.1, row: i })))
+      .filter((x) => x.row < items.length);
+
+    document.getElementById("pageTitle").textContent = `${S.brand} — ${S.title || "App Demo"}`;
+    document.getElementById("ttl").textContent = S.title || "ট্যাপ করুন, হিসাব হয়ে যাক";
+    document.getElementById("sub").textContent = S.subtitle || `${S.brand} · ${S.sampleLabel || "নমুনা"}`;
+    document.getElementById("brand").textContent = S.brand;
+    document.getElementById("badge").textContent = S.sampleLabel || "নমুনা";
+    const payBtn = document.getElementById("pay");
+    const payIdleText = S.payButtonText || "পেমেন্ট নিন";
+    payBtn.textContent = payIdleText;
+
+    // Structural variety: device form, content layout, screen order, cursor path
+    const devCfg = D_CFG?.blocks?.device || {};
+    const devForm = devCfg.form || "phone";
+    const cLayout = devCfg.contentLayout || "list";
+    const sOrder = cLayout === "split" ? "split-columns" : (devCfg.screenOrder || "products-first");
+    const cursorEntry = devCfg.cursorEntry || "right";
+
+    const DEV_GEOM = {
+      phone: { left: 220, top: 290, w: 640, h: 1210, r: 56 },
+      tablet: { left: 100, top: 300, w: 880, h: 1160, r: 32 },
+      "pos-terminal": { left: 170, top: 285, w: 740, h: 1180, r: 20 },
+      "browser-window": { left: 80, top: 320, w: 920, h: 1120, r: 16 },
+      "floating-card": { left: 150, top: 300, w: 780, h: 1160, r: 28 },
+    };
+    const dg = DEV_GEOM[devForm] || DEV_GEOM.phone;
+    const phLeft = dg.left;
+    const phTop = dg.top;
+    const phEl2 = document.getElementById("ph");
+    phEl2.style.left = phLeft + "px";
+    phEl2.style.top = phTop + "px";
+    phEl2.style.width = dg.w + "px";
+    phEl2.style.height = dg.h + "px";
+    phEl2.style.borderRadius = dg.r + "px";
+    if (devForm === "pos-terminal") phEl2.style.borderTopWidth = "26px";
+    if (devForm === "browser-window") {
+      document.getElementById("brand").textContent = `● ● ●  ${S.brand}`;
+    }
+
+    const innerW = dg.w - 80; // padding inside #ph
+    const prodTop = sOrder === "cart-top" ? 450 : 170;
+    const cartTop = sOrder === "cart-top" ? 900 : 640;
+    const tbTop = cLayout === "split" ? 640 : (sOrder === "cart-top" ? 145 : 862);
+    const payTop = cLayout === "split" ? 805 : (sOrder === "cart-top" ? 295 : 1015);
+    const prodLbEl = document.querySelector(".lb");
+    const cartLbEl = document.getElementById("cartLb");
+    const tbEl = document.getElementById("tb");
+
+    if (cLayout === "split") {
+      const colW1 = Math.floor(innerW * 0.52);
+      const colW2 = innerW - colW1 - 24;
+      const col2Left = 30 + colW1 + 24;
+      prodLbEl.style.left = "30px"; prodLbEl.style.top = "128px";
+      cartLbEl.style.left = col2Left + "px"; cartLbEl.style.top = "128px";
+      tbEl.style.left = col2Left + "px"; tbEl.style.top = tbTop + "px"; tbEl.style.width = colW2 + "px"; tbEl.style.padding = "0 18px";
+      document.getElementById("tot").style.fontSize = colW2 < 300 ? "34px" : "46px";
+      payBtn.style.left = col2Left + "px"; payBtn.style.top = payTop + "px"; payBtn.style.width = colW2 + "px"; payBtn.style.fontSize = colW2 < 300 ? "26px" : "32px";
+    } else {
+      prodLbEl.style.left = "40px"; prodLbEl.style.top = (prodTop - 36) + "px";
+      cartLbEl.style.left = "40px"; cartLbEl.style.top = (cartTop - 48) + "px";
+      tbEl.style.left = "30px"; tbEl.style.top = tbTop + "px"; tbEl.style.width = innerW + "px";
+      payBtn.style.left = "30px"; payBtn.style.top = payTop + "px"; payBtn.style.width = innerW + "px";
+    }
+
+    // Build product rows/tiles and cart rows dynamically
+    const rowsEl = document.getElementById("rows");
+    const cartEl = document.getElementById("cartRows");
+    const ICONS = ["🛒", "📦", "🧴", "🌾"];
+    const rowGeom = [];
+    items.forEach((it, idx) => {
+      const r = document.createElement("div");
+      r.className = "a r";
+      r.id = `r${idx}`;
+      let rx = 30, ry = prodTop + idx * 104, rw = innerW, rh = 92;
+      if (cLayout === "grid") {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        rw = Math.floor((innerW - 20) / 2);
+        rh = 178;
+        rx = 30 + col * (rw + 20);
+        ry = prodTop + row * 196;
+        r.style.flexDirection = "column";
+        r.style.justifyContent = "center";
+        r.style.gap = "8px";
+        r.style.textAlign = "center";
+        r.style.fontSize = "24px";
+        r.style.lineHeight = "1.2";
+      } else if (cLayout === "split") {
+        rw = Math.floor(innerW * 0.52);
+        rx = 30;
+        ry = 172 + idx * 124;
+        rh = 110;
+        r.style.fontSize = rw < 320 ? "21px" : "26px";
+        r.style.lineHeight = "1.2";
+        r.style.padding = "6px 14px";
+        r.style.gap = "8px";
+      } else if (it.name.length > 18 || rw < 620) {
+        r.style.fontSize = "24px";
+        r.style.lineHeight = "1.2";
+        r.style.gap = "10px";
+      }
+      r.style.left = rx + "px";
+      r.style.top = ry + "px";
+      r.style.width = rw + "px";
+      r.style.height = rh + "px";
+      const labelHtml = cLayout === "cards" ? `${ICONS[idx % ICONS.length]} ${it.name}` : it.name;
+      r.innerHTML = `<span>${labelHtml}</span><b>${bnMoney(it.price)}</b>`;
+      rowsEl.appendChild(r);
+      rowGeom.push({ rx, ry, rw, rh });
+    });
+    taps.forEach((tp, idx) => {
+      const it = items[tp.row];
+      const c = document.createElement("div");
+      c.className = "a c";
+      c.id = `c${idx}`;
+      if (cLayout === "split") {
+        const colW1 = Math.floor(innerW * 0.52);
+        const colW2 = innerW - colW1 - 24;
+        c.style.left = (30 + colW1 + 24) + "px";
+        c.style.width = colW2 + "px";
+        c.style.top = (176 + idx * 84) + "px";
+        c.style.height = "72px";
+        c.style.fontSize = colW2 < 300 ? "21px" : "25px";
+        c.style.lineHeight = "1.2";
+        c.style.gap = "8px";
+      } else {
+        c.style.left = "40px";
+        c.style.width = (innerW - 20) + "px";
+        c.style.top = (cartTop + idx * 60) + "px";
+        if (it.name.length > 18) c.style.fontSize = "24px";
+      }
+      c.innerHTML = `<span>${it.name}</span><b>${bnMoney(it.price)}</b>`;
+      cartEl.appendChild(c);
+    });
+
+    // Tap coordinates in stage space computed from actual row/tile geometry
+    const tapData = taps.map((tp, idx) => {
+      const g = rowGeom[tp.row] || { rx: 30, ry: prodTop, rw: innerW, rh: 92 };
+      return {
+        t: tp.t,
+        row: tp.row,
+        price: items[tp.row].price,
+        x: phLeft + g.rx + Math.round(g.rw * 0.72),
+        y: phTop + g.ry + Math.round(g.rh * 0.5),
+        boxLeft: phLeft + g.rx - 4,
+        boxTop: phTop + g.ry - 4,
+        boxW: g.rw + 8,
+        boxH: g.rh + 8,
+        idx,
+      };
+    });
+    const PAY = {
+      t: payTap,
+      x: phLeft + parseInt(payBtn.style.left || "30", 10) + Math.round(parseInt(payBtn.style.width || String(innerW), 10) / 2),
+      y: phTop + payTop + 52,
+      boxLeft: phLeft + parseInt(payBtn.style.left || "30", 10) - 4,
+      boxTop: phTop + payTop - 4,
+      boxW: parseInt(payBtn.style.width || String(innerW), 10) + 8,
+      boxH: 112,
+    };
+    const TB = {
+      boxLeft: phLeft + parseInt(tbEl.style.left || "30", 10) - 4,
+      boxTop: phTop + tbTop - 4,
+      boxW: parseInt(tbEl.style.width || String(innerW), 10) + 8,
+      boxH: 138,
+    };
+
+    // Build camera keyframes, spotlight intervals, cursor waypoints
+    const cam = [[0, 540, 960, 1], [0.9, 540, 920, 1.04]];
+    const spots = [];
+    const entryPt = cursorEntry === "left" ? [0.7, 120, 520] : cursorEntry === "bottom" ? [0.7, 860, 1400] : [0.7, 940, 520];
+    const wp = [entryPt];
+    tapData.forEach((tp) => {
+      cam.push([Math.max(1.0, tp.t - 0.25), 545, 840, 1.12]);
+      spots.push([tp.t - 0.2, tp.t + 0.6, [tp.boxLeft, tp.boxTop, tp.boxW, tp.boxH]]);
+      wp.push([tp.t, tp.x, tp.y], [tp.t + 0.16, tp.x, tp.y]);
+    });
+    const lastTapT = tapData.length ? tapData[tapData.length - 1].t : 3.5;
+    const totalFocusT = Math.min(payTap - 0.8, lastTapT + 0.9);
+    cam.push([totalFocusT, 545, 1100, 1.10], [payTap - 0.4, 540, 1140, 1.08], [payTap + 0.5, 540, 1140, 1.06], [Math.min(D, payTap + 1.7), 540, 960, 1], [D, 540, 960, 1]);
+    spots.push([totalFocusT, payTap - 0.5, [TB.boxLeft, TB.boxTop, TB.boxW, TB.boxH]], [payTap - 0.25, payTap + 0.45, [PAY.boxLeft, PAY.boxTop, PAY.boxW, PAY.boxH]]);
+    wp.push([totalFocusT + 0.1, PAY.x + 120, TB.boxTop + 60], [payTap - 0.5, PAY.x + 120, TB.boxTop + 60], [payTap - 0.1, PAY.x + 20, PAY.y], [payTap + 0.3, PAY.x + 20, PAY.y]);
+
+    // Pre-split captions into word timings
+    const capSegs = (S.captions || []).map((c) => ({
+      start: c.start,
+      end: c.end,
+      words: splitWords(c.text, c.start, c.end),
+    }));
+
+    // FX DOM: ripples (inside #ph behind rows) + floating numbers + 28 confetti particles
+    let rpHtml = "";
+    for (let i = 0; i <= tapData.length; i++) rpHtml += `<div class="a rp" id="rp${i}"></div>`;
+    document.getElementById("rpLayer").innerHTML = rpHtml;
+    let fxHtml = "";
+    tapData.forEach((tp, i) => { fxHtml += `<div class="a fl" id="fl${i}">+${bnMoney(tp.price)}</div>`; });
+    fxHtml += buildParticlesHtml(28, "pt");
+    document.getElementById("fx").innerHTML = fxHtml;
+
+    // Deterministic SFX events
+    const events = [{ t: 1.15, k: "whoosh" }, { t: totalFocusT, k: "whoosh" }, { t: totalFocusT + 0.5, k: "pop" }, { t: payTap + 0.05, k: "chime" }];
+    tapData.forEach((tp) => {
+      events.push({ t: tp.t, k: "click" });
+      [0.12, 0.2, 0.28, 0.36, 0.44].forEach((d) => events.push({ t: tp.t + d, k: "tick" }));
+    });
+    events.push({ t: payTap, k: "click" });
+
+    const onCheck = (id) => {
+      const el = document.getElementById(id);
+      return el ? el.checked : true;
+    };
+
+    mountEngine({
+      duration: D,
+      events,
+      initialT: 0,
+      onRender(rawT) {
+        const t = designTime(rawT, D_CFG);
+        const useZoom = onCheck("tz");
+        const useSpot = onCheck("ts");
+        const useCallout = onCheck("tc");
+        const useFloat = onCheck("tf");
+
+        const { cx, cy, scale } = useZoom ? cameraAt(t, cam) : { cx: 540, cy: 960, scale: 1 };
+        document.getElementById("cam").style.transform = `translate(${540 - cx * scale}px,${960 - cy * scale}px) scale(${scale})`;
+        const dbg = document.getElementById("dbgSvg");
+        if (D_CFG && dbg) dbg.innerHTML = renderDesignBgSvg(D_CFG, t);
+
+        const pe = seg(t, 0, 0.8);
+        const shake = t > payTap + 0.05 && t < payTap + 0.55 ? Math.sin((t - payTap) * 70) * 9 * (1 - (t - payTap) / 0.55) : 0;
+        const ph = document.getElementById("ph");
+        const pxDrift = devForm === "floating-card" ? Math.sin(t * 0.9) * 14 : 0;
+        ph.style.opacity = String(seg(t, 0, 0.25));
+        ph.style.transform = `translate(${shake + pxDrift}px,${(1 - pe) * 90}px)`;
+
+        const ttlOp = (t >= 0.05 && t < 0.78) ? 1 : 0;
+        document.getElementById("ttl").style.opacity = String(ttlOp);
+        document.getElementById("sub").style.opacity = String(ttlOp);
+
+        let tot = 0;
+        let bump = 0;
+        tapData.forEach((tp, i) => {
+          const d = t - tp.t;
+          const rEl = document.getElementById(`r${tp.row}`);
+          rEl.className = "a r" + (t >= tp.t ? " on" : "");
+          rEl.style.transform = d > 0 && d < 0.25 ? "scale(.96)" : "none";
+
+          const cEl = document.getElementById(`c${i}`);
+          const cq = seg(t, tp.t + 0.05, tp.t + 0.22);
+          cEl.style.opacity = t >= tp.t + 0.05 ? "1" : "0";
+          cEl.style.transform = `translateY(${(1 - cq) * 10}px)`;
+
+          tot += tp.price * seg(t, tp.t + 0.1, tp.t + 0.6);
+          if (t > tp.t + 0.1) bump = Math.max(bump, Math.exp(-(t - tp.t - 0.1) * 7));
+
+          const fl = document.getElementById(`fl${i}`);
+          const fe = t - tp.t - 0.1;
+          const showF = useFloat && fe > 0 && fe < 0.85;
+          fl.style.opacity = showF ? "1" : "0";
+          fl.style.left = "680px";
+          fl.style.right = "auto";
+          fl.style.top = 1515 - 15 * fe + "px";
+
+          const rp = document.getElementById(`rp${i}`);
+          const rr = d > 0 && d < 0.6;
+          rp.style.opacity = rr ? String(0.7 * (1 - d / 0.6)) : "0";
+          rp.style.left = (tp.x - phLeft) + "px";
+          rp.style.top = (tp.y - phTop) + "px";
+          rp.style.transform = `scale(${0.2 + (d / 0.6) * 1.6})`;
+        });
+
+        document.getElementById("tot").textContent = bnMoney(tot);
+        document.getElementById("tb").style.transform = `scale(${1 + 0.07 * bump})`;
+
+        const pd = t - PAY.t;
+        const payRp = document.getElementById(`rp${tapData.length}`);
+        const prr = pd > 0 && pd < 0.6;
+        payRp.style.opacity = prr ? String(0.7 * (1 - pd / 0.6)) : "0";
+        payRp.style.left = (PAY.x - phLeft) + "px";
+        payRp.style.top = (PAY.y - phTop) + "px";
+        payRp.style.transform = `scale(${0.2 + (pd / 0.6) * 1.6})`;
+
+        const paid = t >= PAY.t + 0.05;
+        payBtn.textContent = paid ? "✓ পেমেন্ট সম্পন্ন" : payIdleText;
+        const activePayBg = paid ? payDoneBg : payIdleBg;
+        payBtn.style.background = activePayBg;
+        payBtn.style.color = inkFor(activePayBg);
+        payBtn.style.transform = pd > 0 && pd < 0.2 ? "scale(.95)" : (t > payTap - 1.0 && t < PAY.t ? `scale(${1 + 0.03 * Math.sin((t - (payTap - 1)) * 10)})` : "none");
+
+        const sp = spotlightAt(t, spots);
+        const spEl = document.getElementById("spot");
+        spEl.style.opacity = useSpot ? String(sp.opacity) : "0";
+        spEl.style.left = sp.rect[0] + "px";
+        spEl.style.top = sp.rect[1] + "px";
+        spEl.style.width = sp.rect[2] + "px";
+        spEl.style.height = sp.rect[3] + "px";
+
+        const coShow = useCallout && t > totalFocusT && t < payTap - 0.35;
+        const cpEl = document.getElementById("cp");
+        cpEl.style.strokeDashoffset = String(1 - seg(t, totalFocusT, totalFocusT + 0.65));
+        cpEl.style.opacity = coShow ? "1" : "0";
+        const chipEl = document.getElementById("chip");
+        chipEl.style.opacity = useCallout && t > totalFocusT + 0.45 && t < payTap - 0.35 ? "1" : "0";
+        chipEl.style.transform = `scale(${Math.min(1, Math.max(0.85, backOut((t - (totalFocusT + 0.45)) / 0.2)))})`;
+
+        updateParticles("pt", 28, t, PAY.t + 0.05, PAY.x, PAY.y, useFloat);
+
+        const cur = bezierCursorAt(t, wp, [...tapData.map((x) => x.t), PAY.t]);
+        const cuEl = document.getElementById("cur");
+        cuEl.style.opacity = cur.visible ? String(cur.opacity) : "0";
+        if (cur.visible) cuEl.style.transform = `translate(${cur.x}px,${cur.y}px) scale(${cur.scale})`;
+
+        const activeCap = capSegs.find((c) => t >= c.start && t <= c.end);
+        const capSpan = document.getElementById("cp1");
+        if (!activeCap) {
+          capSpan.style.opacity = "0";
+        } else {
+          capSpan.style.opacity = "1";
+          capSpan.innerHTML = renderWordSpans(activeCap.words, t);
+        }
+
+        const tmEl = document.getElementById("tm");
+        if (tmEl) tmEl.textContent = `${bnFloat(t)} / ${bnFloat(D)} সে`;
+      },
+    });
+  </script>
+</body>
+
+</html>

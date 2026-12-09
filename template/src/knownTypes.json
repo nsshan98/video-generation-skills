@@ -54,5 +54,31 @@
     "wedding_feast",
     "wisdom_takeaway",
     "xerox_machine"
+  ],
+  "mgTypes": [
+    "app_demo",
+    "apple_hero",
+    "checklist",
+    "comparison",
+    "flow",
+    "interactive_bento",
+    "interactive_phone",
+    "play_store_morph",
+    "quote_cta",
+    "time",
+    "web_browser_demo"
+  ],
+  "overlayKeys": [
+    "cyberHud",
+    "cinematicOverlay",
+    "progressBar",
+    "subtitlePill",
+    "kineticText",
+    "countUp",
+    "tornPaperCard",
+    "particleBurst",
+    "interactiveCursor",
+    "bentoShowcase",
+    "appScreen"
   ]
 }

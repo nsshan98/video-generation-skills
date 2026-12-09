@@ -2,243 +2,680 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "durationInFrames": 720,
-  "title": "Dynamic Explainer Video",
-  "progressBar": {
-    "enabled": true,
-    "color": "#38BDF8",
-    "height": 5,
-    "glow": true
-  },
-  "autoSfx": false,
+  "durationInFrames": 1097,
+  "title": "BikroyPlus App Demo",
+  "progressBar": true,
+  "autoSfx": true,
   "items": [
     {
       "type": "motion-graphics-scene",
       "start": 0,
-      "duration": 3.5,
+      "duration": 3.01,
       "mgType": "apple_hero",
       "title": "",
-      "subtitle": "",
-      "accentColor": "#38BDF8",
-      "narration": "",
+      "subtitle": "দিন শেষে হিসাব মেলে না?",
+      "accentColor": "#EF4444",
+      "narration": "দিন শেষে হিসাব মেলে না?",
+      "words": [
+        {
+          "word": "দিন",
+          "start": 0,
+          "end": 0.45
+        },
+        {
+          "word": "শেষে",
+          "start": 0.45,
+          "end": 1
+        },
+        {
+          "word": "হিসাব",
+          "start": 1,
+          "end": 1.67
+        },
+        {
+          "word": "মেলে",
+          "start": 1.67,
+          "end": 2.23
+        },
+        {
+          "word": "না?",
+          "start": 2.23,
+          "end": 3.01
+        }
+      ],
       "highlightWords": [],
-      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
-      "kineticText": {
-        "text": "নতুন স্মার্ট অডিও বাডস এখন",
-        "style": "typewriter",
-        "fontSize": 64,
-        "color": "#FFFFFF",
-        "accentColor": "#38BDF8",
-        "top": 780
+      "tornPaperCard": {
+        "quote": "রোজ রাতে খাতার হিসাব মেলে না",
+        "author": "রহিম ভাই"
       },
-      "shotcraftCamera": {
-        "preset": "2.5d_tilt",
-        "intensity": 0.65
+      "kineticText": {
+        "text": "হিসাব মেলে না? ✗",
+        "style": "pop",
+        "color": "#EF4444"
       }
     },
     {
-      "type": "motion-graphics-scene",
-      "start": 3.1,
-      "duration": 3.5,
-      "mgType": "apple_hero",
-      "title": "",
-      "subtitle": "",
-      "accentColor": "#38BDF8",
-      "narration": "",
-      "highlightWords": [],
-      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
-      "kineticText": {
-        "text": "৪০ শতাংশ ছাড়ে পাওয়া যাচ্ছে।",
-        "style": "3d_flip",
-        "fontSize": 64,
-        "color": "#FFFFFF",
-        "accentColor": "#38BDF8",
-        "top": 780
-      },
-      "transition": {
-        "type": "fade",
-        "durationFrames": 12
-      },
-      "shotcraftCamera": {
-        "preset": "dolly_zoom",
-        "intensity": 0.65
-      }
+      "type": "audio",
+      "src": "generated/bikroyplus/audio/vo-1.mp3",
+      "start": 0,
+      "duration": 3.01,
+      "volume": 1
     },
     {
       "type": "motion-graphics-scene",
-      "start": 6.2,
-      "duration": 3,
-      "mgType": "apple_hero",
+      "start": 3.01,
+      "duration": 7.79,
+      "mgType": "comparison",
       "title": "",
-      "subtitle": "",
-      "accentColor": "#38BDF8",
-      "narration": "",
+      "subtitle": "খাতায় সময় যায়, স্টক ও বাকি ভুলে যাই",
+      "accentColor": "#F59E0B",
+      "narration": "খাতায় লিখতে সময় যায়, স্টক শেষ হলে বোঝা যায় না, বাকির হিসাব ভুলে যাই।",
+      "words": [
+        {
+          "word": "খাতায়",
+          "start": 0,
+          "end": 0.69
+        },
+        {
+          "word": "লিখতে",
+          "start": 0.69,
+          "end": 1.28
+        },
+        {
+          "word": "সময়",
+          "start": 1.28,
+          "end": 1.77
+        },
+        {
+          "word": "যায়,",
+          "start": 1.77,
+          "end": 2.51
+        },
+        {
+          "word": "স্টক",
+          "start": 2.51,
+          "end": 3.01
+        },
+        {
+          "word": "শেষ",
+          "start": 3.01,
+          "end": 3.4
+        },
+        {
+          "word": "হলে",
+          "start": 3.4,
+          "end": 3.8
+        },
+        {
+          "word": "বোঝা",
+          "start": 3.8,
+          "end": 4.29
+        },
+        {
+          "word": "যায়",
+          "start": 4.29,
+          "end": 4.78
+        },
+        {
+          "word": "না,",
+          "start": 4.78,
+          "end": 5.32
+        },
+        {
+          "word": "বাকির",
+          "start": 5.32,
+          "end": 5.92
+        },
+        {
+          "word": "হিসাব",
+          "start": 5.92,
+          "end": 6.51
+        },
+        {
+          "word": "ভুলে",
+          "start": 6.51,
+          "end": 7
+        },
+        {
+          "word": "যাই।",
+          "start": 7,
+          "end": 7.79
+        }
+      ],
       "highlightWords": [],
-      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
-      "kineticText": {
-        "text": "আগের মডেলের তুলনায় এর",
-        "style": "blur_snap",
-        "fontSize": 64,
-        "color": "#FFFFFF",
-        "accentColor": "#38BDF8",
-        "top": 780
-      },
-      "transition": {
-        "type": "wipe",
-        "direction": "from-left",
-        "durationFrames": 12
-      },
-      "shotcraftCamera": {
-        "preset": "float_perspective",
-        "intensity": 0.65
+      "bentoShowcase": {
+        "title": "দোকানের ৩টি সমস্যা",
+        "badge": "সমস্যা",
+        "position": {
+          "top": 360,
+          "width": 940
+        },
+        "cards": [
+          {
+            "title": "খাতায় সময় যায়",
+            "value": "ধীরগতি",
+            "accentColor": "#EF4444"
+          },
+          {
+            "title": "স্টক বোঝা যায় না",
+            "value": "খালি তাক",
+            "accentColor": "#F59E0B"
+          },
+          {
+            "title": "বাকি ভুলে যাই",
+            "value": "হিসাব নেই",
+            "accentColor": "#94A3B8"
+          }
+        ]
       }
     },
     {
-      "type": "motion-graphics-scene",
-      "start": 8.8,
-      "duration": 3,
-      "mgType": "apple_hero",
-      "title": "",
-      "subtitle": "",
-      "accentColor": "#38BDF8",
-      "narration": "",
-      "highlightWords": [],
-      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
-      "kineticText": {
-        "text": "ব্যাটারি চলে দ্বিগুণ সময়।",
-        "style": "stagger_wave",
-        "fontSize": 64,
-        "color": "#FFFFFF",
-        "accentColor": "#38BDF8",
-        "top": 780
-      },
-      "transition": {
-        "type": "flip",
-        "direction": "from-right",
-        "durationFrames": 12
-      },
-      "shotcraftCamera": {
-        "preset": "hero_reveal",
-        "intensity": 0.65
-      }
+      "type": "audio",
+      "src": "generated/bikroyplus/audio/vo-2.mp3",
+      "start": 3.01,
+      "duration": 7.79,
+      "volume": 1
     },
     {
       "type": "motion-graphics-scene",
-      "start": 11.4,
-      "duration": 3.9,
-      "mgType": "apple_hero",
+      "start": 10.8,
+      "duration": 6.37,
+      "mgType": "flow",
       "title": "",
-      "subtitle": "",
-      "accentColor": "#38BDF8",
-      "narration": "",
+      "subtitle": "বিক্রি, স্টক আর হিসাব এক জায়গায়",
+      "accentColor": "#22C55E",
+      "narration": "BikroyPlus-এ সব এক জায়গায়: বিক্রি, স্টক আর হিসাব।",
+      "words": [
+        {
+          "word": "BikroyPlus-এ",
+          "start": 0,
+          "end": 1.55
+        },
+        {
+          "word": "সব",
+          "start": 1.55,
+          "end": 1.87
+        },
+        {
+          "word": "এক",
+          "start": 1.87,
+          "end": 2.19
+        },
+        {
+          "word": "জায়গায়:",
+          "start": 2.19,
+          "end": 3.43
+        },
+        {
+          "word": "বিক্রি,",
+          "start": 3.43,
+          "end": 4.44
+        },
+        {
+          "word": "স্টক",
+          "start": 4.44,
+          "end": 4.98
+        },
+        {
+          "word": "আর",
+          "start": 4.98,
+          "end": 5.3
+        },
+        {
+          "word": "হিসাব।",
+          "start": 5.3,
+          "end": 6.37
+        }
+      ],
       "highlightWords": [],
-      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
-      "kineticText": {
-        "text": "প্রথমে আপনার পছন্দের রঙ বেছে নিন,",
-        "style": "typewriter",
-        "fontSize": 64,
-        "color": "#FFFFFF",
-        "accentColor": "#38BDF8",
-        "top": 780
-      },
-      "transition": {
-        "type": "wipe",
-        "direction": "from-bottom",
-        "durationFrames": 12
-      },
-      "shotcraftCamera": {
-        "preset": "2.5d_tilt",
-        "intensity": 0.65
+      "appScreen": {
+        "screen": "report",
+        "appName": "BikroyPlus",
+        "accentColor": "#22C55E",
+        "width": 680,
+        "top": 360,
+        "metrics": [
+          {
+            "label": "বিক্রি (POS)",
+            "to": 8500
+          },
+          {
+            "label": "স্টক ট্র্যাকিং",
+            "to": 120
+          },
+          {
+            "label": "দৈনিক হিসাব",
+            "to": 4500
+          }
+        ],
+        "sampleLabel": "নমুনা"
       }
     },
     {
-      "type": "motion-graphics-scene",
-      "start": 14.9,
-      "duration": 3.9,
-      "mgType": "apple_hero",
-      "title": "",
-      "subtitle": "",
-      "accentColor": "#38BDF8",
-      "narration": "",
-      "highlightWords": [],
-      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
-      "kineticText": {
-        "text": "তারপর ফ্রি হোম ডেলিভারি উপভোগ করুন।",
-        "style": "3d_flip",
-        "fontSize": 64,
-        "color": "#FFFFFF",
-        "accentColor": "#38BDF8",
-        "top": 780
-      },
-      "transition": {
-        "type": "slide",
-        "direction": "from-right",
-        "durationFrames": 12
-      },
-      "shotcraftCamera": {
-        "preset": "dolly_zoom",
-        "intensity": 0.65
-      }
+      "type": "audio",
+      "src": "generated/bikroyplus/audio/vo-3.mp3",
+      "start": 10.8,
+      "duration": 6.37,
+      "volume": 1
     },
     {
       "type": "motion-graphics-scene",
-      "start": 18.4,
-      "duration": 3,
-      "mgType": "apple_hero",
+      "start": 17.17,
+      "duration": 5.37,
+      "mgType": "app_demo",
       "title": "",
-      "subtitle": "",
-      "accentColor": "#38BDF8",
-      "narration": "",
+      "subtitle": "ট্যাপ করলেই মোট দাম হিসাব (নমুনা: ৳৩৫৫)",
+      "accentColor": "#22C55E",
+      "narration": "পণ্য ট্যাপ করুন, মোট দাম নিজে নিজে হিসাব হয়ে যায়।",
+      "words": [
+        {
+          "word": "পণ্য",
+          "start": 0,
+          "end": 0.48
+        },
+        {
+          "word": "ট্যাপ",
+          "start": 0.48,
+          "end": 1.05
+        },
+        {
+          "word": "করুন,",
+          "start": 1.05,
+          "end": 1.76
+        },
+        {
+          "word": "মোট",
+          "start": 1.76,
+          "end": 2.14
+        },
+        {
+          "word": "দাম",
+          "start": 2.14,
+          "end": 2.52
+        },
+        {
+          "word": "নিজে",
+          "start": 2.52,
+          "end": 2.99
+        },
+        {
+          "word": "নিজে",
+          "start": 2.99,
+          "end": 3.47
+        },
+        {
+          "word": "হিসাব",
+          "start": 3.47,
+          "end": 4.04
+        },
+        {
+          "word": "হয়ে",
+          "start": 4.04,
+          "end": 4.51
+        },
+        {
+          "word": "যায়।",
+          "start": 4.51,
+          "end": 5.37
+        }
+      ],
       "highlightWords": [],
-      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
-      "kineticText": {
-        "text": "মাত্র ৯৯৯ টাকায় প্রিমিয়াম",
-        "style": "blur_snap",
-        "fontSize": 64,
-        "color": "#FFFFFF",
-        "accentColor": "#38BDF8",
-        "top": 780
+      "interactiveCursor": {
+        "startX": 820,
+        "startY": 1450,
+        "targetX": 540,
+        "targetY": 720,
+        "clickFrame": 20
       },
-      "transition": {
-        "type": "slide",
-        "direction": "from-left",
-        "durationFrames": 12
-      },
-      "shotcraftCamera": {
-        "preset": "float_perspective",
-        "intensity": 0.65
+      "appScreen": {
+        "screen": "pos",
+        "appName": "BikroyPlus",
+        "accentColor": "#22C55E",
+        "width": 680,
+        "top": 340,
+        "items": [
+          {
+            "name": "চিনি ১ কেজি",
+            "price": 120
+          },
+          {
+            "name": "তেল ১ লিটার",
+            "price": 190
+          },
+          {
+            "name": "সাবান",
+            "price": 45
+          }
+        ],
+        "tapSchedule": [
+          {
+            "frame": 20,
+            "target": "item:0"
+          },
+          {
+            "frame": 50,
+            "target": "pay"
+          }
+        ],
+        "total": {
+          "from": 120,
+          "to": 355,
+          "currency": "৳",
+          "startFrame": 20,
+          "durationFrames": 40
+        },
+        "sampleLabel": "নমুনা"
       }
     },
     {
+      "type": "audio",
+      "src": "generated/bikroyplus/audio/vo-4.mp3",
+      "start": 17.17,
+      "duration": 5.37,
+      "volume": 1
+    },
+    {
       "type": "motion-graphics-scene",
-      "start": 21,
-      "duration": 3,
-      "mgType": "apple_hero",
+      "start": 22.54,
+      "duration": 5.61,
+      "mgType": "checklist",
       "title": "",
-      "subtitle": "",
-      "accentColor": "#38BDF8",
-      "narration": "",
+      "subtitle": "স্টক কমলে আগেই অ্যালার্ট",
+      "accentColor": "#EF4444",
+      "narration": "বিক্রি হলেই স্টক কমে, কম পড়লে আগেই জানতে পারবেন।",
+      "words": [
+        {
+          "word": "বিক্রি",
+          "start": 0,
+          "end": 0.72
+        },
+        {
+          "word": "হলেই",
+          "start": 0.72,
+          "end": 1.24
+        },
+        {
+          "word": "স্টক",
+          "start": 1.24,
+          "end": 1.75
+        },
+        {
+          "word": "কমে,",
+          "start": 1.75,
+          "end": 2.42
+        },
+        {
+          "word": "কম",
+          "start": 2.42,
+          "end": 2.73
+        },
+        {
+          "word": "পড়লে",
+          "start": 2.73,
+          "end": 3.35
+        },
+        {
+          "word": "আগেই",
+          "start": 3.35,
+          "end": 3.86
+        },
+        {
+          "word": "জানতে",
+          "start": 3.86,
+          "end": 4.48
+        },
+        {
+          "word": "পারবেন।",
+          "start": 4.48,
+          "end": 5.61
+        }
+      ],
       "highlightWords": [],
-      "backgroundGradient": "radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.16) 0%, #090E17 72%)",
-      "kineticText": {
-        "text": "সাউন্ড এখন আপনার হাতে।",
-        "style": "stagger_wave",
-        "fontSize": 64,
-        "color": "#FFFFFF",
-        "accentColor": "#38BDF8",
-        "top": 780
-      },
-      "transition": {
-        "type": "fade",
-        "durationFrames": 12
-      },
-      "shotcraftCamera": {
-        "preset": "hero_reveal",
-        "intensity": 0.65
+      "appScreen": {
+        "screen": "stock",
+        "appName": "BikroyPlus",
+        "accentColor": "#22C55E",
+        "width": 680,
+        "top": 360,
+        "stockBars": [
+          {
+            "name": "চিনি",
+            "from": 90,
+            "to": 15,
+            "unit": "পিস",
+            "lowThreshold": 20
+          }
+        ],
+        "alert": {
+          "text": "স্টক কম!",
+          "frame": 45
+        },
+        "sampleLabel": "নমুনা"
       }
+    },
+    {
+      "type": "audio",
+      "src": "generated/bikroyplus/audio/vo-5.mp3",
+      "start": 22.54,
+      "duration": 5.61,
+      "volume": 1
+    },
+    {
+      "type": "motion-graphics-scene",
+      "start": 28.15,
+      "duration": 4.84,
+      "mgType": "time",
+      "title": "",
+      "subtitle": "বিক্রি, খরচ ও লাভ এক নজরে",
+      "accentColor": "#22C55E",
+      "narration": "দিন শেষে বিক্রি, খরচ আর লাভ এক নজরে।",
+      "words": [
+        {
+          "word": "দিন",
+          "start": 0,
+          "end": 0.47
+        },
+        {
+          "word": "শেষে",
+          "start": 0.47,
+          "end": 1.05
+        },
+        {
+          "word": "বিক্রি,",
+          "start": 1.05,
+          "end": 2.16
+        },
+        {
+          "word": "খরচ",
+          "start": 2.16,
+          "end": 2.62
+        },
+        {
+          "word": "আর",
+          "start": 2.62,
+          "end": 2.97
+        },
+        {
+          "word": "লাভ",
+          "start": 2.97,
+          "end": 3.44
+        },
+        {
+          "word": "এক",
+          "start": 3.44,
+          "end": 3.79
+        },
+        {
+          "word": "নজরে।",
+          "start": 3.79,
+          "end": 4.84
+        }
+      ],
+      "highlightWords": [],
+      "appScreen": {
+        "screen": "report",
+        "appName": "BikroyPlus",
+        "accentColor": "#22C55E",
+        "width": 680,
+        "top": 360,
+        "metrics": [
+          {
+            "label": "বিক্রি",
+            "to": 8500
+          },
+          {
+            "label": "খরচ",
+            "to": 4000
+          },
+          {
+            "label": "লাভ",
+            "to": 4500
+          }
+        ],
+        "sampleLabel": "নমুনা"
+      }
+    },
+    {
+      "type": "audio",
+      "src": "generated/bikroyplus/audio/vo-6.mp3",
+      "start": 28.15,
+      "duration": 4.84,
+      "volume": 1
+    },
+    {
+      "type": "motion-graphics-scene",
+      "start": 32.99,
+      "duration": 3.57,
+      "mgType": "quote_cta",
+      "title": "",
+      "subtitle": "[আপনার CTA] — BikroyPlus",
+      "accentColor": "#22C55E",
+      "narration": "আজই BikroyPlus দিয়ে শুরু করুন।",
+      "words": [
+        {
+          "word": "আজই",
+          "start": 0,
+          "end": 0.41
+        },
+        {
+          "word": "BikroyPlus",
+          "start": 0.41,
+          "end": 1.53
+        },
+        {
+          "word": "দিয়ে",
+          "start": 1.53,
+          "end": 2.14
+        },
+        {
+          "word": "শুরু",
+          "start": 2.14,
+          "end": 2.65
+        },
+        {
+          "word": "করুন।",
+          "start": 2.65,
+          "end": 3.57
+        }
+      ],
+      "highlightWords": [],
+      "particleBurst": {
+        "color": "#22C55E",
+        "count": 24
+      },
+      "kineticText": {
+        "text": "[আপনার CTA]",
+        "style": "pop",
+        "color": "#22C55E"
+      }
+    },
+    {
+      "type": "audio",
+      "src": "generated/bikroyplus/audio/vo-7.mp3",
+      "start": 32.99,
+      "duration": 3.57,
+      "volume": 1
     }
   ],
-  "soundEffects": [],
-  "voiceIntervals": [],
+  "soundEffects": [
+    {
+      "src": "media/sfx/ding.wav",
+      "frame": 8,
+      "durationInFrames": 21,
+      "volume": 0.22
+    },
+    {
+      "src": "media/sfx/whoosh.wav",
+      "frame": 90,
+      "durationInFrames": 11,
+      "volume": 0.18
+    },
+    {
+      "src": "media/sfx/whoosh.wav",
+      "frame": 324,
+      "durationInFrames": 11,
+      "volume": 0.18
+    },
+    {
+      "src": "media/sfx/whoosh.wav",
+      "frame": 515,
+      "durationInFrames": 11,
+      "volume": 0.18
+    },
+    {
+      "src": "media/sfx/click.wav",
+      "frame": 535,
+      "durationInFrames": 5,
+      "volume": 0.32
+    },
+    {
+      "src": "media/sfx/whoosh.wav",
+      "frame": 676,
+      "durationInFrames": 11,
+      "volume": 0.18
+    },
+    {
+      "src": "media/sfx/whoosh.wav",
+      "frame": 845,
+      "durationInFrames": 11,
+      "volume": 0.18
+    },
+    {
+      "src": "media/sfx/whoosh.wav",
+      "frame": 990,
+      "durationInFrames": 11,
+      "volume": 0.18
+    }
+  ],
+  "voiceIntervals": [
+    {
+      "startFrame": 0,
+      "endFrame": 90
+    },
+    {
+      "startFrame": 90,
+      "endFrame": 324
+    },
+    {
+      "startFrame": 324,
+      "endFrame": 515
+    },
+    {
+      "startFrame": 515,
+      "endFrame": 676
+    },
+    {
+      "startFrame": 676,
+      "endFrame": 845
+    },
+    {
+      "startFrame": 845,
+      "endFrame": 990
+    },
+    {
+      "startFrame": 990,
+      "endFrame": 1097
+    }
+  ],
   "cinematicOverlay": true
 }

@@ -1,0 +1,9 @@
+contrast-check: template=explainer seeds=1..60 failures=27
+  seed=45: 1 failures
+    FAIL seed=45 t=10.5s id="pc" text="বিক্রির মাত্র ২০% আসল লাভ" fg=rgb(237,252,224) bg=rgb(159,103,88) fs=48px ratio=4.3:1 (< 4.5:1)
+  seed=60: 26 failures
+    FAIL seed=60 t=0.5s id="text#0" text="বিক্রি বেশি, লাভ কত?" fg=rgb(5,8,10) bg=rgb(33,70,33) fs=53px ratio=1.88:1 (< 4.5:1)
+    FAIL seed=60 t=1s id="text#0" text="বিক্রি বেশি, লাভ কত?" fg=rgb(5,8,10) bg=rgb(34,70,33) fs=53px ratio=1.88:1 (< 4.5:1)
+    FAIL seed=60 t=1.5s id="text#0" text="বিক্রি বেশি, লাভ কত?" fg=rgb(5,8,10) bg=rgb(34,70,33) fs=53px ratio=1.88:1 (< 4.5:1)
+    FAIL seed=60 t=2s id="text#0" text="বিক্রি বেশি, লাভ কত?" fg=rgb(5,8,10) bg=rgb(34,70,33) fs=53px ratio=1.88:1 (< 4.5:1)
+    FAIL seed=60 t=2.5s id="text#0" text="বিক্রি বেশি, লাভ কত?" fg=rgb(5,8,10) bg=rgb(34,70,33) fs=53px ratio=1.88:1 (< 4.5:1)

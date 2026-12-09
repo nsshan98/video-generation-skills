@@ -1,0 +1,22 @@
+# Mode 4: Cinematic Raw-Clip NLE Editor
+
+## Quick start
+```json
+{
+  "type": "cinematic-video",
+  "src": "clips/intro.mp4",
+  "start": 0,
+  "duration": 4.0,
+  "colorGrade": "teal_orange",
+  "speedRamp": "ease_in_out",
+  "motion": "push_in"
+}
+```
+
+## Enumerations
+- **`colorGrade`:** `teal_orange`, `moody_gym`, `apple_clean`, `warm_film`, `cyber_neon`, `bw_noir`
+- **`speedRamp`:** `none`, `ease_in_out`, `fast_slow_fast`, `bullet_time`
+- **`motion`:** `none`, `push_in`, `pull_out`, `handheld`, `pan_left`, `pan_right`
+- **`splitMode`:** `none`, `vertical_split`, `horizontal_split`, `pip_corner`
+- **`shapeMask`:** `none`, `circle`, `rounded_rect`, `diagonal`
+- **`keyframes`:** Array of `{ "frame": number, "scale"?: number, "x"?: number, "y"?: number }`

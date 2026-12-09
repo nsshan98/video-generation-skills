@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Explainer</title>
+  <style>
+    :root {
+      --bg: hsl(189 38% 7%);
+      --fg: hsl(168 27% 93%);
+      --mut: hsl(170 12% 58%);
+      --card: hsl(190 40% 12%);
+      --line: hsl(189 28% 19%);
+      --acc: hsl(171 77% 64%);
+      --stage-bg: hsl(195 63% 6%);
+      --stage-fg: hsl(210 40% 98%);
+      --nl-fg: hsl(173 25% 70%);
+      --pc-fg: hsl(43 96% 56%);
+      --vd-fg: hsl(214 32% 84%);
+      --cap-bg: rgba(6, 21, 26, .92);
+      --cap-fg: hsl(210 40% 98%);
+      --cap-dim: hsl(173 22% 78%);
+      --cap-hi-bg: hsl(43 96% 56%);
+      --cap-hi-fg: hsl(195 63% 6%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 500 16px/1.5 "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 4px 0 2px;
+    }
+
+    p.n {
+      margin: 0 0 12px;
+      color: var(--mut);
+      font-size: 14px;
+    }
+
+    .wrap {
+      position: relative;
+      width: min(100%, calc((100vh - 270px) * .5625));
+      min-width: 260px;
+      margin: 0 auto;
+      aspect-ratio: 9/16;
+      background: var(--stage-bg);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    body.export-mode main {
+      max-width: none;
+      padding: 0;
+    }
+
+    body.export-mode h1,
+    body.export-mode p.n,
+    body.export-mode .ctl,
+    body.export-mode .tg,
+    body.export-mode #go {
+      display: none !important;
+    }
+
+    body.export-mode .wrap {
+      width: 1080px;
+      height: 1920px;
+      border-radius: 0;
+      margin: 0;
+    }
+
+    .s {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 0 0;
+      overflow: hidden;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+      color: var(--stage-fg);
+      font-size: 28px;
+    }
+
+    #dbgSvg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+
+    #cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 0 0;
+      font-size: 28px;
+    }
+
+    .a {
+      position: absolute;
+      font-size: 28px;
+    }
+
+    .ct {
+      left: 40px;
+      width: 1000px;
+      text-align: center;
+    }
+
+    #ttl {
+      top: 100px;
+      font-size: 46px;
+      font-weight: 700;
+      color: var(--nl-fg);
+      padding: 0 60px;
+    }
+
+    #nl {
+      top: 215px;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--nl-fg);
+      background: var(--stage-bg);
+      padding: 4px 20px;
+      border-radius: 12px;
+    }
+
+    #num {
+      top: 300px;
+      font-size: 120px;
+      font-weight: 700;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      background: var(--stage-bg);
+      padding: 4px 24px;
+      border-radius: 16px;
+    }
+
+    .sg {
+      top: 900px;
+      height: 110px;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: rgb(16, 33, 31);
+      overflow: hidden;
+      padding: 0 14px;
+    }
+
+    #gh {
+      left: 90px;
+      top: 900px;
+      width: 900px;
+      height: 110px;
+      border: 5px dashed rgba(255, 255, 255, .4);
+      border-radius: 30px;
+      opacity: 0;
+    }
+
+    #spot {
+      border-radius: 34px;
+      box-shadow: 0 0 0 3000px rgba(3, 10, 12, .66);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #co {
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    #chip {
+      left: 90px;
+      top: 790px;
+      background: rgb(251, 191, 36);
+      color: rgb(43, 29, 0);
+      font-weight: 700;
+      font-size: 40px;
+      border-radius: 40px;
+      padding: 6px 30px;
+      opacity: 0;
+      white-space: nowrap;
+    }
+
+    #pc {
+      top: 1445px;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--pc-fg);
+      opacity: 0;
+      padding: 4px 60px;
+      background: var(--stage-bg);
+      border-radius: 12px;
+    }
+
+    #vd {
+      top: 1525px;
+      font-size: 38px;
+      font-weight: 700;
+      opacity: 0;
+      padding: 4px 60px;
+      background: var(--stage-bg);
+      border-radius: 12px;
+    }
+
+    .rc {
+      left: 140px;
+      width: 800px;
+      height: 190px;
+      border-radius: 40px;
+      background: rgb(247, 245, 239);
+      color: rgb(16, 33, 31);
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 0 44px;
+      font-size: 48px;
+      font-weight: 700;
+      opacity: 0;
+    }
+
+    .rc em {
+      font-style: normal;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgb(15, 118, 110);
+      color: rgb(248, 250, 252);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      flex: none;
+    }
+
+    .ar {
+      left: 0;
+      width: 1080px;
+      text-align: center;
+      font-size: 66px;
+      color: var(--pc-fg);
+      opacity: 0;
+    }
+
+    #cta {
+      top: 680px;
+      opacity: 0;
+      padding: 0 60px;
+    }
+
+    #cta b {
+      display: block;
+      font-size: 130px;
+      line-height: 1.1;
+    }
+
+    #cta span {
+      display: block;
+      font-size: 50px;
+      margin-top: 14px;
+      color: var(--vd-fg);
+    }
+
+    #cta u {
+      display: inline-block;
+      margin-top: 48px;
+      text-decoration: none;
+      background: rgb(251, 191, 36);
+      color: rgb(43, 29, 0);
+      font-weight: 700;
+      font-size: 50px;
+      border-radius: 50px;
+      padding: 12px 46px;
+    }
+
+    .p {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #cap {
+      left: 40px;
+      top: 1640px;
+      width: 1000px;
+      display: flex;
+      justify-content: center;
+      padding: 0 20px;
+    }
+
+    #cap span {
+      background: var(--cap-bg);
+      color: var(--cap-fg);
+      border: 2px solid rgba(255, 255, 255, .14);
+      border-radius: 44px;
+      padding: 14px 36px;
+      font-size: 44px;
+      font-weight: 700;
+      opacity: 0;
+      max-width: 980px;
+      text-align: center;
+      line-height: 1.58;
+    }
+
+    #cap i {
+      font-style: normal;
+      color: var(--cap-dim);
+    }
+
+    #cap i.h {
+      color: var(--cap-hi-fg);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    #cap i.d {
+      color: var(--cap-fg);
+    }
+
+    #ask {
+      position: absolute;
+      left: 0;
+      top: 1060px;
+      width: 1080px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      z-index: 4;
+    }
+
+    #ask p {
+      margin: 0;
+      font-size: 46px;
+      font-weight: 700;
+      text-align: center;
+      padding: 0 60px;
+    }
+
+    #ask button {
+      font: inherit;
+      font-size: 54px;
+      font-weight: 700;
+      width: 640px;
+      padding: 14px 0;
+      border-radius: 44px;
+      border: 4px solid rgb(251, 191, 36);
+      background: rgb(16, 33, 31);
+      color: rgb(248, 250, 252);
+      cursor: pointer;
+    }
+
+    #ask button.sel {
+      background: rgb(251, 191, 36);
+      color: rgb(43, 29, 0);
+    }
+
+    #go {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(3, 10, 12, .35);
+      border: 0;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    #go span {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgb(251, 191, 36);
+      color: rgb(43, 29, 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      padding-left: 8px;
+    }
+
+    .ctl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .ctl button,
+    .ctl select {
+      font: inherit;
+      font-size: 15px;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 14px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    #sc {
+      flex: 1 1 140px;
+      min-width: 120px;
+      accent-color: var(--acc);
+      min-height: 44px;
+    }
+
+    .tg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 6px;
+      font-size: 15px;
+    }
+
+    .tg label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .tm {
+      font-variant-numeric: tabular-nums;
+      color: var(--mut);
+      font-size: 14px;
+      min-width: 84px;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1 id="pageTitle">Explainer</h1>
+    <p class="n">কাউন্ট-আপ, সেগমেন্টেড বার বিভাজন, স্পটলাইট, রিক্যাপ কার্ড ও ওয়ার্ড-সিঙ্ক ক্যাপশন।</p>
+    <div class="wrap" id="wrap">
+      <div class="s" id="stage">
+        <svg id="dbgSvg" viewBox="0 0 1080 1920"></svg>
+        <svg id="genFixed" viewBox="0 0 1080 1920"
+          style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;"></svg>
+        <div class="a ct" id="ttl"></div>
+        <div class="a ct" id="nl"></div>
+        <div class="a ct" id="num">৳০</div>
+        <div id="cam">
+          <svg id="genCam" viewBox="0 0 1080 1920"
+            style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;"></svg>
+          <div class="a" id="gh"></div>
+          <div id="segs"></div>
+          <div class="a" id="spot"></div>
+          <svg class="a" id="co" viewBox="0 0 1080 1920">
+            <rect id="cp" x="66" y="876" width="228" height="158" rx="40" fill="none" stroke="rgb(251,191,36)"
+              stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+          </svg>
+          <div class="a" id="chip">এটাই আসল লাভ</div>
+          <div class="a ct" id="pc"></div>
+          <div class="a ct" id="vd"></div>
+          <div id="recap"></div>
+          <div class="a ct" id="cta"><b id="ctaBrand"></b><span id="ctaSub"></span><u id="ctaBtn"></u></div>
+          <div id="fx"></div>
+        </div>
+        <div class="a" id="cap"><span id="cp1"></span></div>
+        <div id="ask">
+          <p id="askPrompt"></p>
+          <div id="askOpts" style="display:flex;flex-direction:column;gap:18px"></div>
+        </div>
+      </div>
+      <button id="go" aria-label="চালান"><span>▶</span></button>
+    </div>
+    <div class="ctl">
+      <button id="pl" type="button">▶ চালান</button>
+      <button id="rp" type="button">↺ আবার</button>
+      <input id="sc" type="range" min="0" max="18" step="0.01" value="0" aria-label="সময়" />
+      <span class="tm" id="tm">০.০ সে</span>
+      <select id="sp" aria-label="গতি">
+        <option value="0.5">০.৫×</option>
+        <option value="1" selected>১×</option>
+      </select>
+    </div>
+    <div class="ctl" id="chs">
+      <button type="button" data-t="0">প্রশ্ন</button>
+      <button type="button" data-t="4.4">ব্যাখ্যা</button>
+      <button type="button" data-t="13.5">সারকথা</button>
+    </div>
+    <div class="tg">
+      <label><input type="checkbox" id="tz" checked /> ফোকাস-জুম</label>
+      <label><input type="checkbox" id="ts" checked /> স্পটলাইট</label>
+      <label><input type="checkbox" id="ta" checked /> শব্দ</label>
+    </div>
+  </main>
+  <script type="module">
+    import {
+      seg, smooth, backOut, bnMoney, bnFloat, mixColor, cameraAt,
+      splitWords, renderWordSpans, spotlightAt, buildParticlesHtml, updateParticles, mountEngine,
+      designTime, renderDesignBgSvg, inkFor, ensureContrast, surfaceContrastBg
+    } from "../core/engine.js";
+
+    const D_CFG = window.__DESIGN || null;
+    const R_CFG = window.__RENDERERS || null;
+    const S = window.__SCRIPT;
+    const D = S.duration || 18;
+    if (D_CFG) {
+      const st = document.getElementById("stage");
+      const pal = D_CFG.palette;
+      const bg = pal.bg;
+      const stageFg = inkFor(bg);
+      st.style.background = bg;
+      st.style.color = stageFg;
+      st.style.setProperty("--stage-bg", bg);
+      st.style.setProperty("--stage-fg", stageFg);
+      st.style.setProperty("--nl-fg", ensureContrast(pal.muted || stageFg, bg, 4.7));
+      st.style.setProperty("--pc-fg", ensureContrast(pal.acc[1], bg, 6.2));
+      st.style.setProperty("--vd-fg", stageFg);
+      document.getElementById("vd").style.color = stageFg;
+      st.style.fontFamily = `'${D_CFG.typography.bodyFont}', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif`;
+      document.getElementById("ttl").style.color = stageFg;
+      document.getElementById("ttl").style.fontFamily = `'${D_CFG.typography.displayFont}', 'Hind Siliguri', sans-serif`;
+      document.getElementById("num").style.fontFamily = `'${D_CFG.typography.displayFont}', 'Hind Siliguri', sans-serif`;
+      // Keep #cap at bottom safe band (1640px) so it never collides with #vd, #nl, or #cta
+      const capSpan = document.getElementById("cp1");
+      const cForm = D_CFG.composition.caption.form;
+      let capBg = "rgb(6,21,26)";
+      if (cForm === "tape") { capBg = surfaceContrastBg(pal.acc[1]); capSpan.style.borderRadius = "8px"; capSpan.style.transform = "rotate(-1.5deg)"; }
+      else if (cForm === "outline") { capBg = surfaceContrastBg(bg); capSpan.style.background = capBg; capSpan.style.border = "none"; }
+      else if (cForm === "band") { capBg = surfaceContrastBg(pal.acc[0]); capSpan.style.borderRadius = "14px"; capSpan.style.width = "100%"; }
+      const capFg = inkFor(capBg);
+      const capDim = ensureContrast(mixColor(capFg, capBg, 0.12), capBg, 5.4);
+      const capHiFg = ensureContrast(pal.acc[1] === capBg ? pal.acc[0] : pal.acc[1], capBg, 5.2);
+      if (cForm !== "outline") st.style.setProperty("--cap-bg", capBg);
+      st.style.setProperty("--cap-fg", capFg);
+      st.style.setProperty("--cap-dim", capDim);
+      st.style.setProperty("--cap-hi-fg", capHiFg);
+      if (R_CFG) {
+        document.getElementById("ttl").style.display = "none";
+        document.getElementById("segs").style.display = "none";
+        document.getElementById("gh").style.display = "none";
+        document.getElementById("recap").style.display = "none";
+        document.getElementById("cta").style.display = "none";
+        if (D_CFG.composition.number.position === "low") {
+          document.getElementById("nl").style.top = "1240px";
+          document.getElementById("num").style.top = "1325px";
+          document.getElementById("pc").style.top = "220px";
+          document.getElementById("vd").style.top = "305px";
+        }
+      }
+    }
+    const isEn = S.lang === "en" || !/[\u0980-\u09FF]/.test(S.question || "");
+    const fmtVal = (n, pfx) => {
+      if (!isEn) return bnMoney(n, pfx);
+      const abs = Math.abs(Math.round(n)).toLocaleString("en-US");
+      return (n < 0 ? "-" : "") + pfx + abs;
+    };
+    const totalVal = S.bigNumber.to || 10000;
+    const prefix = S.bigNumber.prefix !== undefined ? S.bigNumber.prefix : "৳";
+    const steps = S.steps || [];
+    const totalDeduct = steps.reduce((a, b) => a + Math.abs(b.value), 0);
+    const remainVal = Math.max(0, totalVal - totalDeduct);
+
+    document.getElementById("pageTitle").textContent = S.question;
+    document.getElementById("ttl").textContent = S.question;
+    document.getElementById("ctaBrand").textContent = S.brand || "BikroyPlus";
+    document.getElementById("ctaSub").textContent = S.verdict;
+    document.getElementById("ctaBtn").textContent = S.cta || "[আপনার CTA]";
+
+    // Build proportional segmented bar (900px total starting at x=90)
+    const BAR_W = 900;
+    const profitW = Math.max(140, Math.round((remainVal / Math.max(1, totalVal)) * BAR_W));
+    const remW = BAR_W - profitW;
+    const segsEl = document.getElementById("segs");
+    const profitSeg = document.createElement("div");
+    profitSeg.className = "a sg";
+    profitSeg.id = "bP";
+    profitSeg.style.left = "90px";
+    profitSeg.style.width = profitW + "px";
+    profitSeg.style.background = "rgb(52, 211, 153)";
+    profitSeg.textContent = "লাভ";
+    segsEl.appendChild(profitSeg);
+
+    let curX = 90 + profitW;
+    const stepBars = steps.map((st, i) => {
+      const w = i === steps.length - 1
+        ? 90 + BAR_W - curX
+        : Math.max(100, Math.round((Math.abs(st.value) / Math.max(1, totalDeduct)) * remW));
+      const el = document.createElement("div");
+      el.className = "a sg";
+      el.id = `bS${i}`;
+      el.style.left = curX + "px";
+      el.style.width = w + "px";
+      el.dataset.left = String(curX);
+      el.dataset.w = String(w);
+      el.style.background = "rgb(52, 211, 153)";
+      segsEl.appendChild(el);
+      curX += w;
+      return { el, st, origX: curX - w, w, tStart: 5.0 + i * 2.0 };
+    });
+
+    // Update callout rect around profit bar
+    const cpEl = document.getElementById("cp");
+    cpEl.setAttribute("x", "66");
+    cpEl.setAttribute("y", "876");
+    cpEl.setAttribute("width", String(profitW + 48));
+    cpEl.setAttribute("height", "158");
+
+    // Recap cards
+    const recapItems = [S.bigNumber.label, ...steps.map((s) => `${s.label} বাদ দিন`), S.verdict].slice(0, 3);
+    const recapEl = document.getElementById("recap");
+    recapItems.forEach((txt, i) => {
+      const rc = document.createElement("div");
+      rc.className = "a rc";
+      rc.id = `rc${i}`;
+      rc.style.top = 560 + i * 290 + "px";
+      rc.innerHTML = `<em>${i + 1}</em><span>${txt}</span>`;
+      recapEl.appendChild(rc);
+      if (i < recapItems.length - 1) {
+        const ar = document.createElement("div");
+        ar.className = "a ar";
+        ar.id = `ar${i}`;
+        ar.style.top = 770 + i * 290 + "px";
+        ar.textContent = "↓";
+        recapEl.appendChild(ar);
+      }
+    });
+
+    // Ask options
+    document.getElementById("askPrompt").textContent = S.ask.prompt;
+    const optsEl = document.getElementById("askOpts");
+    S.ask.options.forEach((o, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = o;
+      b.dataset.g = String(i);
+      optsEl.appendChild(b);
+    });
+
+    document.getElementById("fx").innerHTML = buildParticlesHtml(28, "pt");
+
+    const focusStart = 5.2 + steps.length * 2.0;
+    const recapStart = Math.min(D - 6.0, focusStart + 3.2);
+    const ctaStart = Math.min(D - 2.6, recapStart + 3.2);
+
+    const cam = [
+      [0, 540, 960, 1],
+      [2.8, 540, 720, 1.08],
+      [4.4, 540, 960, 1],
+      [5.0, 540, 1080, 1.18],
+      [focusStart, 90 + profitW / 2 + 120, 960, 1.65],
+      [focusStart + 1.8, 90 + profitW / 2 + 120, 960, 1.65],
+      [focusStart + 2.6, 540, 980, 1],
+      [recapStart, 540, 960, 1],
+      [D, 540, 960, 1],
+    ];
+    const spots = [[focusStart, focusStart + 2.0, [66, 876, profitW + 48, 158]]];
+    const capSegs = (S.captions || []).map((c) => ({
+      start: c.start, end: c.end, words: splitWords(c.text, c.start, c.end),
+    }));
+
+    const events = [{ t: focusStart, k: "whoosh" }, { t: focusStart + 0.5, k: "pop" }, { t: focusStart + 1.4, k: "chime" }, { t: recapStart, k: "whoosh" }, { t: ctaStart, k: "chime" }];
+    for (let i = 0; i < 16; i++) events.push({ t: 0.4 + i * 0.12, k: "tick" });
+    stepBars.forEach((sb) => {
+      events.push({ t: sb.tStart, k: "whoosh" });
+      for (let i = 0; i < 6; i++) events.push({ t: sb.tStart + 0.1 + i * 0.12, k: "tick" });
+    });
+
+    const onCheck = (id) => (document.getElementById(id) ? document.getElementById(id).checked : true);
+
+    const eng = mountEngine({
+      duration: D,
+      events,
+      initialT: 0,
+      onRender(rawT, isExport) {
+        const t = designTime(rawT, D_CFG);
+        const useZoom = onCheck("tz");
+        const useSpot = onCheck("ts");
+        const { cx, cy, scale } = useZoom
+          ? (D_CFG && R_CFG ? { cx: 540, cy: 960, scale: 1 + 0.08 * seg(t, focusStart, focusStart + 1.5) * (1 - seg(t, focusStart + 1.8, focusStart + 2.5)) } : cameraAt(t, cam))
+          : { cx: 540, cy: 960, scale: 1 };
+        document.getElementById("cam").style.transform = `translate(${540 - cx * scale}px,${960 - cy * scale}px) scale(${scale})`;
+        const dbg = document.getElementById("dbgSvg");
+        if (D_CFG && dbg) dbg.innerHTML = renderDesignBgSvg(D_CFG, t);
+        if (D_CFG && R_CFG) {
+          const ttlOp = seg(t, 0.1, 0.5) * (1 - seg(t, recapStart - 0.3, recapStart + 0.3));
+          let fixedSvg = "";
+          if (ttlOp > 0.05 && R_CFG.title) {
+            fixedSvg += `<g>${R_CFG.title({ t, data: { text: S.question, kicker: S.brand || "বিশ্লেষণ" }, design: D_CFG })}</g>`;
+          }
+          if (t >= ctaStart && R_CFG.cta) {
+            const P = D_CFG.palette;
+            const sfBg = P.surface;
+            const sfFg = inkFor(sfBg);
+            const accCol = ensureContrast(P.acc[0], sfBg, 5.2);
+            fixedSvg += `<g><rect x="110" y="540" width="860" height="360" rx="28" fill="${sfBg}" stroke="${P.acc[0]}" stroke-width="4"/><text x="540" y="660" font-size="68" font-weight="700" fill="${accCol}" font-family="'${D_CFG.typography.displayFont}','Hind Siliguri',sans-serif" text-anchor="middle">${S.brand || "BikroyPlus"}</text><text x="540" y="760" font-size="40" font-weight="700" fill="${sfFg}" font-family="'${D_CFG.typography.bodyFont}','Hind Siliguri',sans-serif" text-anchor="middle">${S.verdict || ""}</text></g>`;
+            fixedSvg += R_CFG.cta({ t, data: { text: S.cta, brand: S.brand || "BikroyPlus", start: ctaStart }, design: D_CFG });
+          }
+          document.getElementById("genFixed").innerHTML = fixedSvg;
+
+          let camSvg = "";
+          if (t < recapStart && R_CFG.dataReveal) {
+            camSvg += `<g>${R_CFG.dataReveal({ t, data: { total: totalVal, items: steps, remainLabel: S.remainLabel || (isEn ? "Net" : "আসল বাকি") }, design: D_CFG })}</g>`;
+          } else if (t >= recapStart && t < ctaStart && R_CFG.steps) {
+            camSvg += `<g>${R_CFG.steps({ t, data: { items: recapItems, start: recapStart }, design: D_CFG })}</g>`;
+          }
+          document.getElementById("genCam").innerHTML = camSvg;
+        }
+
+        const diaActive = t < recapStart;
+        const dia = diaActive ? 1 : 0;
+        const zoomOut = 1 - seg(t, focusStart - 0.4, focusStart) * (1 - seg(t, focusStart + 2.2, focusStart + 2.6));
+        document.getElementById("ttl").style.opacity = String(seg(t, 0.1, 0.5) * zoomOut * (dia > 0 ? 1 : 0));
+
+        let nv = t < 2.6 ? (S.bigNumber.from || 0) + (totalVal - (S.bigNumber.from || 0)) * seg(t, 0.3, 2.5) : totalVal;
+        stepBars.forEach((sb) => {
+          if (t >= sb.tStart) nv -= Math.abs(sb.st.value) * seg(t, sb.tStart, sb.tStart + 1.0);
+        });
+        const nl = document.getElementById("nl");
+        const nu = document.getElementById("num");
+        nl.textContent = t < 4.4 ? S.bigNumber.label : t < focusStart ? (isEn ? "Remaining" : "হাতে থাকছে") : (S.remainLabel || (isEn ? "Net" : "আসল লাভ"));
+        const numTxt = fmtVal(nv, prefix);
+        nu.textContent = numTxt;
+        nu.style.fontSize = Math.min(120, Math.floor(880 / Math.max(1, numTxt.length * 0.62))) + "px";
+        const rawNumCol = D_CFG ? mixColor(inkFor(D_CFG.palette.bg), D_CFG.palette.acc[0], seg(t, focusStart - 0.3, focusStart + 0.4)) : mixColor("rgb(255,255,255)", "rgb(251,191,36)", seg(t, focusStart - 0.3, focusStart + 0.4));
+        nu.style.color = D_CFG ? ensureContrast(rawNumCol, D_CFG.palette.bg, 5.2) : rawNumCol;
+        nl.style.opacity = nu.style.opacity = diaActive ? "1" : "0";
+        const pulse = (t > 2.6 && t < 3.4 ? 0.08 * Math.sin((t - 2.6) * 8) : 0);
+        nu.style.transform = `scale(${1 + pulse})`;
+
+        const barOp = seg(t, 3.4, 4.1) * dia;
+        const colMix = seg(t, 4.4, 4.9);
+        profitSeg.style.opacity = String(barOp);
+        stepBars.forEach((sb, i) => {
+          sb.el.style.opacity = String(barOp);
+          sb.el.style.background = mixColor("rgb(52, 211, 153)", sb.st.color, colMix);
+          const e = smooth((t - sb.tStart) / 1.0);
+          sb.el.style.transform = `translate(${(90 - sb.origX + i * 40) * e}px,${(280 + i * 160) * e}px)`;
+          sb.el.textContent = t > sb.tStart + 0.6 ? `${sb.st.label} ${bnMoney(-Math.abs(sb.st.value), prefix)}` : "";
+        });
+        document.getElementById("gh").style.opacity = String(seg(t, focusStart - 0.8, focusStart - 0.2) * dia * 0.9);
+
+        const sp = spotlightAt(t, spots);
+        const spEl = document.getElementById("spot");
+        const legacyOnly = !(D_CFG && R_CFG);
+        spEl.style.opacity = legacyOnly && useSpot ? String(sp.opacity) : "0";
+        spEl.style.left = sp.rect[0] + "px";
+        spEl.style.top = sp.rect[1] + "px";
+        spEl.style.width = sp.rect[2] + "px";
+        spEl.style.height = sp.rect[3] + "px";
+
+        const showCo = legacyOnly && t > focusStart + 0.1 && t < focusStart + 2.1;
+        cpEl.style.strokeDashoffset = String(1 - seg(t, focusStart + 0.1, focusStart + 0.7));
+        cpEl.style.opacity = showCo ? "1" : "0";
+        const chipEl = document.getElementById("chip");
+        chipEl.style.opacity = legacyOnly && t > focusStart + 0.5 && t < focusStart + 2.1 ? "1" : "0";
+        chipEl.style.transform = `scale(${backOut((t - (focusStart + 0.5)) / 0.35)})`;
+
+        const pcEl = document.getElementById("pc");
+        const pct = Math.round((remainVal / Math.max(1, totalVal)) * 100);
+        pcEl.textContent = `বিক্রির মাত্র ${bnMoney(pct, "")}% আসল লাভ`;
+        pcEl.style.opacity = (t >= focusStart + 1.5 && diaActive) ? "1" : "0";
+        pcEl.style.transform = `scale(${Math.min(1, backOut((t - (focusStart + 1.5)) / 0.5))})`;
+
+        const vdEl = document.getElementById("vd");
+        vdEl.textContent = S.verdict;
+        vdEl.style.opacity = (t >= focusStart + 1.8 && diaActive) ? "1" : "0";
+
+        // Ask box during S.ask.t window
+        const askShow = isExport ? false : (t >= S.ask.t && t < S.ask.t + 1.8);
+        document.getElementById("ask").style.display = askShow ? "flex" : "none";
+
+        // Recap cards
+        recapItems.forEach((_, i) => {
+          const t0 = recapStart + i * 0.9;
+          const op = seg(t, t0, t0 + 0.4) * (1 - seg(t, ctaStart - 0.5, ctaStart));
+          const rc = document.getElementById(`rc${i}`);
+          rc.style.opacity = String(op);
+          rc.style.transform = `scale(${0.85 + 0.15 * backOut((t - t0) / 0.5)})`;
+          const ar = document.getElementById(`ar${i}`);
+          if (ar) ar.style.opacity = String(seg(t, t0 + 0.5, t0 + 0.8) * (1 - seg(t, ctaStart - 0.5, ctaStart)));
+        });
+
+        // CTA + confetti
+        const ctaEl = document.getElementById("cta");
+        ctaEl.style.opacity = String(seg(t, ctaStart, ctaStart + 0.5));
+        ctaEl.style.transform = `scale(${0.9 + 0.1 * backOut((t - ctaStart) / 0.6)})`;
+        updateParticles("pt", 28, t, ctaStart + 0.3, 540, 900, true);
+
+        const activeCap = capSegs.find((c) => t >= c.start && t <= c.end);
+        const capSpan = document.getElementById("cp1");
+        if (!activeCap) {
+          capSpan.style.opacity = "0";
+        } else {
+          capSpan.style.opacity = "1";
+          capSpan.innerHTML = renderWordSpans(activeCap.words, t);
+        }
+
+        const tmEl = document.getElementById("tm");
+        if (tmEl) tmEl.textContent = `${bnFloat(t)} / ${bnFloat(D)} সে`;
+      },
+    });
+
+    document.getElementById("chs").onclick = (e) => {
+      const b = e.target.closest("button");
+      if (b && eng.jumpTo) eng.jumpTo(parseFloat(b.dataset.t) || 0);
+    };
+  </script>
+</body>
+
+</html>

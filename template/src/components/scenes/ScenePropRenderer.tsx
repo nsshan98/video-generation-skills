@@ -3649,7 +3649,7 @@ export const ScenePropRenderer: React.FC<ScenePropRendererProps> = ({
       return <ActionPropsRenderer prop={prop} frame={frame} isLandscape={isLandscape} />;
 
     default:
-      if (process.env.NODE_ENV === "production") return null;
+      if (process.env.STRICT === "0") return null;
       return (
         <div style={{ background: "#7F1D1D", color: "#FECACA", border: "3px solid #EF4444", borderRadius: 12, padding: "16px 24px", fontWeight: 900, fontSize: 28 }}>
           UNKNOWN PROP: {String((prop as any)?.type ?? "undefined")}

@@ -1,0 +1,1 @@
+Every online store needs a way to track orders. An order goes through three steps. First the customer pays, then the warehouse packs it, and finally a courier delivers it. Last year the average store handled 1200 orders every month. Cash is slow but cards are fast. Good tracking means fewer lost parcels.

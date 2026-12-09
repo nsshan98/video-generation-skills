@@ -1,0 +1,25 @@
+# Mode 3: Micro-Beat Tech & Explainer Engine
+
+## Quick start
+```json
+{
+  "type": "animated-scene",
+  "duration": 4.0,
+  "narration": "First the customer pays, then the warehouse packs it.",
+  "backgroundTheme": "tech_dot_grid",
+  "ambient": true,
+  "prop": {
+    "type": "progressive_flow_diagram",
+    "title": "Order Flow",
+    "steps": [
+      { "label": "Customer Pays", "status": "done" },
+      { "label": "Warehouse Packs", "status": "active" }
+    ]
+  }
+}
+```
+
+## Rules & Tech Props
+- **Pacing:** 2.5s–5.0s micro-beats, one idea per scene.
+- **Tech Props:** `code_showcase`, `progressive_flow_diagram`, `animated_data_chart`, `animated_diagram`, `swagger_api_card`, `terminal_command`.
+- **Overlays:** `CyberHudOverlay`, `CountUpNumber`, `BentoShowcase`, `CodeShowcase`.

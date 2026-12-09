@@ -1,0 +1,35 @@
+# Mode 1: Character Storytelling Engine
+
+## Quick start
+```json
+{
+  "type": "animated-scene",
+  "duration": 4.0,
+  "narration": "Every great invention starts with a simple question.",
+  "character": "rafi",
+  "characterPose": "thinking",
+  "characterPosition": "left",
+  "characterBadge": "Rafi",
+  "backgroundTheme": "corporate_office",
+  "ambient": true,
+  "prop": {
+    "type": "price_board",
+    "priceBoardItems": ["Question", "Prototype", "Launch"]
+  }
+}
+```
+
+## Characters (`CHARACTER_PRESETS` in `characterPresets.ts`)
+`rashed`, `jamal`, `friend`, `employee`, `customer`, `rakib`, `rakib_manager`, `sumon`, `owner`, `rafi`, `nabil`, `kamal`, `boss`, `father`, `elder`, `anika`, `fatima`, `tanvir`, `tariq`, `professor`, `businessman`, `passenger`, `seat_owner`, `chacha`, `waiter`, `hasan`, `matobbor`, `villager_female`.
+
+## Poses, Positions & Moods
+- **`characterPose`:** `standing`, `walking`, `thinking`, `pointing`, `sad`, `happy`, `angry`, `shocked`, `working`, `holding_phone`, `holding_money`, `holding_tea`, `giving`, `receiving`, `sitting`, `waving`, `speaking`, `celebrating`, `typing`, `driving`, `running`, `eating`
+- **`characterPosition`:** `left`, `center`, `right`
+- **`lightingMood`:** `neutral`, `warm`, `dramatic`, `night`, `golden_hour`, `horror`, `joyful`
+- **`cameraMotion`:** `static`, `slow_zoom_in`, `slow_zoom_out`, `pan_left`, `pan_right`, `handheld`, `dramatic_push`
+
+## Background Themes (`SceneBackground.tsx`)
+`corporate_office`, `tea_stall`, `grocery_store`, `tech_dot_grid`, `village_bazaar`, `classroom`, `hospital_room`, `courtroom`, `police_station`, `living_room`, `bedroom`, `kitchen`, `rooftop`, `street_night`, `bus_stand`, `railway_station`, `restaurant`, `coffee_shop`, `bank_counter`, `library`, `park_bench`, `mosque_courtyard`, `factory_floor`, `garage_workshop`, `studio_podcast`, `newsroom`, `server_room`, `airport_lounge`, `shopping_mall`, `pharmacy`, `salon`, `gym_interior`, `construction_site`, `farm_field`, `river_ghat`, `wedding_stage`.
+
+## Props
+See `references/catalog.md` for all 54 `prop.type` values and `template/src/propFields.json` for exact fields.

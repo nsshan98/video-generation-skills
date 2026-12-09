@@ -11,6 +11,8 @@ export interface SceneBackgroundProps {
 const AmbientBackgroundLayer: React.FC<{ frame: number }> = ({ frame }) => {
   const sweepX = interpolate(frame % 180, [0, 180], [-40, 140]);
   const driftY = Math.sin(frame * 0.04) * 18;
+  const orb1X = interpolate(frame % 240, [0, 240], [10, 85]);
+  const orb2X = interpolate(frame % 300, [0, 300], [85, 15]);
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
       <div
@@ -20,8 +22,30 @@ const AmbientBackgroundLayer: React.FC<{ frame: number }> = ({ frame }) => {
           left: `${sweepX}%`,
           width: "35%",
           height: "140%",
-          background: "linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.10), transparent)",
+          background: "linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.14), transparent)",
           transform: `rotate(18deg) translateY(${driftY}px)`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: `${20 + Math.sin(frame * 0.03) * 8}%`,
+          left: `${orb1X}%`,
+          width: 220,
+          height: 220,
+          borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 70%)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          bottom: `${18 + Math.cos(frame * 0.025) * 8}%`,
+          left: `${orb2X}%`,
+          width: 260,
+          height: 260,
+          borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(56, 189, 248, 0.20), transparent 70%)",
         }}
       />
     </div>

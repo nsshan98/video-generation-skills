@@ -1,0 +1,25 @@
+# Mode 1: Character Storytelling Engine
+
+## Quick start
+```json
+{
+  "type": "animated-scene",
+  "duration": 4.0,
+  "narration": "Every great invention starts with a simple question.",
+  "character": "rafi",
+  "characterPose": "thinking",
+  "characterPosition": "left",
+  "characterBadge": "Rafi",
+  "backgroundTheme": "corporate_office",
+  "ambient": true,
+  "prop": { "type": "animated_diagram", "title": "Core Idea" }
+}
+```
+
+## Enumerations
+- **Characters:** `rafi`, `customer`, `boss`, `developer`, `student`, `doctor`, `speaker_a`, `speaker_b`
+- **Poses (`characterPose`):** `standing`, `speaking`, `thinking`, `pointing`, `celebrating`, `shocked`, `working`
+- **Positions (`characterPosition`):** `left`, `center`, `right`
+- **Speech Bubble (`speechBubble`):** `{ "text": "...", "style": "speech" | "thought" | "shout" }`
+- **Background Themes (`backgroundTheme`):** `corporate_office`, `tech_dot_grid`, `minimal_gradient`, `warm_studio`, `night_city`, `cyber_grid`
+- **Props:** See `references/catalog.md` for all 54 `prop.type` values.

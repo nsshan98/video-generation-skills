@@ -1,0 +1,14 @@
+Calibrated LAYOUT_THRESHOLD (p10 of 1770 pairs): 0.5045 (mean=0.6455)
+12 seeds distinct fingerprints: app-demo=12/12, story=12/12, explainer=8/12
+  seed=1001: device=[tablet|split|products-first|bezel-dark] set=[bus-stop] comp=[comic-panels|sway] dlg=[chat-bubbles|top-banner] chart=[bubbles]
+  seed=1002: device=[phone|split|cart-top|motif-bento-ui] set=[shop] comp=[comic-panels|slow-push] dlg=[caption-only|pill-toast] chart=[waffle]
+  seed=1003: device=[phone|split|products-first|bezel-light] set=[bus-stop] comp=[over-the-shoulder|none] dlg=[speech-bubbles|quote-card] chart=[bubbles]
+  seed=1004: device=[phone|list|cart-top|bezel-dark] set=[home] comp=[two-shot|none] dlg=[caption-only|top-banner] chart=[ladder]
+  seed=1005: device=[phone|list|cart-top|motif-bento-ui] set=[market-stall] comp=[side-by-side-gap|none] dlg=[speech-bubbles|minimal-sub] chart=[waffle]
+  seed=1006: device=[tablet|list|cart-top|minimal-outline] set=[home] comp=[two-shot|sway] dlg=[comic-panels|pill-toast] chart=[stacked-bar-v]
+  seed=1007: device=[tablet|grid|products-first|glass-frame] set=[shop] comp=[over-the-shoulder|sway] dlg=[chat-bubbles|top-banner] chart=[motif-progress-meter]
+  seed=1008: device=[phone|cards|products-first|glass-frame] set=[office] comp=[two-shot|sway] dlg=[chat-bubbles|rounded-tail] chart=[motif-funnel-flow]
+  seed=1009: device=[browser-window|cards|products-first|tilted-card] set=[bus-stop] comp=[comic-panels|none] dlg=[caption-only|quote-card] chart=[motif-progress-meter]
+  seed=1010: device=[browser-window|cards|cart-top|motif-notif-stack] set=[home] comp=[comic-panels|sway] dlg=[chat-bubbles|quote-card] chart=[ring-gauge]
+  seed=1011: device=[floating-card|cards|cart-top|motif-notif-stack] set=[bus-stop] comp=[over-the-shoulder|slow-push] dlg=[speech-bubbles|quote-card] chart=[motif-funnel-flow]
+  seed=1012: device=[floating-card|split|cart-top|tilted-card] set=[street] comp=[two-shot|slow-push] dlg=[caption-only|pill-toast] chart=[agent-donut-burst]

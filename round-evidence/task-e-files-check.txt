@@ -1,0 +1,135 @@
+strict mode: use allowUnionTypes to allow union type keyword at "#/properties/captions/items/properties/start" (strictTypes)
+✅ Built /tmp/voice-test/out/index.html (seed=1001, repairs=1, resamples=0, duration=7.1s, voice=files)
+=== voice-manifest.json ===
+{
+  "mode": "files",
+  "hasVoice": true,
+  "lines": [
+    {
+      "id": "line_01",
+      "text": "পণ্য ট্যাপ করুন,",
+      "file": "/tmp/voice-test/voice/line_01.wav",
+      "start": 0.5,
+      "end": 2.6,
+      "duration": 2.1,
+      "approx": true
+    },
+    {
+      "id": "line_02",
+      "text": "মোট দাম নিজে নিজে হিসাব হয়ে যায়।",
+      "file": "/tmp/voice-test/voice/line_02.wav",
+      "start": 2.95,
+      "end": 5.55,
+      "duration": 2.6,
+      "approx": true
+    }
+  ],
+  "music": null,
+  "totalDuration": 7.1
+}
+=== export-mp4.mjs ===
+Progress: 75/107 frames (19.3s)
+✅ Captured 107 frames + OfflineAudioContext (313110 samples) in 30.1s
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libvmaf --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzvbi --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+[aist#0:0/pcm_s16le @ 0x3ab8afc0] Guessed Channel Layout: mono
+Input #0, wav, from '/tmp/voice-test/out/sfx.wav':
+  Duration: 00:00:07.10, bitrate: 705 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 44100 Hz, mono, s16, 705 kb/s
+[aist#1:0/pcm_s16le @ 0x3ac04200] Guessed Channel Layout: mono
+Input #1, wav, from '/tmp/voice-test/voice/line_01.wav':
+  Metadata:
+    encoder         : Lavf61.1.100
+  Duration: 00:00:02.10, bitrate: 705 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 44100 Hz, mono, s16, 705 kb/s
+[aist#2:0/pcm_s16le @ 0x3ac5e900] Guessed Channel Layout: mono
+Input #2, wav, from '/tmp/voice-test/voice/line_02.wav':
+  Metadata:
+    encoder         : Lavf61.1.100
+  Duration: 00:00:02.60, bitrate: 705 kb/s
+  Stream #2:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 44100 Hz, mono, s16, 705 kb/s
+Stream mapping:
+  Stream #0:0 (pcm_s16le) -> aresample:default
+  Stream #1:0 (pcm_s16le) -> aresample:default
+  Stream #2:0 (pcm_s16le) -> aresample:default
+  loudnorm:default -> Stream #0:0 (pcm_s16le)
+Press [q] to stop, [?] for help
+Output #0, wav, to '/tmp/voice-test/out/mixed.wav':
+  Metadata:
+    ISFT            : Lavf61.1.100
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 192000 Hz, mono, s16, 3072 kb/s
+      Metadata:
+        encoder         : Lavc61.3.100 pcm_s16le
+[out#0/wav @ 0x3ac5f080] video:0KiB audio:2662KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003741%
+size=    2663KiB time=00:00:07.10 bitrate=3072.1kbits/s speed=55.3x    
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libvmaf --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzvbi --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, image2, from '/tmp/voice-test/out/frames/f_%05d.png':
+  Duration: 00:00:07.13, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 1080x1920, 15 fps, 15 tbr, 15 tbn
+Input #1, wav, from '/tmp/voice-test/out/mixed.wav':
+  Metadata:
+    encoder         : Lavf61.1.100
+  Duration: 00:00:07.10, bitrate: 3072 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 192000 Hz, mono, s16, 3072 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+  Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+Press [q] to stop, [?] for help
+[libx264 @ 0x2f89bc40] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x2f89bc40] profile High, level 4.0, 4:2:0, 8-bit
+[libx264 @ 0x2f89bc40] 264 - core 164 r3191 4613ac3 - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=18 lookahead_threads=3 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=15 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/tmp/voice-test/out/output.mp4':
+  Metadata:
+    encoder         : Lavf61.1.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(progressive), 1080x1920, q=2-31, 15 fps, 15360 tbn
+      Metadata:
+        encoder         : Lavc61.3.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 96000 Hz, mono, fltp, 128 kb/s
+      Metadata:
+        encoder         : Lavc61.3.100 aac
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A    frame=   16 fps= 16 q=27.0 size=       0KiB time=00:00:00.93 bitrate=   0.4kbits/s speed=0.933x    frame=   69 fps= 46 q=27.0 size=     256KiB time=N/A bitrate=N/A speed=N/A    [mp4 @ 0x2f89ad00] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0x2f89ab00] video:666KiB audio:83KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.888214%
+frame=  107 fps= 59 q=-1.0 Lsize=     756KiB time=00:00:07.00 bitrate= 884.4kbits/s speed=3.86x    
+[libx264 @ 0x2f89bc40] frame I:2     Avg QP:17.35  size: 25886
+[libx264 @ 0x2f89bc40] frame P:44    Avg QP:20.56  size: 11556
+[libx264 @ 0x2f89bc40] frame B:61    Avg QP:21.95  size:  1984
+[libx264 @ 0x2f89bc40] consecutive B-frames: 11.2% 33.6% 14.0% 41.1%
+[libx264 @ 0x2f89bc40] mb I  I16..4: 44.2% 47.9%  7.8%
+[libx264 @ 0x2f89bc40] mb P  I16..4: 14.7%  4.3%  1.7%  P16..4: 12.4%  2.2%  1.0%  0.0%  0.0%    skip:63.6%
+[libx264 @ 0x2f89bc40] mb B  I16..4:  1.7%  0.2%  0.0%  B16..8: 16.3%  1.0%  0.0%  direct: 0.1%  skip:80.7%  L0:36.9% L1:61.7% BI: 1.5%
+[libx264 @ 0x2f89bc40] 8x8 transform intra:24.0% inter:75.1%
+[libx264 @ 0x2f89bc40] coded y,uvDC,uvAC intra: 10.7% 7.4% 3.7% inter: 1.9% 1.2% 0.7%
+[libx264 @ 0x2f89bc40] i16 v,h,dc,p: 54% 43%  1%  2%
+[libx264 @ 0x2f89bc40] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 31% 12% 56%  1%  0%  0%  0%  0%  1%
+[libx264 @ 0x2f89bc40] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 41% 29% 21%  1%  2%  1%  2%  1%  1%
+[libx264 @ 0x2f89bc40] i8c dc,h,v,p: 66% 19% 15%  0%
+[libx264 @ 0x2f89bc40] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x2f89bc40] ref P L0: 64.8%  3.7% 20.8% 10.7%
+[libx264 @ 0x2f89bc40] ref B L0: 78.3% 16.7%  5.0%
+[libx264 @ 0x2f89bc40] ref B L1: 97.6%  2.4%
+[libx264 @ 0x2f89bc40] kb/s:764.03
+[aac @ 0x2fa5b080] Qavg: 20245.662
+✅ Exported MP4 with voice+SFX mix & loudnorm (I=-20:TP=-3:LRA=7): /tmp/voice-test/out/output.mp4
+=== review-video.mjs ===
+✅ round-evidence/voice-demo-files.mp4: 1080x1920 @ 15fps | 7.13s (expected=7.10s) | audio=aac (LC) (mp4a / 0x6134706D) | mean=-20dB max=-3.6dB | silences=1 | hasVoice=true | contact=/home/sakib/Downloads/video-generation-skills/round-evidence/contact.png

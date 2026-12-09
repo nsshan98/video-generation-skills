@@ -1,0 +1,26 @@
+# Mode 5: 3D & Physics Engine
+
+## Quick start
+```json
+{
+  "type": "animated-scene",
+  "duration": 4.0,
+  "narration": "Three.js 3D toon world with camera motion.",
+  "backgroundTheme": "tech_dot_grid",
+  "cameraMotion": "slow_zoom_in",
+  "lightingMood": "dramatic"
+}
+```
+
+## Enumerations & Components
+- **3D Components:** `ThreeDShowcase` (`variant`: `torus`, `cube`, `prism`, `device`), `GlbHuman` (`idle`, `walk`, `wave`, `talk`), `ThreeDStoryScene`.
+- **`cameraPreset` (`ShotcraftCamera`):** `none`, `2.5d_tilt`, `3d_orbit`, `dolly_zoom`, `hero_reveal`, `card_flip`, `float_perspective`.
+- **`cameraMotion`:** `static`, `slow_zoom_in`, `slow_zoom_out`, `pan_left`, `pan_right`, `handheld`, `dramatic_push`.
+- **`lightingMood`:** `neutral`, `warm`, `dramatic`, `night`, `golden_hour`, `horror`, `joyful`.
+- **Note:** Software WebGL rendering in headless Chrome is slower than 2D; run `scripts/motion-check.mjs` on previews first and use `render.command` locally for full 3D renders.
+
+## Best Practices & Lighting
+- Use `ShotcraftCamera` (`2.5d_tilt`, `dolly_zoom`, `float_perspective`) for smooth 2.5D/3D depth without heavy WebGL overhead.
+- When using `ThreeDShowcase` (`torus`, `cube`, `prism`, `device`), pair with `CyberHudOverlay` and `CinemaVfxLayer` for a cohesive futuristic look.
+- Always run `node scripts/motion-check.mjs` on 3D scenes before rendering the final MP4 to verify smooth camera motion.
+- For 3D character storytelling, reuse `GlbHuman` presets and keep camera moves slow and deliberate.

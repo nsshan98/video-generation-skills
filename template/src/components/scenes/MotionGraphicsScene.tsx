@@ -8,6 +8,7 @@ import {
   Img,
   staticFile,
 } from "remotion";
+import { AppScreenMock } from "../interactive/AppScreenMock";
 import { MarkerHighlight, TornPaperCard, SubtitlePill, CyberHudOverlay, KineticText } from "../overlays";
 import {
   AnimatedCursor,

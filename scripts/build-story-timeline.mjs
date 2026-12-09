@@ -81,27 +81,109 @@ if (scenes.length === 0) {
   process.exit(1);
 }
 
-// Validate prop.type against template/src/knownTypes.json
-const knownTypesPath = path.resolve(process.cwd(), "template/src/knownTypes.json");
-if (fs.existsSync(knownTypesPath)) {
-  const { propTypes = [] } = JSON.parse(fs.readFileSync(knownTypesPath, "utf8"));
-  const knownSet = new Set(propTypes);
-  const lev = (a, b) => {
-    const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-    for (let j = 1; j <= b.length; j++) dp[0][j] = j;
-    for (let i = 1; i <= a.length; i++)
-      for (let j = 1; j <= b.length; j++)
-        dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] !== b[j - 1] ? 1 : 0));
-    return dp[a.length][b.length];
-  };
-  for (let i = 0; i < scenes.length; i++) {
-    const pType = scenes[i]?.prop?.type;
-    if (pType && !knownSet.has(pType)) {
-      const best = [...propTypes].sort((x, y) => lev(pType, x) - lev(pType, y))[0];
-      console.error(`❌ Unknown prop.type "${pType}" in scene #${i + 1}. Did you mean "${best}"?`);
+// Validate prop.type, mgType, enums, and propFields
+const knownTypesPath = path.resolve(import.meta.dirname, "../template/src/knownTypes.json");
+const enumsPath = path.resolve(import.meta.dirname, "../template/src/enums.json");
+const propFieldsPath = path.resolve(import.meta.dirname, "../template/src/propFields.json");
+if (!fs.existsSync(knownTypesPath) || !fs.existsSync(enumsPath) || !fs.existsSync(propFieldsPath)) {
+  console.error("❌ Missing knownTypes.json, enums.json, or propFields.json. Run: node scripts/gen-known-types.mjs && node scripts/gen-enums.mjs");
+  process.exit(1);
+}
+const { propTypes = [], mgTypes = [] } = JSON.parse(fs.readFileSync(knownTypesPath, "utf8"));
+const enums = JSON.parse(fs.readFileSync(enumsPath, "utf8"));
+const propFields = JSON.parse(fs.readFileSync(propFieldsPath, "utf8"));
+const knownSet = new Set(propTypes);
+const mgSet = new Set(mgTypes);
+const lev = (a, b) => {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] !== b[j - 1] ? 1 : 0));
+  return dp[a.length][b.length];
+};
+const checkEnum = (val, list, label, idx) => {
+  if (!val || !list || list.length === 0) return;
+  if (!list.includes(val)) {
+    const best = [...list].sort((x, y) => lev(val, x) - lev(val, y))[0];
+    console.error(`❌ Unknown ${label} "${val}" in scene #${idx + 1}. Did you mean "${best}"?`);
+    process.exit(1);
+  }
+};
+const demoComponentsPath = path.resolve(import.meta.dirname, "../template/src/demoComponents.json");
+const demoComponents = fs.existsSync(demoComponentsPath) ? JSON.parse(fs.readFileSync(demoComponentsPath, "utf8")) : {};
+
+for (let i = 0; i < scenes.length; i++) {
+  const sc = scenes[i];
+  const mType = sc?.mgType;
+  if (mType && demoComponents[mType] && !sc.allowDemoContent) {
+    const info = demoComponents[mType];
+    if (info.requiresImageSrc) {
+      const img = sc?.interactivePhone?.imageSrc;
+      const imgPath = img ? path.resolve(import.meta.dirname, "../template/public", img) : null;
+      if (!img || !fs.existsSync(imgPath)) {
+        console.error(`❌ "${mType}" in scene #${i + 1} has no existing imageSrc under template/public. ${info.reason}. Use ${info.alternative} or set "allowDemoContent": true.`);
+        process.exit(1);
+      }
+    } else {
+      console.error(`❌ "${mType}" in scene #${i + 1} is a hard-coded demo component (${info.reason}). Use ${info.alternative} or set "allowDemoContent": true.`);
       process.exit(1);
     }
   }
+  // Duplicate-text check within one scene (>= 6 chars)
+  const seenTexts = new Map();
+  const addText = (src, val) => {
+    if (typeof val !== "string") return;
+    const t = val.trim();
+    if (t.length < 6) return;
+    if (seenTexts.has(t) && seenTexts.get(t) !== src) {
+      console.error(`❌ Duplicate text "${t}" in scene #${i + 1} (${seenTexts.get(t)} and ${src}).`);
+      process.exit(1);
+    }
+    seenTexts.set(t, src);
+  };
+  addText("title", sc?.title);
+  addText("kineticText.text", sc?.kineticText?.text);
+  addText("bentoShowcase.title", sc?.bentoShowcase?.title);
+  if (Array.isArray(sc?.bentoShowcase?.cards)) {
+    sc.bentoShowcase.cards.forEach((c, ci) => addText(`bentoShowcase.cards[${ci}].title`, c?.title));
+  }
+}
+
+for (let i = 0; i < scenes.length; i++) {
+  const sc = scenes[i];
+  const pType = sc?.prop?.type;
+  if (pType && !knownSet.has(pType)) {
+    const best = [...propTypes].sort((x, y) => lev(pType, x) - lev(pType, y))[0];
+    console.error(`❌ Unknown prop.type "${pType}" in scene #${i + 1}. Did you mean "${best}"?`);
+    process.exit(1);
+  }
+  if (pType && propFields[pType]) {
+    const allowed = new Set(propFields[pType]);
+    const passed = Object.keys(sc.prop).filter((k) => k !== "type");
+    const bad = passed.filter((k) => !allowed.has(k));
+    if (bad.length > 0) {
+      console.error(`❌ ${pType} reads [${propFields[pType].join(", ")}]; scene #${i + 1} passed unread field(s): [${bad.join(", ")}]`);
+      process.exit(1);
+    }
+  }
+  const mType = sc?.mgType;
+  if (mType && mgTypes.length > 0 && !mgSet.has(mType)) {
+    const best = [...mgTypes].sort((x, y) => lev(mType, x) - lev(mType, y))[0];
+    console.error(`❌ Unknown mgType "${mType}" in scene #${i + 1}. Did you mean "${best}"?`);
+    process.exit(1);
+  }
+  if (mType && mgTypes.length === 0) {
+    console.error(`❌ Unknown mgType "${mType}" in scene #${i + 1}.`);
+    process.exit(1);
+  }
+  if (sc?.character && sc.character !== "none" && !sc?.characterSeed) checkEnum(sc.character, enums.characterIds, "character", i);
+  checkEnum(sc?.characterPose, enums.characterPoses, "characterPose", i);
+  checkEnum(sc?.characterPosition, enums.characterPositions, "characterPosition", i);
+  checkEnum(sc?.backgroundTheme, enums.backgroundThemes, "backgroundTheme", i);
+  checkEnum(sc?.colorGrade, enums.colorGrades, "colorGrade", i);
+  checkEnum(sc?.motion, enums.motions, "motion", i);
+  checkEnum(sc?.splitMode, enums.splitModes, "splitMode", i);
 }
 
 const items = [];
@@ -175,6 +257,7 @@ for (let i = 0; i < scenes.length; i++) {
       lottie: s.lottie,
       pollCard: s.pollCard,
       bentoShowcase: s.bentoShowcase,
+      appScreen: s.appScreen,
       codeShowcase: s.codeShowcase,
       mapPin: s.mapPin,
       whiteboard: s.whiteboard,
@@ -354,6 +437,7 @@ for (let i = 0; i < scenes.length; i++) {
       lottie: s.lottie,
       pollCard: s.pollCard,
       bentoShowcase: s.bentoShowcase,
+      appScreen: s.appScreen,
       codeShowcase: s.codeShowcase,
       mapPin: s.mapPin,
       whiteboard: s.whiteboard,

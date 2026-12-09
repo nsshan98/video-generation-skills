@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>বিক্রি বেশি, লাভ কত? এক্সপ্লেনেশন প্রোটোটাইপ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap">
+<style>
+:root{--bg:#f3f1ea;--fg:#10211f;--mut:#5b6b68;--card:#fff;--line:#d9d5c8;--acc:#0f766e;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1517;--fg:#e8f1ef;--mut:#8aa19d;--card:#12262a;--line:#233a3e;--acc:#5eead4}}
+:root[data-theme="dark"]{--bg:#0a1517;--fg:#e8f1ef;--mut:#8aa19d;--card:#12262a;--line:#233a3e;--acc:#5eead4}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 16px/1.5 "Hind Siliguri","Noto Sans Bengali","Segoe UI",sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 14px 28px}
+h1{font-size:20px;margin:4px 0 2px}
+p.n{margin:0 0 12px;color:var(--mut);font-size:14px}
+.wrap{position:relative;width:min(100%,calc((100vh - 270px)*.5625));min-width:260px;margin:0 auto;aspect-ratio:9/16;background:#06151a;border-radius:18px;overflow:hidden}
+.s{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;color:#fff}
+.bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 15% 10%,#12414a 0,transparent 60%),radial-gradient(800px 800px at 90% 85%,#3a2a0c 0,transparent 55%),#06151a}
+.dots{position:absolute;inset:-80px;background-image:radial-gradient(rgba(255,255,255,.1) 2px,transparent 2px);background-size:80px 80px}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.a{position:absolute}.ct{left:0;width:1080px;text-align:center}
+#ttl{top:110px;font-size:40px;color:#9fc3bf}
+#nl{top:430px;font-size:54px;font-weight:700}
+#num{top:520px;font-size:210px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.sg{top:900px;height:110px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;white-space:nowrap;color:#10211f;overflow:hidden}
+#gh{left:90px;top:900px;width:900px;height:110px;border:5px dashed rgba(255,255,255,.4);border-radius:30px;opacity:0}
+#spot{border-radius:34px;box-shadow:0 0 0 3000px rgba(3,10,12,.66);opacity:0;pointer-events:none}
+#co{left:0;top:0;width:1080px;height:1920px;pointer-events:none;overflow:visible}
+#chip{left:330px;top:790px;background:#fbbf24;color:#2b1d00;font-weight:700;font-size:40px;border-radius:40px;padding:6px 30px;opacity:0;white-space:nowrap}
+#pc{top:1510px;font-size:84px;font-weight:700;color:#fbbf24;opacity:0}
+#vd{top:300px;font-size:44px;font-weight:700;opacity:0}
+.rc{left:140px;width:800px;height:200px;border-radius:40px;background:#f7f5ef;color:#10211f;display:flex;align-items:center;gap:30px;padding:0 44px;font-size:54px;font-weight:700;opacity:0}
+.rc em{font-style:normal;width:84px;height:84px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:48px;flex:none}
+.ar{left:0;width:1080px;text-align:center;font-size:70px;color:#fbbf24;opacity:0}
+#cta{top:680px;opacity:0}
+#cta b{display:block;font-size:170px;line-height:1.1}
+#cta span{display:block;font-size:56px;margin-top:10px}
+#cta u{display:inline-block;margin-top:50px;text-decoration:none;background:#fbbf24;color:#2b1d00;font-weight:700;font-size:52px;border-radius:50px;padding:10px 46px}
+.p{width:16px;height:16px;border-radius:4px;opacity:0}
+#cap{left:0;top:1650px;width:1080px;display:flex;justify-content:center}
+#cap span{background:rgba(6,21,26,.84);border:2px solid rgba(255,255,255,.14);border-radius:60px;padding:14px 40px;font-size:54px;font-weight:700;opacity:0;white-space:nowrap}
+#cap i{font-style:normal;color:#8fa7a4}#cap i.h{color:#06151a;background:#fbbf24;border-radius:14px;padding:0 10px}#cap i.d{color:#fff}
+#ask{position:absolute;left:0;top:1020px;width:1080px;display:none;flex-direction:column;align-items:center;gap:26px;z-index:4}
+#ask p{margin:0;font-size:48px;font-weight:700}
+#ask button{font:inherit;font-size:62px;font-weight:700;width:640px;padding:18px 0;border-radius:44px;border:4px solid #fbbf24;background:#10211f;color:#fff;cursor:pointer}
+#ask button:hover,#ask button:focus-visible{background:#fbbf24;color:#2b1d00;outline:none}
+#ask .sk{font-size:40px;border-color:transparent;background:none;color:#9fc3bf;width:auto;padding:4px 20px}
+#go{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,10,12,.35);border:0;cursor:pointer;z-index:5}
+#go span{width:110px;height:110px;border-radius:50%;background:#fbbf24;color:#2b1d00;display:flex;align-items:center;justify-content:center;font-size:44px;padding-left:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.ctl button,.ctl select{font:inherit;font-size:15px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
+.ctl button:focus-visible,.ctl select:focus-visible,#sc:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#sc{flex:1 1 140px;min-width:120px;accent-color:var(--acc);min-height:44px}
+.tg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:15px}
+.tg label{display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}
+.tm{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;min-width:84px}
+</style>
+</head>
+<body>
+<main>
+<h1>এক্সপ্লেনেশন ভিডিও: বিক্রি বেশি, লাভ কত?</h1>
+<p class="n">মাঝখানে ভিডিও থেমে আপনার অনুমান চাইবে। নিচের অধ্যায় বোতামে সরাসরি লাফ দিন। সব সংখ্যা নমুনা।</p>
+<div class="wrap" id="wrap"><div class="s" id="st">
+<div class="bg"></div><div class="dots" id="dots"></div>
+<div class="a ct" id="ttl">আজকের হিসাব (নমুনা)</div>
+<div id="cam">
+<div class="a ct" id="nl">আজকের বিক্রি</div><div class="a ct" id="num">৳০</div>
+<div class="a" id="gh"></div>
+<div class="a sg" id="bP" style="left:90px;width:180px">লাভ</div>
+<div class="a sg" id="bE" style="left:270px;width:135px"></div>
+<div class="a sg" id="bC" style="left:405px;width:585px"></div>
+<div class="a" id="spot"></div>
+<svg class="a" id="co" viewBox="0 0 1080 1920"><rect id="cp" x="66" y="876" width="228" height="158" rx="40" fill="none" stroke="#fbbf24" stroke-width="8" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+<div class="a" id="chip">এটাই আসল লাভ</div>
+<div class="a ct" id="pc">বিক্রির মাত্র ২০%</div>
+<div class="a ct" id="vd"></div>
+<div class="a rc" id="rc0" style="top:600px"><em>১</em>বিক্রি দেখুন</div>
+<div class="a ar" id="ar0" style="top:810px">↓</div>
+<div class="a rc" id="rc1" style="top:900px"><em>২</em>মাল ও খরচ বাদ দিন</div>
+<div class="a ar" id="ar1" style="top:1110px">↓</div>
+<div class="a rc" id="rc2" style="top:1200px"><em>৩</em>যা থাকে, সেটাই লাভ</div>
+<div class="a ct" id="cta"><b>BikroyPlus</b><span>বিক্রি, খরচ আর লাভ এক নজরে</span><u>[আপনার CTA]</u></div>
+<div id="fx"></div>
+</div>
+<div class="a" id="cap"><span id="cp1"></span></div>
+<div id="ask"><p>আপনার মতে আজকের লাভ কত?</p><button type="button" data-g="0">৳১০,০০০</button><button type="button" data-g="1">৳৫,০০০</button><button type="button" data-g="2">৳২,০০০</button><button type="button" class="sk" data-g="-1">এড়িয়ে যান</button></div>
+</div>
+<button id="go" aria-label="চালান"><span>▶</span></button></div>
+<div class="ctl">
+<button id="pl" type="button">▶ চালান</button><button id="rp" type="button">↺ আবার</button>
+<input id="sc" type="range" min="0" max="22" step="0.01" value="7" aria-label="সময়">
+<span class="tm" id="tm">০.০ / ২২ সে</span>
+<select id="sp" aria-label="গতি"><option value="0.5">০.৫×</option><option value="1" selected>১×</option></select>
+</div>
+<div class="ctl" id="chs"><button type="button" data-t="0">প্রশ্ন</button><button type="button" data-t="3.4">অনুমান</button><button type="button" data-t="4.4">ব্যাখ্যা</button><button type="button" data-t="14">সারকথা</button></div>
+<div class="tg">
+<label><input type="checkbox" id="tz" checked> ফোকাস-জুম</label>
+<label><input type="checkbox" id="ts" checked> স্পটলাইট</label>
+<label><input type="checkbox" id="ta" checked> শব্দ</label>
+</div>
+</main>
+<script>
+const D=22,AK=3.9,$=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},sg=(t,a,b)=>sm((t-a)/(b-a)),bk=x=>{x=cl(x);return 1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2)};
+const bs=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]),mn=n=>bs(String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,","));
+const mix=(a,b,k)=>{const f=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=f(a),y=f(b);return"rgb("+x.map((v,i)=>Math.round(v+(y[i]-v)*k)).join(",")+")"};
+const cam=[[0,540,960,1],[2.8,540,700,1.1],[4.4,540,960,1],[5,540,1080,1.2],[8.5,540,1100,1.12],[9.2,300,1000,1.7],[10.8,300,1000,1.7],[11.6,540,1000,1],[13.8,540,960,1],[22,540,960,1]];
+const spots=[[9.2,11,[66,876,228,158]]];
+const caps=[[.4,3.4,[[.4,.9,"আজ"],[.9,1.4,"দোকানে"],[1.4,1.9,"বিক্রি"],[1.9,2.5,"হলো"],[2.5,3.1,"১০"],[3.1,3.4,"হাজার"]]],[3.4,3.9,[[3.4,3.9,"লাভ কত?"]]],[4.6,11,[[4.6,5.1,"মালের"],[5.1,5.6,"দাম"],[5.6,6,"আর"],[6,6.6,"দোকান"],[6.6,7.1,"খরচ"],[7.1,7.7,"বাদ"],[7.7,8.3,"দিলে"],[8.3,9,"থাকে"],[9,9.8,"মাত্র"],[9.8,11,"২ হাজার।"]]],[11.4,14.2,[[11.4,12,"বিক্রি"],[12,12.6,"বেশি"],[12.6,13.2,"মানেই"],[13.2,13.7,"লাভ"],[13.7,14.2,"বেশি নয়।"]]],[18.4,21.8,[[18.4,19,"BikroyPlus-এ"],[19,19.5,"এই"],[19.5,20,"হিসাব"],[20,20.5,"নিজে"],[20.5,21,"নিজে"],[21,21.8,"হয়।"]]]];
+const GV=["৳১০,০০০","৳৫,০০০","৳২,০০০"];let guess=null,ask=false;
+const fx=$("fx");let h="";const cols=["#fbbf24","#34d399","#60a5fa","#f472b6","#fff"];
+for(let i=0;i<28;i++)h+=`<div class="a p" id="pt${i}" style="background:${cols[i%5]}"></div>`;fx.innerHTML=h;
+const cap=$("cp1");
+function render(t){
+ const on=i=>$(i).checked;let k=0;while(k<cam.length-2&&t>=cam[k+1][0])k++;
+ const a=cam[k],b=cam[k+1],u=sm((t-a[0])/(b[0]-a[0]));
+ let cx=a[1]+(b[1]-a[1])*u,cy=a[2]+(b[2]-a[2])*u,s=a[3]+(b[3]-a[3])*u;if(!on("tz")){cx=540;cy=960;s=1}
+ $("cam").style.transform=`translate(${540-cx*s}px,${960-cy*s}px) scale(${s})`;
+ $("dots").style.transform=`translate(${-(t*16)%80}px,${-(t*9)%80}px)`;
+ const dia=1-sg(t,13.9,14.5),rec=sg(t,14.2,14.6)*(1-sg(t,17.6,18.2));
+ $("ttl").style.opacity=sg(t,.1,.5)*(dia>0?1:0);
+ const nv=t<2.6?10000*sg(t,.3,2.5):10000-6500*sg(t,5.2,6.2)-1500*sg(t,7.2,8.2);
+ const nl=$("nl"),nu=$("num");nl.textContent=t<4.4?"আজকের বিক্রি":t<9?"হাতে থাকছে":"আসল লাভ";
+ nu.textContent="৳"+mn(nv);nu.style.color=mix("#ffffff","#fbbf24",sg(t,9,9.8));
+ nl.style.opacity=nu.style.opacity=sg(t,.1,.4)*dia;
+ nu.style.transform=`scale(${1+(t>2.6&&t<3.4?.08*Math.sin((t-2.6)*8):0)+.06*Math.exp(-Math.abs(t-6.2)*5)+.06*Math.exp(-Math.abs(t-8.2)*5)})`;
+ const bar=sg(t,3.6,4.3)*dia,col=sg(t,4.6,5.1);
+ const P=$("bP"),E=$("bE"),C=$("bC");
+ [P,E,C].forEach(e=>e.style.opacity=bar);
+ P.style.background=mix("#34d399","#34d399",0);E.style.background=mix("#34d399","#fbbf24",col);C.style.background=mix("#34d399","#f87171",col);
+ const e1=sm((t-5.2)/1),e2=sm((t-7.2)/1);
+ C.style.transform=`translate(${-315*e1}px,${300*e1}px)`;E.style.transform=`translate(${-180*e2}px,${470*e2}px)`;
+ C.textContent=t>6?"মালের দাম −৳"+mn(6500):"";E.textContent=t>8?"দোকান খরচ −৳"+mn(1500):"";
+ E.style.fontSize=t>8?"34px":"36px";
+ $("gh").style.opacity=sg(t,8.3,8.9)*(dia)*.9;
+ const sp=$("spot");let best=0,bt=spots[0][2];spots.forEach(z=>{const w=sg(t,z[0],z[0]+.3)*(1-sg(t,z[1]-.3,z[1]));if(w>best){best=w;bt=z[2]}});
+ sp.style.opacity=on("ts")?best:0;sp.style.left=bt[0]+"px";sp.style.top=bt[1]+"px";sp.style.width=bt[2]+"px";sp.style.height=bt[3]+"px";
+ $("cp").style.strokeDashoffset=1-sg(t,9.4,10);$("cp").style.opacity=t>9.4&&t<11.2?1:0;
+ const ch=$("chip");ch.style.opacity=t>9.8&&t<11.2?1:0;ch.style.transform=`scale(${bk((t-9.8)/.35)})`;
+ const pc=$("pc");pc.style.opacity=sg(t,11,11.5)*dia;pc.style.transform=`scale(${bk((t-11)/.5)})`;
+ const vd=$("vd");vd.style.opacity=guess!==null&&guess>=0?sg(t,11.8,12.3)*dia:0;
+ vd.textContent=guess===2?"✓ ঠিক ধরেছেন! লাভ ৳২,০০০":guess>=0&&guess!==null?`আপনার অনুমান ${GV[guess]} ✗ · আসল লাভ ৳২,০০০`:"";
+ vd.style.color=guess===2?"#34d399":"#fff";
+ for(let i=0;i<3;i++){const q=sg(t,14.4+i,14.8+i)*(1-sg(t,17.6,18.2));const r=$("rc"+i);r.style.opacity=q;r.style.transform=`scale(${.85+.15*bk((t-14.4-i)/.5)})`;
+  if(i<2){const z=$("ar"+i);z.style.opacity=sg(t,15+i,15.4+i)*(1-sg(t,17.6,18.2))}}
+ const cta=$("cta");cta.style.opacity=sg(t,18.2,18.7);cta.style.transform=`scale(${.9+.1*bk((t-18.2)/.6)})`;
+ for(let i=0;i<28;i++){const e=document.getElementById("pt"+i),tau=t-18.6,an=i*2.399,v=260+(i*37)%300,ok=tau>0&&tau<1.4;
+  e.style.opacity=ok?1-tau/1.4:0;e.style.left=(540+Math.cos(an)*v*tau)+"px";e.style.top=(900+Math.sin(an)*v*tau+520*tau*tau)+"px";e.style.transform=`rotate(${i*40+tau*400}deg)`}
+ let seg=-1;caps.forEach((z,i)=>{if(t>=z[0]&&t<=z[1])seg=i});
+ if(seg<0){cap.style.opacity=0}else{const z=caps[seg];cap.style.opacity=sg(t,z[0],z[0]+.2);
+  cap.innerHTML=z[2].map(w=>`<i class="${t>=w[0]&&t<w[1]?"h":t>=w[1]?"d":""}">${w[2]}</i>`).join(" ")}
+ $("ask").style.display=ask?"flex":"none";
+ $("tm").textContent=bs((Math.round(t*10)/10).toFixed(1))+" / "+bs(D)+" সে";
+}
+const ev=[];const E=(t,k)=>ev.push({t,k});
+for(let i=0;i<20;i++)E(.3+i*.11,"k");
+for(let i=0;i<8;i++){E(5.25+i*.12,"k");E(7.25+i*.1,"k")}
+E(5.2,"w");E(7.2,"w");E(9.4,"w");E(9.8,"p");E(11,"m");E(14.2,"w");E(14.4,"p");E(15.4,"p");E(16.4,"p");E(18.4,"m");
+let ac,nb;
+function A(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();nb=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state==="suspended")ac.resume();return ac}
+function osc(f,v,d,dl=0){const c=A(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);const n=c.currentTime+dl;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.start(n);o.stop(n+d+.02)}
+function noise(f0,f1,v,d){const c=A(),s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();s.buffer=nb;b.type="bandpass";b.Q.value=1.2;const n=c.currentTime;b.frequency.setValueAtTime(f0,n);b.frequency.exponentialRampToValueAtTime(f1,n+d);s.connect(b);b.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+d*.4);g.gain.exponentialRampToValueAtTime(.001,n+d);s.start();s.stop(n+d+.05)}
+const snd={c(){noise(3000,5000,.5,.05);osc(1100,.15,.05)},k(){osc(1500,.06,.03)},w(){noise(300,2600,.35,.4)},p(){osc(620,.12,.09);osc(930,.1,.09,.05)},m(){osc(784,.16,.5);osc(1175,.14,.6,.08)}};
+let t=7,pv=t,play=false,spd=1,lt=0,first=true;
+const pl=$("pl"),go=$("go"),sc=$("sc");
+function ui(){pl.textContent=play?"❚❚ থামান":"▶ চালান";go.style.display=(play||!first||ask)?"none":"flex"}
+function start(){if(ask)return;if(t>=D-.01){t=0;guess=null}play=true;first=false;if($("ta").checked)A();pv=t;ui()}
+pl.onclick=()=>{play?(play=false,ui()):start()};go.onclick=start;
+$("rp").onclick=()=>{t=0;pv=0;guess=null;ask=false;start()};
+sc.oninput=()=>{t=+sc.value;pv=t;first=false;ask=false;ui()};
+$("sp").onchange=e=>spd=+e.target.value;
+$("chs").onclick=e=>{const b=e.target.closest("button");if(!b)return;t=+b.dataset.t;pv=t;ask=false;if(t<AK)guess=null;first=false;play=false;start()};
+$("ask").onclick=e=>{const b=e.target.closest("button");if(!b)return;guess=+b.dataset.g;ask=false;if($("ta").checked)snd.c();play=true;pv=t;ui()};
+function loop(n){const dt=Math.min(.1,(n-lt)/1e3);lt=n;
+ if(play){pv=t;t+=dt*spd;
+  if(guess===null&&pv<AK&&t>=AK){t=AK;play=false;ask=true;ui()}
+  else if(t>=D){t=D;play=false;ui()}
+  if($("ta").checked&&play)ev.forEach(e=>{if(e.t>pv&&e.t<=t)snd[e.k]()})}
+ render(t);sc.value=t;requestAnimationFrame(loop)}
+function fit(){$("st").style.transform=`scale(${$("wrap").clientWidth/1080})`}
+new ResizeObserver(fit).observe($("wrap"));fit();ui();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

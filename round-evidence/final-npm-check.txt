@@ -1,0 +1,44 @@
+
+> video-generation-skills@6.0.0 check
+> node html-engine/scripts/lint-engine.mjs && node html-engine/scripts/lint-renderers.mjs && node html-engine/scripts/check-task1.mjs && node html-engine/scripts/check-task3.mjs && node html-engine/scripts/gate-matrix.mjs --seeds=1..60 && node scripts/gen-docs-enums.mjs --verify
+
+✅ lint-engine passed (0 violations).
+✅ lint-renderers passed (61 renderer files, 0 violations).
+Sampled 200 designs | distinct SHA-256 hashes: 200/200
+Per-dimension spread:
+  palette.hue: 0.41..349.21 (5 harmonies, 3 modes)
+  typography: 8 displayFonts, 8 bodyFonts, scaleFactor 0.90..1.15
+  shape: radius 4.00..44.00, stroke 4 vals, shadow 0.00..12.00, wobble 3 vals
+  background: 6 kinds, angle 3.00..355.00, speed 12.35..47.90
+  motion: 3 easing types, speed 0.85..1.20, camera 4 types
+  composition: 6 titleForms, 6 captionForms, 2 numPos
+  sound: 4 waveforms, basePitch 280.00..876.00
+  character: 5 skinTones, 3 headwear, 6 accessories
+
+Contrast repair check:
+  BEFORE: ink=repaired contrast=1.14:1, acc[0] contrast=1.12:1
+  REPAIRS FIRED: ink-contrast-repaired, accent-0-contrast-repaired, accent-1-contrast-repaired, colorblind-pair-0-1-separated, colorblind-pair-1-2-separated
+  AFTER:  ink=#ffffff contrast=17.78:1, acc[0]=#dc3838 contrast=3.95:1
+
+Deterministic rebuild byte-identical (seed=123456): true (58536 bytes)
+12x12 Design Distance Matrix (threshold=0.5586):
+  B00: 0.00 0.69 0.66 0.75 0.68 0.74 0.74 0.72 0.80 0.72 0.71 0.62
+  B01: 0.69 0.00 0.75 0.75 0.74 0.69 0.76 0.57 0.82 0.70 0.84 0.80
+  B02: 0.66 0.75 0.00 0.60 0.82 0.58 0.65 0.76 0.62 0.82 0.77 0.58
+  B03: 0.75 0.75 0.60 0.00 0.83 0.65 0.77 0.58 0.69 0.80 0.75 0.71
+  B04: 0.68 0.74 0.82 0.83 0.00 0.70 0.62 0.76 0.70 0.62 0.64 0.76
+  B05: 0.74 0.69 0.58 0.65 0.70 0.00 0.73 0.59 0.71 0.84 0.88 0.57
+  B06: 0.74 0.76 0.65 0.77 0.62 0.73 0.00 0.78 0.67 0.60 0.75 0.80
+  B07: 0.72 0.57 0.76 0.58 0.76 0.59 0.78 0.00 0.85 0.77 0.60 0.61
+  B08: 0.80 0.82 0.62 0.69 0.70 0.71 0.67 0.85 0.00 0.68 0.57 0.73
+  B09: 0.72 0.70 0.82 0.80 0.62 0.84 0.60 0.77 0.68 0.00 0.62 0.71
+  B10: 0.71 0.84 0.77 0.75 0.64 0.88 0.75 0.60 0.57 0.62 0.00 0.76
+  B11: 0.62 0.80 0.58 0.71 0.76 0.57 0.80 0.61 0.73 0.71 0.76 0.00
+
+min off-diagonal distance = 0.5672 (threshold = 0.5586)
+Max shared discrete choice across 12 builds: dataReveal=3/12, captionForm=4/12, displayFont=3/12
+✅ Task 3 novelty check passed!
+builds=60 failures=0
+Failure counts by type: {"pageerror":0,"externalUrl":0,"nan":0,"font":0,"glyph":0,"contrast":0,"overlap":0,"edge":0,"dup-chart":0,"empty-end":0}
+✅ gate-matrix passed with 0 failures!
+✅ All mode doc ENUM sections are up to date.

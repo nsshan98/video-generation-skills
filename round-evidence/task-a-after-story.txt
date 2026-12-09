@@ -1,0 +1,1 @@
+contrast-check: template=story seeds=1..60 failures=0

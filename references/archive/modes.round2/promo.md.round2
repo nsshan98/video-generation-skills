@@ -1,0 +1,20 @@
+# Mode 2: Kinetic Motion Graphics & Promo Engine
+
+## Quick start
+```json
+{
+  "type": "motion-graphics-scene",
+  "mgType": "apple_hero",
+  "duration": 3.5,
+  "narration": "Track every sale in seconds.",
+  "title": "Track Every Sale",
+  "subtitle": "In Seconds",
+  "accentColor": "#10b981"
+}
+```
+
+## Enumerations
+- **No cartoon characters** in Promo mode.
+- **`mgType` values:** `apple_hero`, `kinetic_typography`, `bento_grid`, `comparison`, `count_up`, `device_showcase`, `testimonial_card`, `cta_finale`
+- **Fields:** `title`, `subtitle`, `accentColor`, `badge`, `cards`, `chartPoints`, `from`, `to`, `prefix`, `suffix`.
+- Keep on-screen text to max 2 lines and sync cuts to 120 BPM.

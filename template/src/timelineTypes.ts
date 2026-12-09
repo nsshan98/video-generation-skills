@@ -464,6 +464,7 @@ export interface MotionGraphicsSceneItem {
     | "interactive_bento"
     | "web_browser_demo";
   interactivePhone?: any;
+  appScreen?: any;
   playStoreMorph?: any;
   interactiveBento?: any;
   webBrowserDemo?: any;

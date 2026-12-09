@@ -1,0 +1,20 @@
+{
+  "template": "explainer",
+  "accentColor": "#22C55E",
+  "duration": 18,
+  "question": "বিক্রি বেশি, তবুও লাভ কত?",
+  "bigNumber": { "label": "মোট বিক্রি (নমুনা)", "from": 0, "to": 50000, "prefix": "৳" },
+  "steps": [
+    { "label": "পণ্য কেনা (নমুনা)", "value": 32000, "color": "#F59E0B" },
+    { "label": "দোকান খরচ (নমুনা)", "value": 8000, "color": "#EF4444" },
+    { "label": "আসল লাভ (নমুনা)", "value": 10000, "color": "#22C55E" }
+  ],
+  "ask": {
+    "t": 9.5,
+    "prompt": "আপনার মতে আসল লাভ কত?",
+    "options": ["৳১৮,০০০", "৳১০,০০০", "৳৩২,০০০"],
+    "correctIndex": 1
+  },
+  "verdict": "আসল লাভ ৳১০,০০০ (নমুনা)",
+  "cta": "[আপনার CTA]"
+}

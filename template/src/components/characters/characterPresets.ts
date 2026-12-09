@@ -885,7 +885,7 @@ export function getCharacterConfig(nameOrSeed?: string, overrides?: Partial<Char
   // Seed generation
   const seedString = normalized && normalized !== "random" && normalized !== "auto"
     ? normalized
-    : `char-${Math.floor(Math.random() * 100000)}`;
+    : "char-default";
 
   const hash = simpleHash(seedString);
 

@@ -22,7 +22,8 @@ const comp = args.comp || "Main";
 const timelinePath = path.resolve("template/src/timeline.json");
 const timeline = JSON.parse(fs.readFileSync(timelinePath, "utf8"));
 const fps = timeline.fps || 30;
-const rawList = (timeline.items || timeline.scenes || []).filter((it) => it.type !== "audio");
+const NON_VISUAL = new Set(["audio", "bgm", "sfx", "voiceover", "caption"]);
+const rawList = (timeline.items || timeline.scenes || []).filter((it) => !NON_VISUAL.has(it.type));
 let cursor = 0;
 const items = rawList.map((it) => {
   const dur = it.durationInFrames ?? Math.round((it.duration || 3) * fps);

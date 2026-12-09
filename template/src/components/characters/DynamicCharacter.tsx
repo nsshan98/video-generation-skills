@@ -49,6 +49,7 @@ export const DynamicCharacter: React.FC<DynamicCharacterProps> = ({
   isSeated,
   emotionEffect = "none",
 }) => {
+  if (!character || character === "none") return null;
   const frame = useCurrentFrame();
 
   const config: CharacterConfig =

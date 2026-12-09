@@ -1,0 +1,26 @@
+{
+  "template": "app-demo",
+  "brand": "BikroyPlus",
+  "accentColor": "#0f766e",
+  "sampleLabel": "নমুনা",
+  "title": "ট্যাপ করুন, হিসাব হয়ে যাক",
+  "subtitle": "POS বিলিং · নমুনা ডেটা",
+  "duration": 9.6,
+  "payButtonText": "পেমেন্ট নিন",
+  "items": [
+    { "name": "চিনি ১ কেজি", "price": 120 },
+    { "name": "সয়াবিন তেল ১ লিটার", "price": 190 },
+    { "name": "সাবান", "price": 45 },
+    { "name": "মসুর ডাল ১ কেজি", "price": 110 }
+  ],
+  "taps": [
+    { "t": 1.7, "row": 0 },
+    { "t": 3.0, "row": 1 },
+    { "t": 3.8, "row": 2 }
+  ],
+  "payTap": 6.9,
+  "captions": [
+    { "start": 0.8, "end": 3.4, "text": "পণ্য ট্যাপ করুন," },
+    { "start": 3.9, "end": 7.5, "text": "মোট দাম নিজে নিজে হিসাব হয়ে যায়।" }
+  ]
+}

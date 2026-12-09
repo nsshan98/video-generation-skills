@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>জেনারেটিভ ল্যাব: প্রতিবার নতুন ডিজাইন</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700&family=Atma:wght@500;700&family=Baloo+Da+2:wght@500;800&family=Galada&family=Hind+Siliguri:wght@500;700&family=Mukta:wght@500;700&family=Noto+Serif+Bengali:wght@500;700&family=Tiro+Bangla&display=swap">
+<style>
+:root{--bg:#f3f1ea;--fg:#10211f;--mut:#5b6b68;--card:#fff;--line:#d9d5c8;--acc:#0f766e;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1517;--fg:#e8f1ef;--mut:#8aa19d;--card:#12262a;--line:#233a3e;--acc:#5eead4}}
+:root[data-theme="dark"]{--bg:#0a1517;--fg:#e8f1ef;--mut:#8aa19d;--card:#12262a;--line:#233a3e;--acc:#5eead4}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 16px/1.5 "Hind Siliguri","Noto Sans Bengali","Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 28px}
+h1{font-size:21px;margin:4px 0 2px}p.n{margin:0 0 12px;color:var(--mut);font-size:14px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+legend{padding:0 6px;font-size:14px;color:var(--mut)}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mut)}
+input{font:inherit;font-size:15px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;font-size:15px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
+button.p{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
+.stage{width:min(100%,calc((100vh - 220px)*.5625),420px);margin:0 auto}
+.stage svg,.cell svg{display:block;width:100%;height:auto;border-radius:12px}
+.info{font-size:13px;color:var(--mut);margin:8px 0;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cell{padding:0;border-radius:12px;background:none;border:2px solid transparent;min-height:0}
+.cell.on{border-color:var(--acc)}
+.err{color:#b91c1c;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>জেনারেটিভ ল্যাব: লেখা আপনার, চেহারা প্রতিবার নতুন</h1>
+<p class="n">নিচের লেখা ও সংখ্যা বদলান। “নতুন ভিডিও” চাপলে একই লেখা পুরো নতুন রং, ফন্ট, আকার, চার্ট, গতি ও ক্যামেরায় তৈরি হয়। এখানে তৈরি-করা কোনো স্টাইল নেই, সব seed থেকে র‍্যান্ডম।</p>
+<fieldset><legend>আপনার লেখা (নমুনা)</legend>
+<label>শিরোনাম<input id="ti" value="বিক্রি বেশি, লাভ কত?"></label><label>মোট সংখ্যা (৳)<input id="iT" type="number" value="10000"></label>
+<label>মোটের নাম<input id="tl" value="আজকের বিক্রি"></label><label>মাঝের নাম<input id="md" value="হাতে থাকছে"></label>
+<label>প্রথম বাদ (নাম)<input id="al" value="মালের দাম"></label><label>প্রথম বাদ (৳)<input id="av" type="number" value="6500"></label>
+<label>দ্বিতীয় বাদ (নাম)<input id="bl" value="দোকান খরচ"></label><label>দ্বিতীয় বাদ (৳)<input id="bv" type="number" value="1500"></label>
+<label>ফলাফলের নাম<input id="rl" value="আসল লাভ"></label></fieldset>
+<div class="err" id="err"></div>
+<div class="row"><button class="p" id="nw" type="button">🎲 নতুন ভিডিও</button><button id="pv" type="button">◀ আগেরটা</button><button id="pp" type="button">❚❚ থামান</button><button id="vw" type="button">১২টা একসঙ্গে দেখুন</button></div>
+<div class="stage" id="one"><svg id="st" viewBox="0 0 540 960"></svg></div>
+<div class="info" id="in"></div>
+<div class="grid" id="gr" hidden></div>
+</main>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)};
+const bs=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]),mn=n=>bs(String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,","));
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hsl=(h,s,l)=>{h=((h%360)+360)%360;s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return"#"+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")};
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]},con=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const mix=(a,b,k)=>{const f=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=f(a),y=f(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*k).toString(16).padStart(2,"0")).join("")};
+const inkOn=c=>con(c,"#ffffff")>=con(c,"#111111")?"#ffffff":"#111111";
+const FN=["Anek Bangla","Atma","Baloo Da 2","Galada","Hind Siliguri","Mukta","Noto Serif Bengali","Tiro Bangla"];
+const fz=(s,z,w)=>Math.min(z,w/(String(s).length*.62));
+const T=(x,y,s,z,c,f,a="middle",ex="")=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${z.toFixed(1)}" fill="${c}" font-family="'${f}',sans-serif" font-weight="700" text-anchor="${a}" ${ex}>${s}</text>`;
+function pal(R){const h=R()*360,m=R()*5|0,off=[[0,30,-30],[0,180,30],[0,120,240],[0,150,210],[0,12,24]][m],mode=R()*3|0,bgl=mode===0?7+R()*10:mode===1?90+R()*7:42+R()*18,bg=hsl(h+R()*40-20,10+R()*50,bgl);
+ const ink=con(bg,"#ffffff")>=con(bg,"#111111")?"#ffffff":"#111111";const acc=off.map((o,i)=>{const sa=60+R()*35;let l=mode===0?58+R()*12:mode===1?36+R()*10:(R()<.5?24:74),c=hsl(h+o+i*10,sa,l),n=0;while(con(c,bg)<3&&n++<30){l+=(lum(bg)<.4)?3:-3;c=hsl(h+o+i*10,sa,cl(l,4,96))}return c});
+ return{bg,ink,acc,mode,sf:mix(bg,ink,.12)}}
+function gen(seed){const R=rng(seed),P=pal(R),fd=FN[R()*8|0],fb=R()<.5?fd:FN[R()*8|0],mt=R()*3|0;
+ return{seed,P,fd,fb,rad:R()*40|0,sw:[0,0,3,6][R()*4|0],sh:R()<.4?3+R()*7|0:0,wob:[0,0,1.5,4][R()*4|0],
+ bg:{k:["grad","dots","lines","grid","tri","blobs"][R()*6|0],ang:R()*360|0,sp:10+R()*40,op:.06+R()*.12,sz:30+R()*70|0},
+ mo:{t:["bez","back","step"][mt],b:[.1+R()*.6,R()*1.4-.2,.2+R()*.6,.8+R()*.5],o:R()*3,fps:[6,8,12,24][R()*4|0],spd:.85+R()*.3},
+ cam:["none","push","sway","drift"][R()*4|0],ca:R(),cx:R()*2-1,ch:["bar","waffle","bubbles","ring"][R()*4|0],cols:[5,10,10,20][R()*4|0],ord:R()*3|0,semi:R()<.35,th:22+R()*28|0,st:R()*360|0,round:R()<.5,face:R()<.6,
+ ti:["center","left","box","under"][R()*4|0],ts:32+R()*14|0,cap:["pill","tape","outline","band"][R()*4|0],ctop:R()<.25,num:R()<.5?"top":"low",ns:64+R()*40|0}}
+const EA=D=>{const m=D.mo;if(m.t==="step")return sm;if(m.t==="back")return x=>{x=cl(x);return 1+(m.o+1)*Math.pow(x-1,3)+m.o*Math.pow(x-1,2)};
+ const[a,b,c,d]=m.b;return x=>{x=cl(x);let t=x;for(let i=0;i<6;i++){const xt=3*(1-t)*(1-t)*t*a+3*(1-t)*t*t*c+t*t*t,dx=3*(1-t)*(1-t)*a+6*(1-t)*t*(c-a)+3*t*t*(1-c);if(Math.abs(dx)<1e-4)break;t=cl(t-(xt-x)/dx)}return 3*(1-t)*(1-t)*t*b+3*(1-t)*t*t*d+t*t*t}};
+function bgS(D,t){const b=D.bg,P=D.P,o=b.op,sz=b.sz,off=(t*b.sp)%sz;let s=`<defs><linearGradient id="g" gradientTransform="rotate(${b.ang} .5 .5)"><stop offset="0" stop-color="${P.bg}"/><stop offset="1" stop-color="${mix(P.bg,P.acc[0],.2)}"/></linearGradient><pattern id="p" width="${sz}" height="${sz}" patternUnits="userSpaceOnUse" patternTransform="translate(${off} ${off*.6})">`;
+ if(b.k==="dots")s+=`<circle cx="${sz/2}" cy="${sz/2}" r="${sz/12}" fill="${P.ink}" opacity="${o*2}"/>`;else if(b.k==="lines")s+=`<line x1="0" y1="${sz/2}" x2="${sz}" y2="${sz/2}" stroke="${P.ink}" stroke-width="2" opacity="${o*1.6}"/>`;else if(b.k==="grid")s+=`<path d="M${sz} 0H0V${sz}" fill="none" stroke="${P.ink}" stroke-width="1.5" opacity="${o*1.6}"/>`;else if(b.k==="tri")s+=`<path d="M0 ${sz}L${sz/2} 0L${sz} ${sz}Z" fill="${P.acc[1]}" opacity="${o}"/>`;
+ s+=`</pattern></defs><rect width="540" height="960" fill="url(#g)"/>`;if(b.k!=="grad"&&b.k!=="blobs")s+=`<rect width="540" height="960" fill="url(#p)"/>`;
+ if(b.k==="blobs")for(let i=0;i<7;i++)s+=`<circle cx="${((i*97+t*b.sp*.7*(1+i%3))%680)-70}" cy="${(i*181)%960}" r="${40+(i*53)%90}" fill="${P.acc[i%3]}" opacity="${o*1.4}"/>`;return s}
+function frame(D,U,t0){const P=D.P,m=D.mo,S=1/m.spd,t=m.t==="step"?Math.floor(t0*m.fps)/m.fps:t0,E=m.t==="step"?sm:EA(D),e=(a,d)=>E(cl((t-a*S)/(d*S))),lp=(a,d)=>cl((t-a*S)/(d*S));
+ const iN=e(.1,.7),col=e(1,.5),e1=e(1.8,1.3),e2=e(3.9,1.2),hl=e(5.5,.9),dr=e(.5,1.1),a=U.a,b=U.b,r=U.T-a-b,fa=a/U.T,fb=b/U.T,fr=r/U.T;
+ const ca=P.acc[1],cb=P.acc[2],cr=P.acc[0],base=mix(P.bg,P.ink,.3),K=(c)=>mix(base,c,col),fd=D.fd,fb2=D.fb,ring=D.ch==="ring"&&!D.semi,low=D.num==="low"&&!ring;
+ const cy=ring?470:low?440:540,hh=low?190:175,tt=t/9;let g="";
+ const sh=D.sh?`style="filter:drop-shadow(${D.sh}px ${D.sh}px 0 rgba(0,0,0,.35))"`:"";
+ const lab=t<1.8*S?U.tl:t<5.4*S?U.md:U.rl,val=U.T-a*e1-b*e2,vs="৳"+mn(val),nsz=ring?Math.min(D.ns,64):D.ns,ns=fz(vs,nsz,ring?220:440);
+ const ly=ring?cy-ns*.7:low?770:232,ny=ring?cy+ns*.4:low?770+ns:232+ns;
+ g+=`<g opacity="${iN}">`+T(270,ly,lab,26,P.ink,fb2)+T(270,ny,vs,ns,mix(P.ink,P.acc[0],hl),fd)+`</g>`;
+ const ttl=U.ti,tz=fz(ttl,D.ts,440),ty=90,tc=P.ink;
+ if(D.ti==="center")g+=T(270,ty,ttl,tz,tc,fd,"middle",`opacity="${iN}"`);else if(D.ti==="left")g+=`<rect x="30" y="${ty-tz*.8}" width="8" height="${tz}" rx="3" fill="${P.acc[0]}"/>`+T(50,ty,ttl,tz,tc,fd,"start",`opacity="${iN}"`);
+ else if(D.ti==="box"){const w=ttl.length*tz*.62+40;g+=`<g opacity="${iN}"><rect x="${270-w/2}" y="${ty-tz*.9}" width="${w}" height="${tz*1.35}" rx="${D.rad/2}" fill="${P.acc[1]}"/>`+T(270,ty,ttl,tz,inkOn(P.acc[1]),fd)+`</g>`}
+ else g+=T(270,ty,ttl,tz,tc,fd,"middle",`opacity="${iN}"`)+`<rect x="${270-ttl.length*tz*.3}" y="${ty+10}" width="${ttl.length*tz*.6*dr}" height="5" fill="${P.acc[0]}"/>`;
+ let ch=`<g ${sh}>`,leg="";const L=(i,c,txt)=>`<circle cx="76" cy="${cy+hh+36+i*30}" r="8" fill="${c}"/>`+T(94,cy+hh+42+i*30,txt,19,P.ink,fb2,"start");
+ const lg=L(0,ca,`${U.al}  ৳${mn(a)}`)+L(1,cb,`${U.bl}  ৳${mn(b)}`)+L(2,cr,`${U.rl}  ৳${mn(r)}`);
+ if(D.ch==="bar"){const w=400,x0=70,h=Math.round(hh*.38),y0=cy-hh*.6,rx=Math.min(D.rad,h/2);
+  const seg=(x,wd,c,dx,dy,txt)=>`<g transform="translate(${dx.toFixed(1)} ${dy.toFixed(1)}) rotate(${(D.wob*Math.sin(x)).toFixed(2)} ${x+wd/2} ${y0})"><rect x="${x}" y="${y0}" width="${Math.max(wd,1)}" height="${h}" rx="${rx}" fill="${c}" stroke="${P.ink}" stroke-width="${D.sw}"/>${txt&&wd>60?T(x+wd/2,y0+h*.64,txt,fz(txt,h*.5,wd-10),inkOn(c),fb2):""}</g>`;
+  ch+=seg(x0,w*fr,K(cr),0,-h*.25*hl,U.rl)+seg(x0+w*fr,w*fb,K(cb),-w*fr*e2,h*1.4*e2,U.bl)+seg(x0+w*(fr+fb),w*fa,K(ca),-w*(fr+fb)*e1,h*2.7*e1,U.al);
+  ch+=T(x0+w*fb+12,y0+h*1.4+h*.66,`${U.bl} −৳${mn(b)}`,20,P.ink,fb2,"start",`opacity="${e2}"`)+T(x0+w*fa+12,y0+h*2.7+h*.66,`−৳${mn(a)}`,20,P.ink,fb2,"start",`opacity="${e1}"`)}
+ else if(D.ch==="waffle"){const C=D.cols,Rw=100/C,cs=Math.min(380/C,hh*2/Rw)*.96,gx=270-C*cs/2,gy=cy-Rw*cs/2,seq=[];
+  if(D.ord===1){for(let c=0;c<C;c++)for(let q=Rw-1;q>=0;q--)seq.push([c,q])}else for(let q=Rw-1;q>=0;q--){const rowc=[...Array(C).keys()];if(D.ord===2&&(Rw-1-q)%2)rowc.reverse();rowc.forEach(c=>seq.push([c,q]))}
+  const nr=Math.round(fr*100),nb=Math.round(fb*100),na=100-nr-nb;
+  seq.forEach(([c,q],k)=>{const cat=k<nr?0:k<nr+nb?1:2,cc=[cr,cb,ca][cat];let u=0,sc=1;if(cat===2)u=E(cl(lp(1.8,1.3)*1.7-(k-nr-nb)/na*.7));if(cat===1)u=E(cl(lp(3.9,1.2)*1.7-(k-nr)/Math.max(nb,1)*.7));if(cat===0)sc=1+.18*hl;
+   const x=gx+c*cs+cs/2+D.cx*90*u,y=gy+q*cs+cs/2-70*u,s=(cs*.84)*sc*(1-u*.3);ch+=D.round?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(s/2).toFixed(1)}" fill="${K(cc)}" opacity="${(1-u).toFixed(2)}" stroke="${P.ink}" stroke-width="${D.sw/2}"/>`:`<rect x="${(x-s/2).toFixed(1)}" y="${(y-s/2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="${Math.min(D.rad,s/2).toFixed(1)}" fill="${K(cc)}" opacity="${(1-u).toFixed(2)}" stroke="${P.ink}" stroke-width="${D.sw/2}"/>`});
+  leg=lg}
+ else if(D.ch==="bubbles"){const R0=hh*.66,ra=R0*Math.sqrt(fa),rb=R0*Math.sqrt(fb),rr=R0*Math.sqrt(fr),O=`stroke="${P.ink}" stroke-width="${Math.max(D.sw,2)}"`;
+  const rx=270,ry=cy-hh*.2+(R0-(R0+(rr-R0)*e1))*0,mx=270,my=cy-hh*.25;const cR=R0+(rr-R0)*e1,cyR=cy+(my-cy)*e1;
+  const bub=(x0,y0,x1,y1,rd,k,c,txt)=>`<circle cx="${(x0+(x1-x0)*k).toFixed(1)}" cy="${(y0+(y1-y0)*k).toFixed(1)}" r="${(rd*k).toFixed(1)}" fill="${c}" ${O}/>${k>.7?T(x0+(x1-x0)*k,y0+(y1-y0)*k+5,txt,fz(txt,rd*.42,rd*1.6),inkOn(c),fb2):""}`;
+  ch+=bub(270,cy,270-hh*.58,cy+hh*.62,ra,e1,K(ca),U.al)+bub(270,cy,270+hh*.7,cy+hh*.66,rb,e2,K(cb),U.bl)+`<circle cx="270" cy="${cyR.toFixed(1)}" r="${cR.toFixed(1)}" fill="${K(cr)}" ${O}/>`+(e1>.4?T(270,cyR+(D.face?rr*.55:6),U.rl,fz(U.rl,rr*.4,rr*1.6),inkOn(K(cr)),fb2):"");
+  if(D.face&&e1>.4)ch+=`<g opacity="${e1}"><circle cx="${270-rr*.3}" cy="${cyR-rr*.2}" r="${rr*.09}" fill="${inkOn(cr)}"/><circle cx="${270+rr*.3}" cy="${cyR-rr*.2}" r="${rr*.09}" fill="${inkOn(cr)}"/><path d="M${270-rr*.3} ${cyR+rr*.05}Q270 ${cyR+rr*(.05+.3*hl-.08*(1-hl))} ${270+rr*.3} ${cyR+rr*.05}" fill="none" stroke="${inkOn(cr)}" stroke-width="${Math.max(3,rr*.06)}" stroke-linecap="round"/></g>`}
+ else{const R=Math.min(hh,150)*.86,C2=2*Math.PI*R,Sp=D.semi?C2/2:C2,st=D.semi?180:D.st,cyy=D.semi?cy+hh*.35:cy,arc=(f,c,s0,k,th)=>{const len=Sp*f*dr*(1-k);return len<.5?"":`<circle cx="270" cy="${cyy}" r="${R}" fill="none" stroke="${c}" stroke-width="${th}" stroke-dasharray="${len.toFixed(1)} ${C2.toFixed(1)}" transform="rotate(${(st+(D.semi?180:360)*s0).toFixed(1)} 270 ${cyy})"/>`};
+  ch+=`<circle cx="270" cy="${cyy}" r="${R}" fill="none" stroke="${P.sf}" stroke-width="${D.th}" stroke-dasharray="${Sp.toFixed(1)} ${C2.toFixed(1)}" transform="rotate(${st} 270 ${cyy})"/>`+arc(fa,K(ca),0,e1,D.th)+arc(fb,K(cb),fa,e2,D.th)+arc(fr,K(cr),fa+fb,0,D.th*(1+.5*hl));leg=lg}
+ ch+="</g>";g+=ch+`<g opacity="${dr}">${leg}</g>`;
+ let cam="";if(D.cam==="push")cam=`translate(270 480) scale(${1+.1*D.ca*tt}) translate(-270 -480)`;else if(D.cam==="sway")cam=`rotate(${(Math.sin(t*.9)*D.ca*1.8).toFixed(2)} 270 480)`;else if(D.cam==="drift")cam=`translate(${(D.cx*14*tt).toFixed(1)} ${(D.ca*10*tt).toFixed(1)})`;
+ const ph=[[.5,1.8,`${U.tl} ৳${mn(U.T)}`],[1.8,5.4,`${U.al} আর ${U.bl} বাদ দিলে…`],[5.4,8.6,`থাকে ${U.rl} ৳${mn(r)}`]].find(p=>t>=p[0]*S&&t<p[1]*S),cy2=D.ctop?150:925;let cap="";
+ if(ph){const tx=ph[2],z=fz(tx,24,440),w=Math.min(500,tx.length*z*.62+50),ac=P.acc[1];
+  if(D.cap==="pill")cap=`<rect x="${270-w/2}" y="${cy2-z*.9}" width="${w}" height="${z*1.6}" rx="${z*.8}" fill="${P.sf}" stroke="${P.ink}" stroke-opacity=".4"/>`+T(270,cy2+z*.25,tx,z,P.ink,fb2);
+  else if(D.cap==="tape")cap=`<g transform="rotate(-2 270 ${cy2})"><rect x="${270-w/2}" y="${cy2-z*.9}" width="${w}" height="${z*1.6}" fill="${ac}"/>`+T(270,cy2+z*.25,tx,z,inkOn(ac),fb2)+`</g>`;
+  else if(D.cap==="outline")cap=T(270,cy2+z*.25,tx,z*1.1,P.ink,fb2,"middle",`stroke="${P.bg}" stroke-width="7" paint-order="stroke" stroke-linejoin="round"`);
+  else cap=`<rect x="0" y="${cy2-z*.95}" width="540" height="${z*1.75}" fill="${P.acc[0]}"/>`+T(270,cy2+z*.25,tx,z,inkOn(P.acc[0]),fb2)}
+ return bgS(D,t)+`<g transform="${cam}">${g}</g>`+cap}
+let seed=Math.floor(Math.random()*1e6)+1,hist=[seed],D=gen(seed),U,t=2.5,play=true,lt=0,grid=false,gs=[];
+function getU(){const v=i=>$(i).value,n=i=>+v(i)||0;let T=Math.max(1,n("iT")),a=cl(n("av"),0,T*.8),b=cl(n("bv"),0,T*.9-a);$("err").textContent=(n("av")+n("bv")>=T)?"দ্বিতীয় বাদ কমিয়ে নেওয়া হয়েছে: দুই বাদের যোগফল মোটের চেয়ে কম হতে হবে।":"";return{ti:v("ti"),tl:v("tl"),md:v("md"),rl:v("rl"),al:v("al"),bl:v("bl"),T,a,b}}
+function info(){$("in").textContent=`seed ${D.seed} · ফন্ট: ${D.fd}${D.fb!==D.fd?" + "+D.fb:""} · চার্ট: ${D.ch} · গতি: ${D.mo.t} · ক্যামেরা: ${D.cam} · পটভূমি: ${D.bg.k} · রং: ${D.P.mode}`}
+function set(s){seed=s;D=gen(s);info()}
+$("nw").onclick=()=>{set(Math.floor(Math.random()*1e6)+1);hist.push(seed);t=0;play=true};
+$("pv").onclick=()=>{if(hist.length>1){hist.pop();set(hist[hist.length-1]);t=0}};
+$("pp").onclick=()=>{play=!play;$("pp").textContent=play?"❚❚ থামান":"▶ চালান"};
+$("vw").onclick=()=>{grid=!grid;$("gr").hidden=!grid;$("one").hidden=grid;$("in").hidden=grid;$("vw").textContent=grid?"একটা বড় করে দেখুন":"১২টা একসঙ্গে দেখুন";if(grid){const base=Math.floor(Math.random()*1e5)*12+1;gs=[...Array(12)].map((_,i)=>gen(base+i*7919));$("gr").innerHTML=gs.map((d,i)=>`<button class="cell" type="button" data-i="${i}" aria-label="ডিজাইন ${i+1}"><svg viewBox="0 0 540 960"></svg></button>`).join("")}};
+$("gr").onclick=e=>{const b=e.target.closest("button");if(!b)return;set(gs[+b.dataset.i].seed);hist.push(seed);$("vw").click();t=0};
+function loop(n){const dt=Math.min(.1,(n-lt)/1e3);lt=n;if(play)t=(t+dt)%9;U=getU();
+ if(!grid)$("st").innerHTML=frame(D,U,t);else if(Math.floor(n/60)!==loop.k){loop.k=Math.floor(n/60);document.querySelectorAll("#gr svg").forEach((v,i)=>v.innerHTML=frame(gs[i],U,t))}
+ requestAnimationFrame(loop)}
+info();requestAnimationFrame(loop);
+window.__set=(s,tt)=>{set(s);t=tt;play=false;U=getU();$("st").innerHTML=frame(D,U,t)};
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "template": "app-demo",
+  "brand": "DokanPay",
+  "accentColor": "#38BDF8",
+  "sampleLabel": "নমুনা",
+  "duration": 10,
+  "payButtonText": "বিল পরিশোধ করুন",
+  "items": [
+    { "name": "মিনিকেট চাল ৫ কেজি", "price": 380 },
+    { "name": "সয়াবিন তেল ২ লিটার", "price": 340 },
+    { "name": "মসুর ডাল ১ কেজি", "price": 135 }
+  ],
+  "taps": [
+    { "t": 1.2, "row": 0 },
+    { "t": 3.2, "row": 1 },
+    { "t": 5.2, "row": 2 }
+  ],
+  "payTap": 7.2,
+  "captions": [
+    { "start": 0, "end": 3.0, "text": "ক্রেতার পণ্য ট্যাপ করুন" },
+    { "start": 3.0, "end": 6.8, "text": "মোট বিল নিজেই হিসাব হচ্ছে (নমুনা)" },
+    { "start": 6.8, "end": 10.0, "text": "এক ক্লিকে পেমেন্ট সম্পন্ন!" }
+  ]
+}

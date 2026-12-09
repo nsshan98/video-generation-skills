@@ -8,7 +8,8 @@ const fps = timeline.fps || 30;
 const width = timeline.width || 1080;
 const height = timeline.height || 1920;
 const durationInFrames = timeline.durationInFrames || 300;
-const chapters = (timeline.items || []).filter((it: any) => it.type !== "audio");
+const NON_VISUAL = new Set(["audio", "bgm", "sfx", "voiceover", "caption"]);
+const chapters = (timeline.items || []).filter((it: any) => !NON_VISUAL.has(it.type));
 
 export const App: React.FC = () => {
   const playerRef = useRef<PlayerRef>(null);
